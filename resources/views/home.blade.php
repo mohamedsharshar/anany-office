@@ -133,8 +133,8 @@
                             <i data-lucide="check-circle" class="w-6 h-6"></i>
                         </div>
                         <div>
-                            <p class="text-sm text-gray-300">خبرة تمتد لسنوات</p>
-                            <p class="text-xl font-bold text-white">حلول موثوقة</p>
+                            <p class="text-sm text-gray-300">{{ __('home.hero_years_exp') }}</p>
+                            <p class="text-xl font-bold text-white">{{ __('home.hero_trusted_solutions') }}</p>
                         </div>
                     </div>
                     <div class="space-y-3">
@@ -143,7 +143,7 @@
                         <div class="h-2 bg-white/20 rounded w-5/6"></div>
                     </div>
                     <div class="mt-6 pt-6 border-t border-white/20">
-                        <p class="text-blue-200 text-sm">أكثر من 500+ عميل يثقون بنا</p>
+                        <p class="text-blue-200 text-sm">{{ __('home.hero_clients_trust') }}</p>
                     </div>
                 </div>
             </div>

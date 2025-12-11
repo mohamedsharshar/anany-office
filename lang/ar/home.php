@@ -38,4 +38,7 @@ return [
     'footer_links' => 'روابط سريعة',
     'footer_contact' => 'معلومات التواصل',
     'rights_reserved' => 'جميع الحقوق محفوظة لمكتب عناني © 2025',
+    'hero_years_exp' => 'خبرة تمتد لسنوات',
+    'hero_trusted_solutions' => 'حلول موثوقة',
+    'hero_clients_trust' => 'أكثر من 500+ عميل يثقون بنا',
 ];

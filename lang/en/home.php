@@ -38,4 +38,7 @@ return [
     'footer_links' => 'Quick Links',
     'footer_contact' => 'Contact Info',
     'rights_reserved' => 'All rights reserved Anany Office © 2025',
+    'hero_years_exp' => 'Years of Experience',
+    'hero_trusted_solutions' => 'Trusted Solutions',
+    'hero_clients_trust' => 'Over 500+ Clients Trust Us',
 ];
