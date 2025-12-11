@@ -2,32 +2,24 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         // Reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // Create permissions
-        Permission::create(['name' => 'access dashboard']);
-        Permission::create(['name' => 'manage users']);
-        Permission::create(['name' => 'manage zoho']);
+        // create permissions if needed, for now we just need roles for panel access
+        // Permission::create(['name' => 'edit articles']);
 
-        // Create roles and assign permissions
-        $adminRole = Role::create(['name' => 'admin']);
-        $adminRole->givePermissionTo(['access dashboard', 'manage users', 'manage zoho']);
+        // create roles and assign created permissions
+        $role = Role::create(['name' => 'admin']);
+        // $role->givePermissionTo('edit articles');
 
-        $userRole = Role::create(['name' => 'user']);
-        // Users have no special permissions by default
+        $role = Role::create(['name' => 'user']);
     }
 }
-

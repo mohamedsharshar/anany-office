@@ -308,8 +308,8 @@
         <div class="container mx-auto px-4">
             <div class="flex flex-col md:flex-row justify-between items-end mb-12">
                 <div class="max-w-2xl">
-                    <span class="text-blue-600 font-bold uppercase tracking-wider">قطاعات الأعمال</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">خبرة واسعة في قطاعات متعددة</h2>
+                    <span class="text-blue-600 font-bold uppercase tracking-wider">{{ __('home.sectors') }}</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">{{ __('home.sectors_title') }}</h2>
                 </div>
             </div>
 
@@ -319,49 +319,49 @@
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="building-2"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">القطاع الصناعي</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_1') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="shopping-bag"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">القطاع التجاري</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_2') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="heart-pulse"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">القطاع الصحي</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_3') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="graduation-cap"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">قطاع التعليم</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_4') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="cpu"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">قطاع التكنولوجيا</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_5') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="construction"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">قطاع المقاولات</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_6') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="truck"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">قطاع اللوجستيات</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_7') }}</h4>
                 </div>
                 <div
                     class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
                     <i data-lucide="coffee"
                         class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">القطاع الخدمي</h4>
+                    <h4 class="font-bold text-lg">{{ __('home.sector_8') }}</h4>
                 </div>
             </div>
         </div>
@@ -372,26 +372,25 @@
         <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
             alt="Chart" class="absolute inset-0 w-full h-full object-cover opacity-10" />
         <div class="container mx-auto px-4 relative z-10 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">اكتشف الفرص الاستثمارية الواعدة</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">{{ __('home.opportunities_title') }}</h2>
             <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
-                نقدم لك فرصاً استثمارية مدروسة بعناية تشمل التحليل المالي والتشغيلي لضمان أفضل العوائد. من الفرص
-                الصناعية إلى التجارية، نحن بوابتك لاستثمار ناجح.
+                {{ __('home.opportunities_desc') }}
             </p>
             <div class="grid md:grid-cols-3 gap-6 text-right max-w-4xl mx-auto mb-10">
                 <div
                     class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">مستشفى نيو هليوبوليس</h4>
-                    <p class="text-sm text-gray-300">فرصة استثمارية متميزة في القطاع الصحي مع دراسات جدوى مكتملة.</p>
+                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_1_title') }}</h4>
+                    <p class="text-sm text-gray-300">{{ __('home.opportunity_1_desc') }}</p>
                 </div>
                 <div
                     class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">فرص صناعية</h4>
-                    <p class="text-sm text-gray-300">شراكات واستحواذات في مصانع قائمة وجديدة.</p>
+                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_2_title') }}</h4>
+                    <p class="text-sm text-gray-300">{{ __('home.opportunity_2_desc') }}</p>
                 </div>
                 <div
                     class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">التقارير والمخاطر</h4>
-                    <p class="text-sm text-gray-300">تحليلات دقيقة للعائد والمخاطر لضمان أمان استثمارك.</p>
+                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_3_title') }}</h4>
+                    <p class="text-sm text-gray-300">{{ __('home.opportunity_3_desc') }}</p>
                 </div>
             </div>
         </div>
