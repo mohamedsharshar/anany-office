@@ -1,0 +1,49 @@
+<?php
+
+return [
+    // Login
+    'login_title' => 'Login',
+    'login_subtitle' => 'Welcome back! Please login to continue',
+    'email' => 'Email Address',
+    'password' => 'Password',
+    'account_type' => 'Account Type',
+    'user_type_user' => 'Regular User',
+    'user_type_admin' => 'System Administrator',
+    'remember_me' => 'Remember Me',
+    'forgot_password' => 'Forgot Password?',
+    'login_button' => 'Login',
+    'no_account' => 'Don\'t have an account?',
+    'create_account' => 'Create New Account',
+
+    // Register
+    'register_title' => 'Create New Account',
+    'register_subtitle' => 'Join us and start your journey to financial success',
+    'name' => 'Full Name',
+    'confirm_password' => 'Confirm Password',
+    'register_button' => 'Create Account',
+    'already_registered' => 'Already have an account?',
+    'login_here' => 'Login',
+
+    // Reset Password
+    'reset_password' => 'Reset Password',
+    'reset_password_desc' => 'Enter your email and we will send you a password reset link',
+    'send_reset_link' => 'Send Reset Link',
+    'new_password' => 'New Password',
+    'reset_button' => 'Reset Password',
+
+    // Verify Email
+    'verify_email' => 'Verify Email',
+    'verify_email_desc' => 'Thanks for signing up! Before getting started, please verify your email address by clicking on the link we sent you.',
+    'resend_verification' => 'Resend Verification Email',
+    'verification_sent' => 'A new verification link has been sent to your email address',
+
+    // Confirm Password
+    'confirm_password_title' => 'Confirm Password',
+    'confirm_password_desc' => 'This is a secure area, please confirm your password to continue',
+    'confirm_button' => 'Confirm',
+
+    // Common
+    'or' => 'Or',
+    'back' => 'Back',
+    'continue' => 'Continue',
+];

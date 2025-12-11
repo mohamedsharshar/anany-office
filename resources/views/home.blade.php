@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -154,28 +154,27 @@
     <section id="about" class="py-20 bg-white">
         <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div class="space-y-6">
-                <h4 class="text-blue-600 font-bold uppercase tracking-wider">من نحن</h4>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">رؤية عصرية للخدمات المهنية المتكاملة</h2>
+                <h4 class="text-blue-600 font-bold uppercase tracking-wider">{{ __('home.about_us') }}</h4>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">{{ __('home.about_us_title') }}</h2>
                 <p class="text-gray-600 leading-relaxed text-lg">
-                    مكتب عناني هو مؤسسة رائدة تقدم خدمات شاملة في مجالات المحاسبة، المراجعة، والضرائب. نحن نجمع بين
-                    الخبرة العميقة والمعرفة الحديثة لتقديم قيمة مضافة حقيقية لعملائنا.
+                    {{ __('home.about_us_desc') }}
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                    <div class="flex items-start gap-3">
+                    <div class="flex items-start gap-3" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
                         <i data-lucide="check-circle" class="text-green-500 mt-1 w-5 h-5 flex-shrink-0"></i>
-                        <p class="font-medium text-gray-700">فريق عمل متخصص ومعتمد</p>
+                        <p class="font-medium text-gray-700">{{ __('home.about_check_1') }}</p>
+                    </div>
+                    <div class="flex items-start gap-3" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+                        <i data-lucide="check-circle" class="text-green-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+                        <p class="font-medium text-gray-700">{{ __('home.about_check_2') }}</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <i data-lucide="check-circle" class="text-green-500 mt-1 w-5 h-5 flex-shrink-0"></i>
-                        <p class="font-medium text-gray-700">التزام بالمعايير الدولية</p>
+                        <p class="font-medium text-gray-700">{{ __('home.about_check_3') }}</p>
                     </div>
                     <div class="flex items-start gap-3">
                         <i data-lucide="check-circle" class="text-green-500 mt-1 w-5 h-5 flex-shrink-0"></i>
-                        <p class="font-medium text-gray-700">حلول مبتكرة وذكية</p>
-                    </div>
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="check-circle" class="text-green-500 mt-1 w-5 h-5 flex-shrink-0"></i>
-                        <p class="font-medium text-gray-700">سرعة وكفاءة في الإنجاز</p>
+                        <p class="font-medium text-gray-700">{{ __('home.about_check_4') }}</p>
                     </div>
                 </div>
             </div>

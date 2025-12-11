@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-8">
-        <h2 class="text-3xl font-bold text-gray-900 mb-2">تسجيل الدخول</h2>
-        <p class="text-gray-600">مرحباً بعودتك! قم بتسجيل الدخول للمتابعة</p>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{{ __('auth.login_title') }}</h2>
+        <p class="text-gray-600">{{ __('auth.login_subtitle') }}</p>
     </div>
 
     <!-- Session Status -->
@@ -12,7 +12,7 @@
 
         <!-- Email Address -->
         <div>
-            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">البريد الإلكتروني</label>
+            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('auth.email') }}</label>
             <input
                 id="email"
                 type="email"
@@ -29,7 +29,7 @@
 
         <!-- Password -->
         <div>
-            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">كلمة المرور</label>
+            <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('auth.password') }}</label>
             <input
                 id="password"
                 type="password"
@@ -44,14 +44,14 @@
 
         <!-- User Type Selection -->
         <div>
-            <label for="user_type" class="block text-sm font-semibold text-gray-700 mb-2">نوع الحساب</label>
+            <label for="user_type" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('auth.account_type') }}</label>
             <select
                 id="user_type"
                 name="user_type"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all cursor-pointer"
             >
-                <option value="user">مستخدم عادي</option>
-                <option value="admin">مدير النظام</option>
+                <option value="user">{{ __('auth.user_type_user') }}</option>
+                <option value="admin">{{ __('auth.user_type_admin') }}</option>
             </select>
             <x-input-error :messages="$errors->get('user_type')" class="mt-2" />
         </div>
@@ -65,12 +65,12 @@
                     class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500 cursor-pointer"
                     name="remember"
                 >
-                <span class="mr-2 text-sm text-gray-600 font-medium">تذكرني</span>
+                <span class="mr-2 text-sm text-gray-600 font-medium">{{ __('auth.remember_me') }}</span>
             </label>
 
             @if (Route::has('password.request'))
                 <a class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors" href="{{ route('password.request') }}">
-                    نسيت كلمة المرور؟
+                    {{ __('auth.forgot_password') }}
                 </a>
             @endif
         </div>
@@ -80,15 +80,15 @@
             type="submit"
             class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-lg transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl"
         >
-            تسجيل الدخول
+            {{ __('auth.login_button') }}
         </button>
 
         <!-- Register Link -->
         <div class="text-center pt-4 border-t border-gray-200">
             <p class="text-gray-600 text-sm">
-                ليس لديك حساب؟
+                {{ __('auth.no_account') }}
                 <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800 font-bold transition-colors">
-                    إنشاء حساب جديد
+                    {{ __('auth.create_account') }}
                 </a>
             </p>
         </div>

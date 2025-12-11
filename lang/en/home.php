@@ -41,4 +41,11 @@ return [
     'hero_years_exp' => 'Years of Experience',
     'hero_trusted_solutions' => 'Trusted Solutions',
     'hero_clients_trust' => 'Over 500+ Clients Trust Us',
+    'about_us' => 'About Us',
+    'about_us_title' => 'Contemporary Vision for Integrated Professional Services',
+    'about_us_desc' => 'Anany Auditing Office is a leading institution offering comprehensive services in accounting, auditing, tax, and corporate setup. We combine deep expertise with modern knowledge to provide real value to our clients.',
+    'about_check_1' => 'Specialized and certified team',
+    'about_check_2' => 'Commitment to international standards',
+    'about_check_3' => 'Innovative and smart solutions',
+    'about_check_4' => 'Speed and efficiency in execution',
 ];

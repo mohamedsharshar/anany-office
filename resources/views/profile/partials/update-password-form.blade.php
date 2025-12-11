@@ -5,7 +5,7 @@
 
         <!-- Current Password -->
         <div>
-            <label for="update_password_current_password" class="block text-sm font-semibold text-gray-700 mb-2">كلمة المرور الحالية</label>
+            <label for="update_password_current_password" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('profile.current_password') }}</label>
             <input
                 id="update_password_current_password"
                 name="current_password"
@@ -19,7 +19,7 @@
 
         <!-- New Password -->
         <div>
-            <label for="update_password_password" class="block text-sm font-semibold text-gray-700 mb-2">كلمة المرور الجديدة</label>
+            <label for="update_password_password" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('profile.new_password') }}</label>
             <input
                 id="update_password_password"
                 name="password"
@@ -34,7 +34,7 @@
 
         <!-- Confirm Password -->
         <div>
-            <label for="update_password_password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">تأكيد كلمة المرور</label>
+            <label for="update_password_password_confirmation" class="block text-sm font-semibold text-gray-700 mb-2">{{ __('profile.confirm_password') }}</label>
             <input
                 id="update_password_password_confirmation"
                 name="password_confirmation"
