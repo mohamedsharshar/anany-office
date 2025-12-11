@@ -19,4 +19,5 @@ return [
     'advanced' => 'Advanced Professional Services',
     'brand' => 'Anany Office',
     'app_name' => 'Anany Office',
+    'industries' => 'Industries',
 ];

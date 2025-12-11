@@ -93,4 +93,65 @@ return [
     'create_report' => 'إنشاء تقرير',
     'system_settings' => 'إعدادات النظام',
     'recent_activity' => 'النشاطات الأخيرة',
+
+    // Guest Layout
+    'strategic_partner' => 'شريكك الاستراتيجي',
+    'financial_success' => 'للنجاح المالي والإداري',
+    'guest_tagline' => 'نقدم حلولاً متكاملة في التدقيق، الضرائب، الاستشارات المالية، وتأسيس الشركات برؤية مهنية.',
+    'certified_services' => 'خدمات مهنية معتمدة',
+    'expert_team' => 'فريق متخصص وخبير',
+    'fast_solutions' => 'حلول سريعة وفعالة',
+    'back_to_home' => 'العودة للصفحة الرئيسية',
+
+    // Admin Layout
+    'open_menu' => 'فتح القائمة',
+    'open_user_menu' => 'فتح قائمة المستخدم',
+    'admin_dashboard' => 'لوحة التحكم',
+    'user_management' => 'إدارة المستخدمين',
+
+    // Messages Page
+    'no_messages' => 'لا توجد رسائل',
+    'no_messages_received' => 'لم يتم استلام أي رسائل بعد',
+
+    // Services Management
+    'add_new_service' => 'إضافة خدمة جديدة',
+    'professional_services' => 'خدمات احترافية ومتميزة',
+    'view_service' => 'عرض الخدمة',
+    'audit_review' => 'التدقيق والمراجعة',
+    'tax_services' => 'الخدمات الضريبية',
+    'corporate_services' => 'خدمات الشركات',
+    'advisory_services' => 'الاستشارات الإدارية',
+    'legal_services' => 'الاستشارات القانونية',
+    'advanced_services' => 'خدمات متقدمة',
+
+    // Settings Page
+    'site_email' => 'البريد الإلكتروني',
+    'phone_number' => 'رقم الهاتف',
+    'save_changes' => 'حفظ التغييرات',
+    'maintenance_mode' => 'وضع الصيانة',
+    'enable_maintenance' => 'تفعيل وضع الصيانة للموقع',
+    'auto_registration' => 'التسجيل التلقائي',
+    'allow_registration' => 'السماح بالتسجيل للمستخدمين الجدد',
+    'enable_zoho' => 'تفعيل Zoho CRM',
+    'zoho_integration' => 'دمج نظام Zoho CRM',
+    'cache_performance' => 'الأداء والذاكرة المؤقتة',
+    'clear_cache' => 'مسح الذاكرة المؤقتة',
+    'optimize_system' => 'تحسين النظام',
+    'refresh_config' => 'تحديث الإعدادات',
+    'backup_security' => 'النسخ الاحتياطي والأمان',
+    'create_backup' => 'إنشاء نسخة احتياطية',
+    'view_logs' => 'عرض سجلات النظام',
+    'security_scan' => 'فحص أمني',
+
+    // Users Page
+    'add_user_button' => 'إضافة مستخدم',
+    'name' => 'الاسم',
+    'email' => 'البريد الإلكتروني',
+    'registration_date' => 'تاريخ التسجيل',
+
+    // Dashboard Activity
+    'user_logged_in' => 'تم تسجيل دخول المستخدم',
+    'minutes_ago' => 'منذ دقائق',
+    'database_updated' => 'تم تحديث قاعدة البيانات بنجاح',
+    'hour_ago' => 'منذ ساعة واحدة',
 ];

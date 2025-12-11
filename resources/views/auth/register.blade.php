@@ -52,7 +52,7 @@
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
                 placeholder="••••••••"
             />
-            <p class="mt-1 text-xs text-gray-500">يجب أن تحتوي على 8 أحرف على الأقل</p>
+            <p class="mt-1 text-xs text-gray-500">{{ __('auth.password_min_length') }}</p>
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
@@ -81,7 +81,7 @@
                     required
                 >
                 <span class="mr-2 text-sm text-gray-700">
-                    أوافق على <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">الشروط والأحكام</a> و <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">سياسة الخصوصية</a>
+                    {{ __('auth.terms_agreement') }} <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">{{ __('auth.terms_and_conditions') }}</a> {{ __('auth.and') }} <a href="#" class="text-blue-600 hover:text-blue-800 font-semibold">{{ __('auth.privacy_policy') }}</a>
                 </span>
             </label>
         </div>

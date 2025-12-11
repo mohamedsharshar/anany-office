@@ -104,8 +104,8 @@
                         <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i>
                     </div>
                     <div class="flex-1">
-                        <p class="text-gray-800 font-medium">تم تسجيل دخول المستخدم {{ Auth::user()->name }}</p>
-                        <p class="text-sm text-gray-500">منذ دقائق</p>
+                        <p class="text-gray-800 font-medium">{{ __('admin.user_logged_in') }} {{ Auth::user()->name }}</p>
+                        <p class="text-sm text-gray-500">{{ __('admin.minutes_ago') }}</p>
                     </div>
                 </div>
                 <div class="flex items-start border-r-4 border-green-500 pr-4">
@@ -113,8 +113,8 @@
                         <i data-lucide="database" class="w-4 h-4 text-green-600"></i>
                     </div>
                     <div class="flex-1">
-                        <p class="text-gray-800 font-medium">تم تحديث قاعدة البيانات بنجاح</p>
-                        <p class="text-sm text-gray-500">منذ ساعة واحدة</p>
+                        <p class="text-gray-800 font-medium">{{ __('admin.database_updated') }}</p>
+                        <p class="text-sm text-gray-500">{{ __('admin.hour_ago') }}</p>
                     </div>
                 </div>
             </div>

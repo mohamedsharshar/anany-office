@@ -43,7 +43,7 @@
                 <div class="flex items-center justify-start rtl:justify-end">
                     <!-- Sidebar Toggle -->
                     <button @click="sidebarOpen = !sidebarOpen" type="button" class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
-                        <span class="sr-only">فتح القائمة</span>
+                        <span class="sr-only">{{ __('admin.open_menu') }}</span>
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                     <!-- Logo -->
@@ -59,7 +59,7 @@
                 <div class="flex items-center">
                     <div class="flex items-center mr-3" x-data="{ dropdownOpen: false }">
                         <button @click="dropdownOpen = !dropdownOpen" type="button" class="flex text-sm bg-gray-200 rounded-full focus:ring-4 focus:ring-gray-300">
-                            <span class="sr-only">فتح قائمة المستخدم</span>
+                            <span class="sr-only">{{ __('admin.open_user_menu') }}</span>
                             <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
                                 {{ substr(Auth::user()->name, 0, 1) }}
                             </div>
@@ -108,7 +108,7 @@
                 <li>
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.dashboard') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                        <span class="mr-3">لوحة التحكم</span>
+                        <span class="mr-3">{{ __('admin.dashboard') }}</span>
                     </a>
                 </li>
 
@@ -116,7 +116,7 @@
                 <li>
                     <a href="{{ route('admin.users') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.users') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="users" class="w-5 h-5"></i>
-                        <span class="mr-3">إدارة المستخدمين</span>
+                        <span class="mr-3">{{ __('admin.user_management') }}</span>
                     </a>
                 </li>
 
@@ -124,7 +124,7 @@
                 <li>
                     <a href="{{ route('admin.services') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.services') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="briefcase" class="w-5 h-5"></i>
-                        <span class="mr-3">الخدمات</span>
+                        <span class="mr-3">{{ __('admin.services') }}</span>
                     </a>
                 </li>
 
@@ -132,7 +132,7 @@
                 <li>
                     <a href="{{ route('admin.messages') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.messages') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="mail" class="w-5 h-5"></i>
-                        <span class="mr-3">الرسائل</span>
+                        <span class="mr-3">{{ __('admin.messages') }}</span>
                     </a>
                 </li>
 
@@ -140,7 +140,7 @@
                 <li>
                     <a href="{{ route('admin.settings') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.settings') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="settings" class="w-5 h-5"></i>
-                        <span class="mr-3">الإعدادات</span>
+                        <span class="mr-3">{{ __('admin.settings') }}</span>
                     </a>
                 </li>
             </ul>

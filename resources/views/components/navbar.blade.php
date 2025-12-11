@@ -63,6 +63,9 @@
                 </div>
             </div>
 
+            <a href="{{ route('industries') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.industries') }}</a>
+
             <a href="#contact"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
         </div>
@@ -168,31 +171,35 @@
                         class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('nav.advanced') }}</a>
                 </div>
             </div>
-
-            <a href="#contact"
-                class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>
-
-            @auth
-                @if(Auth::user()->hasRole('admin'))
-                    <a href="{{ route('dashboard') }}"
-                        class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.dashboard') }}</a>
-                @endif
-                <a href="{{ route('profile.edit') }}"
-                    class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.profile') }}</a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                        class="text-red-600 hover:text-red-700 font-medium py-2 w-full text-start">{{ __('nav.logout') }}</button>
-                </form>
-            @else
-                <a href="{{ route('login') }}"
-                    class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.login') }}</a>
-                <a href="{{ route('register') }}"
-                    class="bg-blue-600 text-white py-3 rounded-lg font-bold w-full mt-2 shadow-md text-center block">
-                    {{ __('nav.register') }}
-                </a>
-            @endauth
         </div>
+
+        <a href="{{ route('industries') }}"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.industries') }}</a>
+
+        <a href="#contact"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>
+
+        @auth
+            @if(Auth::user()->hasRole('admin'))
+                <a href="{{ route('dashboard') }}"
+                    class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.dashboard') }}</a>
+            @endif
+            <a href="{{ route('profile.edit') }}"
+                class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.profile') }}</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit"
+                    class="text-red-600 hover:text-red-700 font-medium py-2 w-full text-start">{{ __('nav.logout') }}</button>
+            </form>
+        @else
+            <a href="{{ route('login') }}"
+                class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.login') }}</a>
+            <a href="{{ route('register') }}"
+                class="bg-blue-600 text-white py-3 rounded-lg font-bold w-full mt-2 shadow-md text-center block">
+                {{ __('nav.register') }}
+            </a>
+        @endauth
+    </div>
     </div>
 </nav>
 

@@ -50,9 +50,9 @@
                     </div>
                     <span class="text-3xl font-bold">مكتب عناني</span>
                 </a>
-                <h1 class="text-4xl font-bold mb-4">شريكك الاستراتيجي<br />للنجاح المالي والإداري</h1>
+                <h1 class="text-4xl font-bold mb-4">{{ __('admin.strategic_partner') }}<br />{{ __('admin.financial_success') }}</h1>
                 <p class="text-xl text-blue-100 leading-relaxed max-w-lg">
-                    نقدم حلولاً متكاملة في التدقيق، الضرائب، الاستشارات المالية، وتأسيس الشركات برؤية مهنية.
+                    {{ __('admin.guest_tagline') }}
                 </p>
                 <div class="mt-12 space-y-4">
                     <div class="flex items-center gap-3">
@@ -62,7 +62,7 @@
                                     d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                         </div>
-                        <span class="text-lg">خدمات مهنية معتمدة</span>
+                        <span class="text-lg">{{ __('admin.certified_services') }}</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 bg-blue-500/30 rounded-lg flex items-center justify-center">
@@ -72,7 +72,7 @@
                                 </path>
                             </svg>
                         </div>
-                        <span class="text-lg">فريق متخصص وخبير</span>
+                        <span class="text-lg">{{ __('admin.expert_team') }}</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 bg-blue-500/30 rounded-lg flex items-center justify-center">
@@ -81,7 +81,7 @@
                                     d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                             </svg>
                         </div>
-                        <span class="text-lg">حلول سريعة وفعالة</span>
+                        <span class="text-lg">{{ __('admin.fast_solutions') }}</span>
                     </div>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                         </svg>
-                        العودة للصفحة الرئيسية
+                        {{ __('admin.back_to_home') }}
                     </a>
                 </div>
             </div>

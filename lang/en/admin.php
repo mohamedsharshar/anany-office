@@ -93,4 +93,65 @@ return [
     'create_report' => 'Create Report',
     'system_settings' => 'System Settings',
     'recent_activity' => 'Recent Activity',
+
+    // Guest Layout
+    'strategic_partner' => 'Your Strategic Partner',
+    'financial_success' => 'for Financial and Administrative Success',
+    'guest_tagline' => 'We provide integrated solutions in auditing, taxes, financial consulting, and company formation with a professional vision.',
+    'certified_services' => 'Certified Professional Services',
+    'expert_team' => 'Specialized and Expert Team',
+    'fast_solutions' => 'Fast and Effective Solutions',
+    'back_to_home' => 'Back to Home',
+
+    // Admin Layout
+    'open_menu' => 'Open Menu',
+    'open_user_menu' => 'Open User Menu',
+    'admin_dashboard' => 'Admin Dashboard',
+    'user_management' => 'User Management',
+
+    // Messages Page
+    'no_messages' => 'No Messages',
+    'no_messages_received' => 'No messages received yet',
+
+    // Services Management
+    'add_new_service' => 'Add New Service',
+    'professional_services' => 'Professional and Distinguished Services',
+    'view_service' => 'View Service',
+    'audit_review' => 'Audit & Review',
+    'tax_services' => 'Tax Services',
+    'corporate_services' => 'Corporate Services',
+    'advisory_services' => 'Advisory Services',
+    'legal_services' => 'Legal Services',
+    'advanced_services' => 'Advanced Services',
+
+    // Settings Page
+    'site_email' => 'Email Address',
+    'phone_number' => 'Phone Number',
+    'save_changes' => 'Save Changes',
+    'maintenance_mode' => 'Maintenance Mode',
+    'enable_maintenance' => 'Enable maintenance mode for the site',
+    'auto_registration' => 'Auto Registration',
+    'allow_registration' => 'Allow new user registration',
+    'enable_zoho' => 'Enable Zoho CRM',
+    'zoho_integration' => 'Zoho CRM Integration',
+    'cache_performance' => 'Cache & Performance',
+    'clear_cache' => 'Clear Cache',
+    'optimize_system' => 'Optimize System',
+    'refresh_config' => 'Refresh Configuration',
+    'backup_security' => 'Backup & Security',
+    'create_backup' => 'Create Backup',
+    'view_logs' => 'View System Logs',
+    'security_scan' => 'Security Scan',
+
+    // Users Page
+    'add_user_button' => 'Add User',
+    'name' => 'Name',
+    'email' => 'Email',
+    'registration_date' => 'Registration Date',
+
+    // Dashboard Activity
+    'user_logged_in' => 'User logged in',
+    'minutes_ago' => 'minutes ago',
+    'database_updated' => 'Database updated successfully',
+    'hour_ago' => 'one hour ago',
 ];

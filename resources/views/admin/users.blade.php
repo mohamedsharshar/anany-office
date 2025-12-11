@@ -2,10 +2,10 @@
 
 @section('header')
     <div class="flex justify-between items-center">
-        <h2 class="text-2xl font-bold text-gray-800">إدارة المستخدمين</h2>
+        <h2 class="text-2xl font-bold text-gray-800">{{ __('admin.user_management') }}</h2>
         <a href="{{ route('register') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
             <i data-lucide="user-plus" class="w-4 h-4"></i>
-            إضافة مستخدم
+            {{ __('admin.add_user_button') }}
         </a>
     </div>
 @endsection
@@ -15,10 +15,10 @@
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الاسم</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">البريد الإلكتروني</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">تاريخ التسجيل</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الإجراءات</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('admin.name') }}</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('admin.email') }}</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('admin.registration_date') }}</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">{{ __('admin.actions') }}</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
@@ -43,8 +43,8 @@
                         <div class="text-sm text-gray-500">{{ $user->created_at->diffForHumans() }}</div>
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <a href="{{ route('profile.edit') }}" class="text-blue-600 hover:text-blue-900 ml-3">تعديل</a>
-                        <a href="#" class="text-red-600 hover:text-red-900">حذف</a>
+                        <a href="{{ route('profile.edit') }}" class="text-blue-600 hover:text-blue-900 ml-3">{{ __('admin.edit') }}</a>
+                        <a href="#" class="text-red-600 hover:text-red-900">{{ __('admin.delete') }}</a>
                     </td>
                 </tr>
                 @endforeach

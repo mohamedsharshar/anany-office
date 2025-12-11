@@ -18,6 +18,10 @@ Route::get('locale/{locale}', function ($locale) {
     return redirect()->back();
 })->name('locale');
 
+Route::get('/industries', function () {
+    return view('industries');
+})->name('industries');
+
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {
     Route::get('/audit', function () {
