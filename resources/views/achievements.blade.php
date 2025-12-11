@@ -244,66 +244,53 @@
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Case 1 -->
-                <div
-                    class="bg-brand-50 rounded-2xl p-8 border border-brand-100 text-center relative group hover:-translate-y-2 transition-transform">
-                    <div
-                        class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-md border border-brand-100 group-hover:bg-brand-600 group-hover:text-white transition-colors">
-                        <i data-lucide="scale" class="w-6 h-6 text-brand-600 group-hover:text-white"></i>
-                    </div>
-                    <h3 class="mt-6 text-lg font-bold text-brand-900 mb-4">{{ __('achievements.general_tax_dispute') }}
-                    </h3>
-                    <div class="flex justify-center items-end gap-2 mb-2">
-                        <span class="text-gray-400 text-sm line-through decoration-red-500 decoration-2">2.5M</span>
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-gray-400 mb-1 rtl:rotate-180"></i>
-                        <span class="text-2xl font-bold text-green-600">400K</span>
-                    </div>
-                    <p class="text-sm text-gray-500 bg-white p-2 rounded-lg inline-block shadow-sm">
-                        {{ __('achievements.final_settlement') }}
-                    </p>
-                    <p class="mt-4 text-gray-600 text-sm">{{ __('achievements.tax_general_desc') }}</p>
-                </div>
-
-                <!-- Case 2 -->
-                <div
-                    class="bg-brand-900 rounded-2xl p-8 border border-brand-800 text-center relative shadow-xl transform scale-105 z-10">
-                    <div
-                        class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-500 p-3 rounded-full shadow-lg border-4 border-white">
-                        <i data-lucide="percent" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div class="absolute top-4 right-4 text-yellow-400">
-                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
-                    </div>
-                    <h3 class="mt-6 text-lg font-bold text-white mb-4">{{ __('achievements.vat_dispute') }}</h3>
-                    <div class="flex justify-center items-end gap-2 mb-2">
-                        <span class="text-brand-400 text-sm line-through decoration-red-500 decoration-2">5M</span>
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-brand-400 mb-1 rtl:rotate-180"></i>
-                        <span class="text-3xl font-bold text-white">Zero</span>
-                    </div>
-                    <p class="text-xs text-brand-900 font-bold bg-brand-300 p-2 rounded-lg inline-block">
-                        {{ __('achievements.claim_dismissed') }}
-                    </p>
-                    <p class="mt-4 text-brand-100 text-sm">{{ __('achievements.vat_desc') }}</p>
-                </div>
-
-                <!-- Case 3 -->
-                <div
-                    class="bg-brand-50 rounded-2xl p-8 border border-brand-100 text-center relative group hover:-translate-y-2 transition-transform">
-                    <div
-                        class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-md border border-brand-100 group-hover:bg-brand-600 group-hover:text-white transition-colors">
-                        <i data-lucide="landmark" class="w-6 h-6 text-brand-600 group-hover:text-white"></i>
-                    </div>
-                    <h3 class="mt-6 text-lg font-bold text-brand-900 mb-4">{{ __('achievements.payroll_tax') }}</h3>
-                    <div class="flex justify-center items-end gap-2 mb-2">
-                        <span class="text-gray-400 text-sm line-through decoration-red-500 decoration-2">1.2M</span>
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-gray-400 mb-1 rtl:rotate-180"></i>
-                        <span class="text-2xl font-bold text-green-600">300K</span>
-                    </div>
-                    <p class="text-sm text-gray-500 bg-white p-2 rounded-lg inline-block shadow-sm">
-                        {{ __('achievements.final_settlement') }}
-                    </p>
-                    <p class="mt-4 text-gray-600 text-sm">{{ __('achievements.payroll_desc') }}</p>
-                </div>
+                @foreach($taxSettlements as $project)
+                    @if($loop->iteration % 2 == 0)
+                        <!-- Dark Card (Case 2 style) -->
+                        <div
+                            class="bg-brand-900 rounded-2xl p-8 border border-brand-800 text-center relative shadow-xl transform scale-105 z-10">
+                            <div
+                                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-500 p-3 rounded-full shadow-lg border-4 border-white">
+                                <i data-lucide="percent" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 text-yellow-400">
+                                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            </div>
+                            <h3 class="mt-6 text-lg font-bold text-white mb-4">{{ $project->{'title_' . app()->getLocale()} }}
+                            </h3>
+                            <div class="flex justify-center items-end gap-2 mb-2">
+                                <!-- Assuming description holds value before/after or just generic text for now -->
+                                <span class="text-brand-400 text-sm line-through decoration-red-500 decoration-2">??</span>
+                                <i data-lucide="arrow-left" class="w-4 h-4 text-brand-400 mb-1 rtl:rotate-180"></i>
+                                <span
+                                    class="text-3xl font-bold text-white">{{ $project->{'results_' . app()->getLocale()} }}</span>
+                            </div>
+                            <p class="text-xs text-brand-900 font-bold bg-brand-300 p-2 rounded-lg inline-block">
+                                {{ __('achievements.case_resolved') ?? 'Resolved' }}</p>
+                            <p class="mt-4 text-brand-100 text-sm">{{ $project->{'description_' . app()->getLocale()} }}</p>
+                        </div>
+                    @else
+                        <!-- Light Card (Case 1/3 style) -->
+                        <div
+                            class="bg-brand-50 rounded-2xl p-8 border border-brand-100 text-center relative group hover:-translate-y-2 transition-transform">
+                            <div
+                                class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-3 rounded-full shadow-md border border-brand-100 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                                <i data-lucide="scale" class="w-6 h-6 text-brand-600 group-hover:text-white"></i>
+                            </div>
+                            <h3 class="mt-6 text-lg font-bold text-brand-900 mb-4">
+                                {{ $project->{'title_' . app()->getLocale()} }}</h3>
+                            <div class="flex justify-center items-end gap-2 mb-2">
+                                <!-- Placeholder for numeric comparison if not structured in DB yet -->
+                                <i data-lucide="trending-down" class="w-4 h-4 text-green-600 mb-1"></i>
+                                <span
+                                    class="text-2xl font-bold text-green-600">{{ $project->{'results_' . app()->getLocale()} }}</span>
+                            </div>
+                            <p class="text-sm text-gray-500 bg-white p-2 rounded-lg inline-block shadow-sm">
+                                {{ __('achievements.final_settlement') }}</p>
+                            <p class="mt-4 text-gray-600 text-sm">{{ $project->{'description_' . app()->getLocale()} }}</p>
+                        </div>
+                    @endif
+                @endforeach
             </div>
         </div>
     </section>
@@ -325,30 +312,13 @@
                 </div>
 
                 <div class="md:w-2/3 grid sm:grid-cols-2 gap-4">
+                    @foreach($legalCases as $project)
                     <!-- Item -->
-                    <div
-                        class="bg-white p-5 rounded-xl shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-600 hover:shadow-md transition">
-                        <h4 class="font-bold text-gray-900 mb-1">{{ __('achievements.franchise_contracts') }}</h4>
-                        <p class="text-xs text-gray-500">{{ __('achievements.franchise_desc') }}</p>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-600 hover:shadow-md transition">
+                        <h4 class="font-bold text-gray-900 mb-1">{{ $project->{'title_' . app()->getLocale()} }}</h4>
+                        <p class="text-xs text-gray-500">{{ $project->{'description_' . app()->getLocale()} }}</p>
                     </div>
-                    <!-- Item -->
-                    <div
-                        class="bg-white p-5 rounded-xl shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-600 hover:shadow-md transition">
-                        <h4 class="font-bold text-gray-900 mb-1">{{ __('achievements.jsc_incorporation') }}</h4>
-                        <p class="text-xs text-gray-500">{{ __('achievements.jsc_desc') }}</p>
-                    </div>
-                    <!-- Item -->
-                    <div
-                        class="bg-white p-5 rounded-xl shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-600 hover:shadow-md transition">
-                        <h4 class="font-bold text-gray-900 mb-1">{{ __('achievements.commercial_arbitration') }}</h4>
-                        <p class="text-xs text-gray-500">{{ __('achievements.arbitration_desc') }}</p>
-                    </div>
-                    <!-- Item -->
-                    <div
-                        class="bg-white p-5 rounded-xl shadow-sm border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-600 hover:shadow-md transition">
-                        <h4 class="font-bold text-gray-900 mb-1">{{ __('achievements.fidic_contracts') }}</h4>
-                        <p class="text-xs text-gray-500">{{ __('achievements.fidic_desc') }}</p>
-                    </div>
+                    @endforeach
                 </div>
 
             </div>

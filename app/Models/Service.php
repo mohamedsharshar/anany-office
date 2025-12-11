@@ -2,16 +2,34 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Laravel\Scout\Searchable;
-use Spatie\Translatable\HasTranslations;
 
 class Service extends Model
 {
-    use Searchable, HasTranslations;
+    use Searchable;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'name_ar',
+        'name_en',
+        'slug',
+        'description_ar',
+        'description_en',
+        'full_description_ar',
+        'full_description_en',
+        'icon',
+        'featured_image',
+        'category_id',
+        'meta_description',
+        'is_featured',
+        'is_active',
+        'order'
+    ];
 
-    protected $translatable = ['name', 'description', 'full_description', 'meta_description'];
+    protected $casts = [
+        'is_featured' => 'boolean',
+        'is_active' => 'boolean',
+    ];
 
     public function toSearchableArray()
     {

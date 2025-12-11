@@ -226,77 +226,19 @@
         </div>
 
         <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Service 1 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+            @foreach($services as $service)
+                <!-- Service Item -->
                 <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="calculator" class="w-8 h-8"></i>
+                    class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                    <div
+                        class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="{{ $service->icon ?? 'briefcase' }}" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $service->{'name_' . app()->getLocale()} }}</h3>
+                    <p class="text-gray-600 mb-6">{{ Str::limit($service->{'description_' . app()->getLocale()}, 100) }}</p>
+                    <!-- Link to detail page could be added here -->
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_1_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_1_desc') }}
-                </p>
-            </div>
-
-            <!-- Service 2 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="scale" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_2_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_2_desc') }}
-                </p>
-            </div>
-
-            <!-- Service 3 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="building-2" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_3_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_3_desc') }}
-                </p>
-            </div>
-
-            <!-- Service 4 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="trending-up" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_4_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_4_desc') }}
-                </p>
-            </div>
-
-            <!-- Service 5 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="briefcase" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_5_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_5_desc') }}
-                </p>
-            </div>
-
-            <!-- Service 6 -->
-            <div
-                class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                <div
-                    class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <i data-lucide="shield-check" class="w-8 h-8"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_6_title') }}</h3>
-                <p class="text-gray-600 mb-6">{{ __('home.service_6_desc') }}
-                </p>
-            </div>
+            @endforeach
         </div>
     </section>
 
@@ -314,55 +256,15 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
-                <!-- Sector Items -->
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="building-2"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_1') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="shopping-bag"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_2') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="heart-pulse"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_3') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="graduation-cap"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_4') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="cpu"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_5') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="construction"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_6') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="truck"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_7') }}</h4>
-                </div>
-                <div
-                    class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
-                    <i data-lucide="coffee"
-                        class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
-                    <h4 class="font-bold text-lg">{{ __('home.sector_8') }}</h4>
-                </div>
+                @foreach($sectors as $sector)
+                    <!-- Sector Item -->
+                    <div
+                        class="bg-gray-50 hover:bg-blue-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                        <i data-lucide="{{ $sector->icon ?? 'building-2' }}"
+                            class="mx-auto mb-3 text-blue-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                        <h4 class="font-bold text-lg">{{ $sector->{'name_' . app()->getLocale()} }}</h4>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -377,21 +279,15 @@
                 {{ __('home.opportunities_desc') }}
             </p>
             <div class="grid md:grid-cols-3 gap-6 text-right max-w-4xl mx-auto mb-10">
-                <div
-                    class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_1_title') }}</h4>
-                    <p class="text-sm text-gray-300">{{ __('home.opportunity_1_desc') }}</p>
-                </div>
-                <div
-                    class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_2_title') }}</h4>
-                    <p class="text-sm text-gray-300">{{ __('home.opportunity_2_desc') }}</p>
-                </div>
-                <div
-                    class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
-                    <h4 class="font-bold text-xl text-blue-300 mb-2">{{ __('home.opportunity_3_title') }}</h4>
-                    <p class="text-sm text-gray-300">{{ __('home.opportunity_3_desc') }}</p>
-                </div>
+                @foreach($opportunities as $opportunity)
+                    <div
+                        class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
+                        <h4 class="font-bold text-xl text-blue-300 mb-2">{{ $opportunity->{'title_' . app()->getLocale()} }}
+                        </h4>
+                        <p class="text-sm text-gray-300">
+                            {{ Str::limit($opportunity->{'description_' . app()->getLocale()}, 80) }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -403,8 +299,11 @@
                 <!-- Info -->
                 <div class="md:w-1/2 p-10 md:p-14 space-y-8">
                     <div>
-                        <span class="text-blue-600 font-bold uppercase tracking-wider">{{ __('home.contact_section_title') }}</span>
-                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">{{ __('home.contact_section_heading') }}</h2>
+                        <span
+                            class="text-blue-600 font-bold uppercase tracking-wider">{{ __('home.contact_section_title') }}</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
+                            {{ __('home.contact_section_heading') }}
+                        </h2>
                         <p class="text-gray-600 mt-4">{{ __('home.contact_section_desc') }}</p>
                     </div>
 
