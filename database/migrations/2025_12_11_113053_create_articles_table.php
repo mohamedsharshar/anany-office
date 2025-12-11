@@ -20,6 +20,7 @@ return new class extends Migration {
             $table->text('excerpt_ar')->nullable();
             $table->text('excerpt_en')->nullable();
             $table->string('featured_image')->nullable();
+            $table->string('type')->default('article'); // article, tax_update, financial_analysis, economic_report
             $table->string('category_id')->nullable(); // stored as string (audit, tax) per user note or can be int if relating to categories table, assuming string for now based on 'audit, tax, finance' description
             $table->foreignId('author_id')->nullable()->constrained('users')->nullOnDelete();
             $table->integer('views_count')->default(0);

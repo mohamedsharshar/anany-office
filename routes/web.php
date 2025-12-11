@@ -18,13 +18,9 @@ Route::get('locale/{locale}', function ($locale) {
     return redirect()->back();
 })->name('locale');
 
-Route::get('/industries', function () {
-    return view('industries');
-})->name('industries');
+Route::get('/industries', [\App\Http\Controllers\Frontend\IndustryController::class, 'index'])->name('industries');
 
-Route::get('/achievements', function () {
-    return view('achievements');
-})->name('achievements');
+Route::get('/achievements', [\App\Http\Controllers\Frontend\AchievementController::class, 'index'])->name('achievements');
 
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {
