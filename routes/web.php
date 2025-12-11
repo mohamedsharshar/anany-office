@@ -1,0 +1,82 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+// Language Switcher
+Route::get('locale/{locale}', function ($locale) {
+    if (in_array($locale, ['en', 'ar'])) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('locale');
+
+// Service Pages
+Route::prefix('services')->name('services.')->group(function () {
+    Route::get('/audit', function () {
+        return view('services.audit');
+    })->name('audit');
+
+    Route::get('/tax', function () {
+        return view('services.tax');
+    })->name('tax');
+
+    Route::get('/corporate', function () {
+        return view('services.corporate');
+    })->name('corporate');
+
+    Route::get('/advisory', function () {
+        return view('services.advisory');
+    })->name('advisory');
+
+    Route::get('/legal', function () {
+        return view('services.legal');
+    })->name('legal');
+
+    Route::get('/advanced', function () {
+        return view('services.advanced');
+    })->name('advanced');
+});
+
+// Admin Panel Routes
+Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('dashboard');
+
+    Route::get('/users', function () {
+        return view('admin.users');
+    })->name('users');
+
+    Route::get('/services', function () {
+        return view('admin.services');
+    })->name('services');
+
+    Route::get('/messages', function () {
+        return view('admin.messages');
+    })->name('messages');
+
+    Route::get('/settings', function () {
+        return view('admin.settings');
+    })->name('settings');
+});
+
+// Redirect old dashboard route to new admin dashboard
+Route::get('/dashboard', function () {
+    return redirect()->route('admin.dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__ . '/auth.php';

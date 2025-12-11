@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب عناني - الصفحة الرئيسية</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts (Cairo for Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-700 bg-gray-50 overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-emerald-900 font-bold text-xl shadow-lg">
+                    ع
+                </div>
+                <span id="brand-text" class="text-2xl font-bold text-white drop-shadow-md transition-colors">مكتب عناني</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex gap-8 items-center">
+                @auth
+                    <!-- Profile Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 text-white hover:text-emerald-200 transition-colors">
+                            <div class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center">
+                                <i data-lucide="user" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-medium">{{ Auth::user()->name }}</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 border border-gray-100">
+                            @if(Auth::user()->hasRole('admin'))
+                                <a href="{{ route('dashboard') }}" class="block px-4 py-2 text-gray-700 hover:bg-emerald-50 transition-colors">
+                                    <i data-lucide="layout-dashboard" class="w-4 h-4 inline ml-2"></i>
+                                    لوحة التحكم
+                                </a>
+                            @endif
+                            <a href="{{ route('profile.edit') }}" class="block px-4 py-2 text-gray-700 hover:bg-emerald-50 transition-colors">
+                                <i data-lucide="user" class="w-4 h-4 inline ml-2"></i>
+                                الملف الشخصي
+                            </a>
+                            <hr class="my-2">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-right px-4 py-2 text-red-600 hover:bg-red-50 transition-colors">
+                                    <i data-lucide="log-out" class="w-4 h-4 inline ml-2"></i>
+                                    تسجيل الخروج
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ route('about') }}" class="nav-link font-medium text-white hover:text-emerald-200 transition-colors drop-shadow-sm">من نحن</a>
+                    <a href="{{ route('login') }}" class="nav-link font-medium text-white hover:text-emerald-200 transition-colors drop-shadow-sm">تسجيل الدخول</a>
+                    <a href="{{ route('register') }}" class="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg">
+                        إنشاء حساب
+                    </a>
+                @endauth
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="lg:hidden text-white focus:outline-none p-2 hover:bg-emerald-800 rounded-lg transition-colors">
+                <i data-lucide="menu" class="w-7 h-7" style="stroke: white;"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-lg border-t py-4 px-4 transform origin-top transition-transform duration-300">
+            <div class="flex flex-col gap-4">
+            @auth
+                @if(Auth::user()->hasRole('admin'))
+                    <a href="{{ route('dashboard') }}" class="mobile-link text-gray-700 hover:text-emerald-600 font-medium py-2 border-b border-gray-100">لوحة التحكم</a>
+                @endif
+                <a href="{{ route('profile.edit') }}" class="mobile-link text-gray-700 hover:text-emerald-600 font-medium py-2 border-b border-gray-100">الملف الشخصي</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-red-600 hover:text-red-700 font-medium py-2 w-full text-right">تسجيل الخروج</button>
+                </form>
+            @else
+                <a href="{{ route('about') }}" class="mobile-link text-gray-700 hover:text-emerald-600 font-medium py-2 border-b border-gray-100">من نحن</a>
+                <a href="{{ route('login') }}" class="mobile-link text-gray-700 hover:text-emerald-600 font-medium py-2 border-b border-gray-100">تسجيل الدخول</a>
+                <a href="{{ route('register') }}" class="bg-emerald-600 text-white py-3 rounded-lg font-bold w-full mt-2 shadow-md text-center block">
+                    إنشاء حساب
+                </a>
+            @endauth
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-screen min-h-[600px] flex items-center justify-center bg-emerald-900 overflow-hidden">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-emerald-900/90 to-emerald-800/70 z-10"></div>
+        <!-- Background Image -->
+        <div class="absolute inset-0 hero-bg opacity-40"></div>
+
+        <div class="relative z-20 container mx-auto px-4 flex flex-col md:flex-row items-center gap-10">
+            <div class="md:w-1/2 space-y-6 text-white text-center md:text-right animate-fade-in-up">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                    شريكك الاستراتيجي <br/> <span class="text-emerald-300">للنمو والاستدامة المالية</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 leading-relaxed">
+                    نقدم حلولاً متكاملة في التدقيق، الضرائب، الاستشارات المالية، وتأسيس الشركات برؤية مهنية تعزز نمو أعمالكم وتضمن الاستدامة.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-2 hover:-translate-y-1">
+                            لوحة التحكم <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </a>
+                    @else
+                        <a href="{{ route('register') }}" class="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-2 hover:-translate-y-1">
+                            ابدأ الآن <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </a>
+                        <a href="{{ route('login') }}" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-emerald-900 px-8 py-4 rounded-lg font-bold text-lg transition-all hover:-translate-y-1">
+                            تسجيل الدخول
+                        </a>
+                    @endauth
+                </div>
+            </div>
+
+            <!-- Hero Decoration -->
+            <div class="hidden md:block md:w-1/2 relative animate-fade-in-up" style="animation-delay: 0.2s;">
+                 <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-2xl max-w-md mx-auto transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="bg-emerald-500 p-3 rounded-full text-white shadow-lg">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-300">خبرة تمتد لسنوات</p>
+                            <p class="text-xl font-bold text-white">نمو مستدام</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="h-2 bg-white/20 rounded w-3/4"></div>
+                        <div class="h-2 bg-white/20 rounded w-full"></div>
+                        <div class="h-2 bg-white/20 rounded w-5/6"></div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-white/20">
+                        <p class="text-emerald-200 text-sm">أكثر من 500+ عميل يثقون بنا</p>
+                    </div>
+                 </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Intro / About -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h4 class="text-emerald-600 font-bold uppercase tracking-wider">من نحن</h4>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">رؤية عصرية للخدمات المهنية المتكاملة</h2>
+                <p class="text-gray-600 leading-relaxed text-lg">
+                    مكتب عناني هو مؤسسة رائدة تقدم خدمات شاملة في مجالات المحاسبة، المراجعة، والضرائب. نحن نجمع بين الخبرة العميقة والمعرفة الحديثة لتقديم قيمة مضافة حقيقية لعملائنا.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle" class="text-emerald-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+                        <p class="font-medium text-gray-700">فريق عمل متخصص ومعتمد</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle" class="text-emerald-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+                        <p class="font-medium text-gray-700">التزام بالمعايير الدولية</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle" class="text-emerald-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+                        <p class="font-medium text-gray-700">حلول مبتكرة وذكية</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="check-circle" class="text-emerald-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+                        <p class="font-medium text-gray-700">سرعة وكفاءة في الإنجاز</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[400px] bg-gray-200 rounded-2xl overflow-hidden shadow-xl">
+                <img
+                    src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1932&q=80"
+                    alt="Meeting"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="py-16 bg-emerald-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Vision -->
+                <div class="bg-emerald-800/50 p-8 rounded-2xl border border-emerald-700 hover:bg-emerald-800 transition-colors">
+                    <div class="bg-emerald-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg">
+                        <i data-lucide="globe" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">رؤيتنا</h3>
+                    <p class="text-emerald-100 leading-relaxed">
+                        أن نكون الخيار الأول والشريك الموثوق للشركات والمؤسسات في تقديم الخدمات المالية والإدارية، وأن نساهم بفاعلية في تطوير بيئة الأعمال.
+                    </p>
+                </div>
+                <!-- Mission -->
+                <div class="bg-emerald-800/50 p-8 rounded-2xl border border-emerald-700 hover:bg-emerald-800 transition-colors">
+                    <div class="bg-emerald-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg">
+                        <i data-lucide="trending-up" class="text-white w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">رسالتنا</h3>
+                    <p class="text-emerald-100 leading-relaxed">
+                        تقديم خدمات مهنية عالية الجودة تتسم بالنزاهة والشفافية، وتمكين عملائنا من تحقيق أهدافهم من خلال تقديم استشارات دقيقة وحلول عملية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center mb-16">
+            <span class="text-emerald-600 font-bold uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full text-sm">خدماتنا</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">حلول شاملة لتنمية أعمالك</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">
+                نقدم مجموعة متكاملة من الخدمات المصممة خصيصاً لتلبية احتياجاتك، بدءاً من التأسيس ووصولاً إلى التوسع والاستدامة.
+            </p>
+        </div>
+
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="calculator" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">التدقيق والمراجعة</h3>
+                <p class="text-gray-600 mb-6">خدمات فحص القوائم المالية والضوابط الداخلية وإصدار تقارير مهنية معتمدة.</p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="scale" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">الضرائب والخدمات الضريبية</h3>
+                <p class="text-gray-600 mb-6">خدمات الإقرارات الضريبية، الفحص، إدارة المنازعات، والتخطيط الضريبي.</p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="building-2" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">تأسيس الشركات</h3>
+                <p class="text-gray-600 mb-6">تأسيس الشركات بجميع أنواعها، إجراءات الترخيص، وإعادة الهيكلة.</p>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="trending-up" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">الاستشارات المالية</h3>
+                <p class="text-gray-600 mb-6">تحليل مالي، دراسات جدوى، تقييم، موازنات، وإدارة مخاطر.</p>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="briefcase" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">التحكيم والخدمات القانونية</h3>
+                <p class="text-gray-600 mb-6">حل المنازعات التجارية، صياغة العقود، والدعم القانوني للأعمال.</p>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
+                <div class="w-14 h-14 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">التدريب وشهادات ISO</h3>
+                <p class="text-gray-600 mb-6">تأهيل الشركات للحصول على شهادات الجودة والأمن السيبراني والذكاء الاصطناعي.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors" class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-emerald-600 font-bold uppercase tracking-wider">قطاعات الأعمال</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-3">خبرة واسعة في قطاعات متعددة</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 text-center">
+                <!-- Sector Items -->
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="building-2" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">القطاع الصناعي</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="shopping-bag" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">القطاع التجاري</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="heart-pulse" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">القطاع الصحي</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="graduation-cap" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">قطاع التعليم</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="cpu" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">قطاع التكنولوجيا</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="construction" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">قطاع المقاولات</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="truck" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">قطاع اللوجستيات</h4>
+                </div>
+                <div class="bg-gray-50 hover:bg-emerald-600 hover:text-white p-6 rounded-xl transition-all duration-300 group cursor-pointer border border-gray-100 hover:shadow-lg">
+                    <i data-lucide="coffee" class="mx-auto mb-3 text-emerald-600 group-hover:text-white transition-colors w-8 h-8"></i>
+                    <h4 class="font-bold text-lg">القطاع الخدمي</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Opportunities -->
+    <section id="opportunities" class="py-20 bg-gray-900 text-white relative">
+        <img
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
+            alt="Chart"
+            class="absolute inset-0 w-full h-full object-cover opacity-10"
+        />
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">اكتشف الفرص الاستثمارية الواعدة</h2>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-10">
+                نقدم لك فرصاً استثمارية مدروسة بعناية تشمل التحليل المالي والتشغيلي لضمان أفضل العوائد. من الفرص الصناعية إلى التجارية، نحن بوابتك لاستثمار ناجح.
+            </p>
+            <div class="grid md:grid-cols-3 gap-6 text-right max-w-4xl mx-auto mb-10">
+                <div class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
+                    <h4 class="font-bold text-xl text-emerald-300 mb-2">مستشفى نيو هليوبوليس</h4>
+                    <p class="text-sm text-gray-300">فرصة استثمارية متميزة في القطاع الصحي مع دراسات جدوى مكتملة.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
+                    <h4 class="font-bold text-xl text-emerald-300 mb-2">فرص صناعية</h4>
+                    <p class="text-sm text-gray-300">شراكات واستحواذات في مصانع قائمة وجديدة.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur p-6 rounded-xl border border-white/10 hover:bg-white/20 transition-colors">
+                    <h4 class="font-bold text-xl text-emerald-300 mb-2">التقارير والمخاطر</h4>
+                    <p class="text-sm text-gray-300">تحليلات دقيقة للعائد والمخاطر لضمان أمان استثمارك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-emerald-50">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+                <!-- Info -->
+                <div class="md:w-1/2 p-10 md:p-14 space-y-8">
+                    <div>
+                        <span class="text-emerald-600 font-bold uppercase tracking-wider">تواصل معنا</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">نحن هنا لمساعدتك</h2>
+                        <p class="text-gray-600 mt-4">هل لديك استفسار أو ترغب في بدء مشروع جديد؟ فريقنا مستعد لتقديم الدعم والمشورة.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-100 p-3 rounded-full text-emerald-600"><i data-lucide="phone" class="w-6 h-6"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">اتصل بنا</h4>
+                                <p class="text-gray-600">+20 123 456 7890</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-100 p-3 rounded-full text-emerald-600"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">البريد الإلكتروني</h4>
+                                <p class="text-gray-600">info@anani-office.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="bg-emerald-100 p-3 rounded-full text-emerald-600"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">العنوان</h4>
+                                <p class="text-gray-600">القاهرة، مصر - التجمع الخامس، مبنى الأعمال</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="md:w-1/2 bg-emerald-600 p-10 md:p-14 text-white flex flex-col justify-center">
+                    <h3 class="text-2xl font-bold mb-6">أرسل لنا استفسارك</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح! سنتواصل معك قريباً.');">
+                        <input type="text" placeholder="الاسم الكامل" class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-emerald-200 focus:outline-none focus:bg-white/20 transition-colors" required />
+                        <input type="email" placeholder="البريد الإلكتروني" class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-emerald-200 focus:outline-none focus:bg-white/20 transition-colors" required />
+                        <select class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:bg-white/20 transition-colors cursor-pointer">
+                            <option class="text-gray-900" value="">اختر الخدمة المطلوبة</option>
+                            <option class="text-gray-900" value="audit">التدقيق والمراجعة</option>
+                            <option class="text-gray-900" value="tax">الضرائب</option>
+                            <option class="text-gray-900" value="legal">استشارات قانونية</option>
+                        </select>
+                        <textarea rows="4" placeholder="رسالتك" class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-emerald-200 focus:outline-none focus:bg-white/20 transition-colors resize-none" required></textarea>
+                        <button type="submit" class="w-full bg-white text-emerald-600 py-3 rounded-lg font-bold hover:bg-emerald-50 transition-colors shadow-lg">
+                            إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 bg-emerald-600 rounded flex items-center justify-center text-white font-bold">ع</div>
+                    <span class="text-2xl font-bold text-white">مكتب عناني</span>
+                </div>
+                <p class="text-gray-400 mb-6 max-w-sm">
+                    شريكك الموثوق في النجاح المالي والإداري. نقدم خدمات احترافية بمعايير عالمية لمساعدة عملائنا على النمو والازدهار.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">الرئيسية</a></li>
+                    <li><a href="#about" class="hover:text-emerald-400 transition-colors">من نحن</a></li>
+                    <li><a href="#services" class="hover:text-emerald-400 transition-colors">خدماتنا</a></li>
+                    <li><a href="#opportunities" class="hover:text-emerald-400 transition-colors">الفرص الاستثمارية</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">خدماتنا</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">التدقيق والمراجعة</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">الضرائب</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">تأسيس الشركات</a></li>
+                    <li><a href="#" class="hover:text-emerald-400 transition-colors">الاستشارات المالية</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+            <p>جميع الحقوق محفوظة © <span id="year"></span> مكتب عناني للمحاسبة والمراجعة.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Effect for Navbar
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const brandText = document.getElementById('brand-text');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-xl', 'py-2');
+                navbar.classList.remove('bg-emerald-900/95', 'backdrop-blur-sm', 'shadow-lg', 'py-3');
+
+                brandText.classList.remove('text-white');
+                brandText.classList.add('text-emerald-900');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white', 'hover:text-emerald-200');
+                    link.classList.add('text-gray-700', 'hover:text-emerald-600');
+                });
+
+                const svg = menuBtn.querySelector('svg');
+                if(svg) svg.style.stroke = '#1f2937';
+
+            } else {
+                navbar.classList.add('bg-emerald-900/95', 'backdrop-blur-sm', 'shadow-lg', 'py-3');
+                navbar.classList.remove('bg-white', 'shadow-xl', 'py-2');
+
+                brandText.classList.add('text-white');
+                brandText.classList.remove('text-emerald-900');
+
+                navLinks.forEach(link => {
+                    link.classList.add('text-white', 'hover:text-emerald-200');
+                    link.classList.remove('text-gray-700', 'hover:text-emerald-600');
+                });
+
+                const svg = menuBtn.querySelector('svg');
+                if(svg) svg.style.stroke = 'white';
+            }
+        });
+    </script>
+</body>
+</html>
