@@ -66,6 +66,9 @@
             <a href="{{ route('industries') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.industries') }}</a>
 
+            <a href="{{ route('achievements') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.achievements') }}</a>
+
             <a href="#contact"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
         </div>
@@ -175,6 +178,9 @@
 
         <a href="{{ route('industries') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.industries') }}</a>
+
+        <a href="{{ route('achievements') }}"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.achievements') }}</a>
 
         <a href="#contact"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>

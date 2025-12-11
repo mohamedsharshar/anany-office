@@ -22,6 +22,10 @@ Route::get('/industries', function () {
     return view('industries');
 })->name('industries');
 
+Route::get('/achievements', function () {
+    return view('achievements');
+})->name('achievements');
+
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {
     Route::get('/audit', function () {

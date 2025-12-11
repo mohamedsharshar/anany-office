@@ -20,4 +20,5 @@ return [
     'brand' => 'مكتب عناني',
     'app_name' => 'مكتب عناني',
     'industries' => 'القطاعات',
+    'achievements' => 'الإنجازات',
 ];

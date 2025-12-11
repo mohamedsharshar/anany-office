@@ -20,4 +20,5 @@ return [
     'brand' => 'Anany Office',
     'app_name' => 'Anany Office',
     'industries' => 'Industries',
+    'achievements' => 'Achievements',
 ];
