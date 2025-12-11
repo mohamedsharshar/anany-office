@@ -403,10 +403,9 @@
                 <!-- Info -->
                 <div class="md:w-1/2 p-10 md:p-14 space-y-8">
                     <div>
-                        <span class="text-blue-600 font-bold uppercase tracking-wider">تواصل معنا</span>
-                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">نحن هنا لمساعدتك</h2>
-                        <p class="text-gray-600 mt-4">هل لديك استفسار أو ترغب في بدء مشروع جديد؟ فريقنا مستعد لتقديم
-                            الدعم والمشورة.</p>
+                        <span class="text-blue-600 font-bold uppercase tracking-wider">{{ __('home.contact_section_title') }}</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">{{ __('home.contact_section_heading') }}</h2>
+                        <p class="text-gray-600 mt-4">{{ __('home.contact_section_desc') }}</p>
                     </div>
 
                     <div class="space-y-6">
@@ -414,24 +413,24 @@
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="phone"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">اتصل بنا</h4>
-                                <p class="text-gray-600">+20 123 456 7890</p>
+                                <h4 class="font-bold text-gray-900">{{ __('home.contact_phone_label') }}</h4>
+                                <p class="text-gray-600">{{ __('home.contact_phone') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="mail"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">البريد الإلكتروني</h4>
-                                <p class="text-gray-600">info@anani-office.com</p>
+                                <h4 class="font-bold text-gray-900">{{ __('home.contact_email_label') }}</h4>
+                                <p class="text-gray-600">{{ __('home.contact_email') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="map-pin"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">العنوان</h4>
-                                <p class="text-gray-600">القاهرة، مصر - التجمع الخامس، مبنى الأعمال</p>
+                                <h4 class="font-bold text-gray-900">{{ __('home.contact_address_label') }}</h4>
+                                <p class="text-gray-600">{{ __('home.contact_address') }}</p>
                             </div>
                         </div>
                     </div>
@@ -439,28 +438,27 @@
 
                 <!-- Form -->
                 <div class="md:w-1/2 bg-blue-600 p-10 md:p-14 text-white flex flex-col justify-center">
-                    <h3 class="text-2xl font-bold mb-6">أرسل لنا استفسارك</h3>
+                    <h3 class="text-2xl font-bold mb-6">{{ __('home.contact_form_title') }}</h3>
                     <form class="space-y-4"
                         onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح! سنتواصل معك قريباً.');">
-                        <input type="text" placeholder="الاسم الكامل"
+                        <input type="text" placeholder="{{ __('home.contact_form_name') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
                             required />
-                        <input type="email" placeholder="البريد الإلكتروني"
+                        <input type="email" placeholder="{{ __('home.contact_form_email') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
                             required />
                         <select
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:bg-white/20 transition-colors cursor-pointer">
-                            <option class="text-gray-900" value="">اختر الخدمة المطلوبة</option>
-                            <option class="text-gray-900" value="audit">التدقيق والمراجعة</option>
-                            <option class="text-gray-900" value="tax">الضرائب</option>
-                            <option class="text-gray-900" value="legal">استشارات قانونية</option>
+                            <option class="text-gray-900" value="">{{ __('home.contact_form_service') }}</option>
+                            <option class="text-gray-900" value="audit">{{ __('home.contact_service_audit') }}</option>
+                            <option class="text-gray-900" value="tax">{{ __('home.contact_service_tax') }}</option>
+                            <option class="text-gray-900" value="legal">{{ __('home.contact_service_legal') }}</option>
                         </select>
-                        <textarea rows="4" placeholder="رسالتك"
+                        <textarea rows="4" placeholder="{{ __('home.contact_form_message') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
                             required></textarea>
                         <button
-                            class="w-full bg-white text-blue-900 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors shadow-lg">إرسال
-                            الرسالة</button>
+                            class="w-full bg-white text-blue-900 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors shadow-lg">{{ __('home.contact_form_submit') }}</button>
                     </form>
                 </div>
             </div>

@@ -84,4 +84,13 @@ return [
     'error' => 'Error',
     'confirm_delete' => 'Are you sure you want to delete?',
     'delete_warning' => 'This action cannot be undone',
+    'dashboard_welcome' => 'Welcome,',
+    'dashboard_overview' => 'Overview of Anany Auditing Office Activities',
+    'available_services' => 'Available Services',
+    'active_sessions' => 'Active Sessions',
+    'quick_actions' => 'Quick Actions',
+    'add_new_user' => 'Add New User',
+    'create_report' => 'Create Report',
+    'system_settings' => 'System Settings',
+    'recent_activity' => 'Recent Activity',
 ];

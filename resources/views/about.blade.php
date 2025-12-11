@@ -164,7 +164,7 @@
                         <i data-lucide="shield-check" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">{{ __('about.value_1') }}</h3>
-                    <p class="text-blue-100 text-sm">نلتزم بأعلى المعايير الأخلاقية والصدق في جميع تعاملاتنا المهنية.
+                    <p class="text-blue-100 text-sm">{{ __('about.value_1_desc') }}
                     </p>
                 </div>
 
@@ -176,7 +176,7 @@
                         <i data-lucide="star" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">{{ __('about.value_2') }}</h3>
-                    <p class="text-blue-100 text-sm">نسعى دائماً لتجاوز توقعات العملاء وتقديم مخرجات عالية الدقة.</p>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_2_desc') }}</p>
                 </div>
 
                 <!-- Value 3 -->
@@ -187,7 +187,7 @@
                         <i data-lucide="lock" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">{{ __('about.value_3') }}</h3>
-                    <p class="text-blue-100 text-sm">نحافظ على سرية معلومات عملائنا كأمانة مقدسة وركن أساسي للثقة.</p>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_3_desc') }}</p>
                 </div>
 
                 <!-- Value 4 -->
@@ -197,8 +197,8 @@
                         class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="lightbulb" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">الابتكار</h3>
-                    <p class="text-blue-100 text-sm">نطور حلولاً إبداعية لمواجهة التحديات المالية والإدارية المعقدة.</p>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_4') }}</h3>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_4_desc') }}</p>
                 </div>
             </div>
         </div>
@@ -209,25 +209,23 @@
         <div class="container mx-auto px-4">
             <div class="flex flex-col md:flex-row items-center gap-12 mb-16">
                 <div class="md:w-1/2">
-                    <span class="text-blue-600 font-bold uppercase tracking-wider">خبرات المكتب</span>
-                    <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">سجل حافل بالإنجازات</h2>
+                    <span class="text-blue-600 font-bold uppercase tracking-wider">{{ __('about.experience_title') }}</span>
+                    <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">{{ __('about.experience_subtitle') }}</h2>
                     <p class="text-gray-600 leading-relaxed text-justify">
-                        يمتلك مكتب عناني خبرة واسعة تمتد لسنوات عديدة في خدمة قطاعات متنوعة. لقد ساهمنا في نجاح مئات
-                        الشركات من خلال تقديم استشارات دقيقة وحلول عملية. تشمل خبراتنا التعامل مع تحديات الضرائب
-                        المعقدة، تأسيس الشركات الكبرى، وإدارة عمليات التدقيق لكيانات اقتصادية ضخمة.
+                        {{ __('about.experience_desc') }}
                     </p>
                     <ul class="mt-6 space-y-3">
                         <li class="flex items-center gap-3 text-gray-700 font-medium">
                             <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            إنجاز أكثر من 500 مشروع تدقيق ومراجعة.
+                            {{ __('about.achievement_1') }}
                         </li>
                         <li class="flex items-center gap-3 text-gray-700 font-medium">
                             <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            تسوية منازعات ضريبية بقيم تتجاوز الملايين.
+                            {{ __('about.achievement_2') }}
                         </li>
                         <li class="flex items-center gap-3 text-gray-700 font-medium">
                             <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            تقديم استشارات هيكلة لشركات مساهمة.
+                            {{ __('about.achievement_3') }}
                         </li>
                     </ul>
                 </div>
@@ -235,22 +233,22 @@
                     <div
                         class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">500+</h4>
-                        <p class="text-gray-600">عميل سعيد</p>
+                        <p class="text-gray-600">{{ __('about.stat_clients') }}</p>
                     </div>
                     <div
                         class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">25+</h4>
-                        <p class="text-gray-600">سنة خبرة</p>
+                        <p class="text-gray-600">{{ __('about.stat_years') }}</p>
                     </div>
                     <div
                         class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">50+</h4>
-                        <p class="text-gray-600">خبير ومستشار</p>
+                        <p class="text-gray-600">{{ __('about.stat_experts') }}</p>
                     </div>
                     <div
                         class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">100%</h4>
-                        <p class="text-gray-600">نسبة الالتزام</p>
+                        <p class="text-gray-600">{{ __('about.stat_commitment') }}</p>
                     </div>
                 </div>
             </div>
@@ -261,9 +259,8 @@
     <section class="py-20 bg-gray-50 overflow-hidden">
         <div class="container mx-auto px-4 text-center">
             <span
-                class="text-blue-600 font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-sm border border-blue-100">الهيكل
-                التنظيمي</span>
-            <h2 class="text-3xl font-bold text-gray-900 mt-4 mb-12">فريق متكامل يعمل بتناغم</h2>
+                class="text-blue-600 font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-sm border border-blue-100">{{ __('about.structure_title') }}</span>
+            <h2 class="text-3xl font-bold text-gray-900 mt-4 mb-12">{{ __('about.structure_subtitle') }}</h2>
 
             <!-- Desktop Structure Tree Visualization -->
             <div class="hidden md:flex flex-col items-center">
@@ -271,8 +268,8 @@
                 <div
                     class="bg-blue-900 text-white p-6 rounded-xl shadow-lg w-64 z-10 hover:scale-105 transition-transform">
                     <i data-lucide="users" class="mx-auto mb-2 w-8 h-8"></i>
-                    <h3 class="font-bold text-lg">الإدارة العليا</h3>
-                    <p class="text-blue-200 text-sm">مجلس الإدارة / المدير العام</p>
+                    <h3 class="font-bold text-lg">{{ __('about.structure_top') }}</h3>
+                    <p class="text-blue-200 text-sm">{{ __('about.structure_top_desc') }}</p>
                 </div>
 
                 <!-- Vertical Line -->
@@ -299,7 +296,7 @@
                             class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="calculator" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">إدارة التدقيق والمراجعة</h4>
+                        <h4 class="font-bold text-gray-800">{{ __('about.dept_audit') }}</h4>
                     </div>
                     <!-- Dept 2 -->
                     <div
@@ -308,7 +305,7 @@
                             class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="file-text" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">إدارة الضرائب والزكاة</h4>
+                        <h4 class="font-bold text-gray-800">{{ __('about.dept_tax') }}</h4>
                     </div>
                     <!-- Dept 3 -->
                     <div
@@ -317,7 +314,7 @@
                             class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="briefcase" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">إدارة الاستشارات المالية</h4>
+                        <h4 class="font-bold text-gray-800">{{ __('about.dept_consulting') }}</h4>
                     </div>
                     <!-- Dept 4 -->
                     <div
@@ -326,7 +323,7 @@
                             class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="scale" class="w-6 h-6"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">إدارة الشؤون القانونية</h4>
+                        <h4 class="font-bold text-gray-800">{{ __('about.dept_legal') }}</h4>
                     </div>
                 </div>
             </div>
@@ -334,20 +331,20 @@
             <!-- Mobile Structure Stack -->
             <div class="md:hidden space-y-4">
                 <div class="bg-blue-900 text-white p-4 rounded-lg shadow">
-                    <h3 class="font-bold">الإدارة العليا</h3>
+                    <h3 class="font-bold">{{ __('about.structure_top') }}</h3>
                 </div>
                 <div class="flex justify-center"><i data-lucide="arrow-down" class="text-gray-400"></i></div>
                 <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">إدارة التدقيق والمراجعة</h4>
+                    <h4 class="font-bold">{{ __('about.dept_audit') }}</h4>
                 </div>
                 <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">إدارة الضرائب</h4>
+                    <h4 class="font-bold">{{ __('about.dept_tax') }}</h4>
                 </div>
                 <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">إدارة الاستشارات المالية</h4>
+                    <h4 class="font-bold">{{ __('about.dept_consulting') }}</h4>
                 </div>
                 <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">إدارة الشؤون القانونية</h4>
+                    <h4 class="font-bold">{{ __('about.dept_legal') }}</h4>
                 </div>
             </div>
         </div>
@@ -356,36 +353,35 @@
     <!-- 6. Professional Bodies -->
     <section class="py-20 bg-white border-t border-gray-100">
         <div class="container mx-auto px-4 text-center">
-            <h2 class="text-2xl font-bold text-gray-800 mb-10">الجهات المهنية ذات العلاقة</h2>
-            <p class="text-gray-500 mb-10 max-w-2xl mx-auto">نعتز بتعاوننا وعضويتنا في كبرى الهيئات والمؤسسات الرسمية
-                والمهنية</p>
+            <h2 class="text-2xl font-bold text-gray-800 mb-10">{{ __('about.partners_title') }}</h2>
+            <p class="text-gray-500 mb-10 max-w-2xl mx-auto">{{ __('about.partners_desc') }}</p>
 
             <div
                 class="flex flex-wrap justify-center gap-8 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
                 <div
                     class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="building" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">وزارة المالية</span>
+                    <span class="font-bold text-gray-700">{{ __('about.partner_finance') }}</span>
                 </div>
                 <div
                     class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="file-check" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">مصلحة الضرائب المصرية</span>
+                    <span class="font-bold text-gray-700">{{ __('about.partner_tax') }}</span>
                 </div>
                 <div
                     class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="award" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">جمعية المحاسبين والمراجعين</span>
+                    <span class="font-bold text-gray-700">{{ __('about.partner_accountants') }}</span>
                 </div>
                 <div
                     class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="globe-2" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">الهيئة العامة للاستثمار</span>
+                    <span class="font-bold text-gray-700">{{ __('about.partner_investment') }}</span>
                 </div>
                 <div
                     class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="bar-chart-3" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">الرقابة المالية</span>
+                    <span class="font-bold text-gray-700">{{ __('about.partner_control') }}</span>
                 </div>
             </div>
         </div>

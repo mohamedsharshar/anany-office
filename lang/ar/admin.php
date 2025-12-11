@@ -84,4 +84,13 @@ return [
     'error' => 'خطأ',
     'confirm_delete' => 'هل أنت متأكد من الحذف؟',
     'delete_warning' => 'لا يمكن التراجع عن هذا الإجراء',
+    'dashboard_welcome' => 'مرحباً،',
+    'dashboard_overview' => 'نظرة عامة على نشاطات مكتب عناني للتدقيق والمراجعة',
+    'available_services' => 'الخدمات المتاحة',
+    'active_sessions' => 'الجلسات النشطة',
+    'quick_actions' => 'إجراءات سريعة',
+    'add_new_user' => 'إضافة مستخدم جديد',
+    'create_report' => 'إنشاء تقرير',
+    'system_settings' => 'إعدادات النظام',
+    'recent_activity' => 'النشاطات الأخيرة',
 ];
