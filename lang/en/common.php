@@ -23,8 +23,8 @@ return [
     'friday_closed' => 'Friday: Closed',
 
     // Footer
-    'footer_about_title' => 'About Anany Office',
-    'footer_about_desc' => 'Your trusted partner for financial success. We provide professional services with international standards in audit, tax, and financial consulting.',
+    'footer_about_title' => 'Anany Audit & Assurance Firm',
+    'footer_about_desc' => 'A comprehensive professional institution providing audit, tax, financial advisory, compliance, governance, and arbitration services, in accordance with International Standards (ISA) and Egyptian Standards.',
     'quick_links' => 'Quick Links',
     'our_services' => 'Our Services',
     'about_us' => 'About Us',
@@ -39,7 +39,7 @@ return [
 
     // Copyright
     'all_rights_reserved' => 'All Rights Reserved',
-    'copyright' => '© 2025 Anany Office. All Rights Reserved.',
+    'copyright' => '© 2025 Anany Audit & Assurance Firm. All Rights Reserved.',
 
     // Validation
     'required_field' => 'This field is required',
