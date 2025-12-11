@@ -16,15 +16,15 @@
         <!-- Center Menu Links -->
         <div class="hidden lg:flex gap-8 items-center">
             <a href="{{ route('home') }}"
-                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">الرئيسية</a>
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.home') }}</a>
             <a href="{{ route('about') }}"
-                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">من نحن</a>
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.about') }}</a>
 
             <!-- Services Dropdown -->
             <div class="relative group">
                 <button
                     class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1">
-                    خدماتنا
+                    {{ __('nav.services') }}
                     <i data-lucide="chevron-down" class="w-4 h-4"></i>
                 </button>
                 <div
@@ -32,58 +32,57 @@
                     <a href="{{ route('services.audit') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="file-check" class="w-4 h-4 inline ml-2"></i>
-                        التدقيق والمراجعة
+                        {{ __('nav.audit') }}
                     </a>
                     <a href="{{ route('services.tax') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="receipt" class="w-4 h-4 inline ml-2"></i>
-                        الضرائب والخدمات الضريبية
+                        {{ __('nav.tax') }}
                     </a>
                     <a href="{{ route('services.corporate') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="building-2" class="w-4 h-4 inline ml-2"></i>
-                        تأسيس الشركات وإعادة الهيكلة
+                        {{ __('nav.corporate') }}
                     </a>
                     <a href="{{ route('services.advisory') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="trending-up" class="w-4 h-4 inline ml-2"></i>
-                        الاستشارات المالية
+                        {{ __('nav.advisory') }}
                     </a>
                     <a href="{{ route('services.legal') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="scale" class="w-4 h-4 inline ml-2"></i>
-                        التحكيم والخدمات القانونية
+                        {{ __('nav.legal') }}
                     </a>
                     <a href="{{ route('services.advanced') }}"
                         class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i data-lucide="shield-check" class="w-4 h-4 inline ml-2"></i>
-                        الخدمات المهنية المتقدمة
+                        {{ __('nav.advanced') }}
                     </a>
                 </div>
             </div>
 
+            <a href="#contact"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
+        </div>
+
+        <!-- Auth & Language Section -->
+        <div class="hidden lg:flex gap-4 items-center">
             <!-- Language Switcher -->
             @if(app()->getLocale() == 'ar')
                 <a href="{{ route('locale', 'en') }}"
-                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1">
+                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1 border border-white/30 rounded-full px-3 py-1">
                     <span>En</span>
                     <i data-lucide="globe" class="w-4 h-4"></i>
                 </a>
             @else
                 <a href="{{ route('locale', 'ar') }}"
-                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1">
+                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1 border border-white/30 rounded-full px-3 py-1">
                     <span>عربي</span>
                     <i data-lucide="globe" class="w-4 h-4"></i>
                 </a>
             @endif
 
-            <a href="#contact"
-                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">تواصل
-                معنا</a>
-        </div>
-
-        <!-- Auth Section -->
-        <div class="hidden lg:flex gap-4 items-center">
             @auth
                 <!-- Profile Dropdown -->
                 <div class="relative">
@@ -101,13 +100,13 @@
                             <a href="{{ route('dashboard') }}"
                                 class="block px-4 py-2 text-gray-700 hover:bg-blue-50 transition-colors">
                                 <i data-lucide="layout-dashboard" class="w-4 h-4 inline ml-2"></i>
-                                لوحة التحكم
+                                {{ __('nav.dashboard') }}
                             </a>
                         @endif
                         <a href="{{ route('profile.edit') }}"
                             class="block px-4 py-2 text-gray-700 hover:bg-blue-50 transition-colors">
                             <i data-lucide="user" class="w-4 h-4 inline ml-2"></i>
-                            الملف الشخصي
+                            {{ __('nav.profile') }}
                         </a>
                         <hr class="my-2">
                         <form method="POST" action="{{ route('logout') }}">
@@ -115,18 +114,17 @@
                             <button type="submit"
                                 class="w-full text-right px-4 py-2 text-red-600 hover:bg-red-50 transition-colors">
                                 <i data-lucide="log-out" class="w-4 h-4 inline ml-2"></i>
-                                تسجيل الخروج
+                                {{ __('nav.logout') }}
                             </button>
                         </form>
                     </div>
                 </div>
             @else
                 <a href="{{ route('login') }}"
-                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">تسجيل
-                    الدخول</a>
+                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.login') }}</a>
                 <a href="{{ route('register') }}"
                     class="bg-blue-500 hover:bg-blue-400 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg">
-                    إنشاء حساب
+                    {{ __('nav.register') }}
                 </a>
             @endauth
         </div>

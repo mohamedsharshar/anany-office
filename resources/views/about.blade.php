@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتب عناني - من نحن</title>
+    <title>{{ __('about.title') }}</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -44,6 +45,7 @@
         html {
             scroll-behavior: smooth;
         }
+
         .about-header-bg {
             background-image: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
@@ -52,6 +54,7 @@
         }
     </style>
 </head>
+
 <body class="font-sans text-gray-800 bg-gray-50 overflow-x-hidden">
 
     <!-- Navbar Component -->
@@ -60,8 +63,8 @@
     <!-- Page Header -->
     <header class="about-header-bg h-[40vh] min-h-[300px] flex items-center justify-center relative">
         <div class="container mx-auto px-4 text-center text-white z-10">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">من نحن</h1>
-            <p class="text-xl text-blue-100 max-w-2xl mx-auto">تاريخ عريق من التميز المهني ومستقبل طموح في عالم المال والأعمال</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{{ __('about.hero_title') }}</h1>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto">{{ __('about.hero_subtitle') }}</p>
         </div>
     </header>
 
@@ -72,21 +75,25 @@
                 <div class="md:w-1/2">
                     <div class="relative">
                         <div class="absolute -top-4 -right-4 w-24 h-24 bg-blue-100 rounded-full opacity-50 z-0"></div>
-                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="About Anani Office" class="rounded-2xl shadow-xl relative z-10 w-full object-cover h-[400px]">
-                        <div class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-6 rounded-xl shadow-lg z-20 hidden md:block">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                            alt="About Anani Office"
+                            class="rounded-2xl shadow-xl relative z-10 w-full object-cover h-[400px]">
+                        <div
+                            class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-6 rounded-xl shadow-lg z-20 hidden md:block">
                             <p class="text-3xl font-bold">+25</p>
-                            <p class="text-sm opacity-90">عاماً من الخبرة</p>
+                            <p class="text-sm opacity-90">{{ __('home.stats_experience') }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="md:w-1/2 space-y-6">
-                    <span class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full text-sm">تعريف المكتب</span>
-                    <h2 class="text-3xl font-bold text-gray-900">شريكك الموثوق للنمو والاستدامة</h2>
+                    <span
+                        class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full text-sm">{{ __('about.hero_title') }}</span>
+                    <h2 class="text-3xl font-bold text-gray-900">{{ __('about.hero_subtitle') }}</h2>
                     <p class="text-gray-600 leading-loose text-lg text-justify">
-                        مكتب عناني هو مؤسسة مهنية رائدة متخصصة في تقديم خدمات المحاسبة، المراجعة، الاستشارات الضريبية، والمالية. تأسس المكتب بهدف سد الفجوة بين الخدمات التقليدية واحتياجات السوق المتطورة.
+                        {{ __('about.story_desc_1') }}
                     </p>
                     <p class="text-gray-600 leading-loose text-lg text-justify">
-                        نحن نعمل كشريك استراتيجي لعملائنا، حيث نقدم لهم الدعم اللازم لاتخاذ القرارات الصائبة، ونساعدهم على الامتثال للقوانين واللوائح المحلية والدولية بكفاءة عالية.
+                        {{ __('about.story_desc_2') }}
                     </p>
                 </div>
             </div>
@@ -98,28 +105,30 @@
         <div class="container mx-auto px-4">
             <div class="grid md:grid-cols-2 gap-8">
                 <!-- Vision -->
-                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600 hover:shadow-lg transition-shadow">
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600 hover:shadow-lg transition-shadow">
                     <div class="flex items-center gap-4 mb-4">
                         <div class="bg-blue-100 p-3 rounded-full text-blue-600">
                             <i data-lucide="telescope" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900">رؤيتنا</h3>
+                        <h3 class="text-2xl font-bold text-gray-900">{{ __('about.vision_title') }}</h3>
                     </div>
                     <p class="text-gray-600 leading-relaxed text-lg">
-                        أن نكون المكتب الرائد والمرجع الأول في مجال الخدمات المهنية والاستشارية في المنطقة، وأن نُعرف بتميزنا في تقديم حلول مبتكرة تساهم في تحقيق الطموحات المهنية طويلة المدى لعملائنا وموظفينا.
+                        {{ __('about.vision_desc') }}
                     </p>
                 </div>
 
                 <!-- Mission -->
-                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-green-500 hover:shadow-lg transition-shadow">
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-green-500 hover:shadow-lg transition-shadow">
                     <div class="flex items-center gap-4 mb-4">
                         <div class="bg-green-100 p-3 rounded-full text-green-600">
                             <i data-lucide="target" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900">رسالتنا</h3>
+                        <h3 class="text-2xl font-bold text-gray-900">{{ __('about.mission_title') }}</h3>
                     </div>
                     <p class="text-gray-600 leading-relaxed text-lg">
-                        تقديم خدمات مهنية متكاملة بأعلى معايير الجودة، تركز على تحقيق القيمة المضافة، وبناء علاقات طويلة الأمد قائمة على الثقة والنزاهة، والمساهمة في نجاح عملائنا من خلال الخبرة العميقة والفهم الدقيق لبيئة الأعمال.
+                        {{ __('about.mission_desc') }}
                     </p>
                 </div>
             </div>
@@ -133,7 +142,7 @@
             <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
                     </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill="url(#grid)" />
@@ -142,41 +151,50 @@
 
         <div class="container mx-auto px-4 relative z-10">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">قيمنا الراسخة</h2>
-                <p class="text-blue-200 max-w-2xl mx-auto">المبادئ التي نرتكز عليها في كل خطوة وكل قرار نتخذه</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">{{ __('about.values_title') }}</h2>
+                <p class="text-blue-200 max-w-2xl mx-auto">{{ __('about.hero_subtitle') }}</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Value 1 -->
-                <div class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="shield-check" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">النزاهة</h3>
-                    <p class="text-blue-100 text-sm">نلتزم بأعلى المعايير الأخلاقية والصدق في جميع تعاملاتنا المهنية.</p>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_1') }}</h3>
+                    <p class="text-blue-100 text-sm">نلتزم بأعلى المعايير الأخلاقية والصدق في جميع تعاملاتنا المهنية.
+                    </p>
                 </div>
 
                 <!-- Value 2 -->
-                <div class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="star" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">التميز</h3>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_2') }}</h3>
                     <p class="text-blue-100 text-sm">نسعى دائماً لتجاوز توقعات العملاء وتقديم مخرجات عالية الدقة.</p>
                 </div>
 
                 <!-- Value 3 -->
-                <div class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="lock" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">السرية</h3>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_3') }}</h3>
                     <p class="text-blue-100 text-sm">نحافظ على سرية معلومات عملائنا كأمانة مقدسة وركن أساسي للثقة.</p>
                 </div>
 
                 <!-- Value 4 -->
-                <div class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="lightbulb" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">الابتكار</h3>
@@ -194,7 +212,9 @@
                     <span class="text-blue-600 font-bold uppercase tracking-wider">خبرات المكتب</span>
                     <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">سجل حافل بالإنجازات</h2>
                     <p class="text-gray-600 leading-relaxed text-justify">
-                        يمتلك مكتب عناني خبرة واسعة تمتد لسنوات عديدة في خدمة قطاعات متنوعة. لقد ساهمنا في نجاح مئات الشركات من خلال تقديم استشارات دقيقة وحلول عملية. تشمل خبراتنا التعامل مع تحديات الضرائب المعقدة، تأسيس الشركات الكبرى، وإدارة عمليات التدقيق لكيانات اقتصادية ضخمة.
+                        يمتلك مكتب عناني خبرة واسعة تمتد لسنوات عديدة في خدمة قطاعات متنوعة. لقد ساهمنا في نجاح مئات
+                        الشركات من خلال تقديم استشارات دقيقة وحلول عملية. تشمل خبراتنا التعامل مع تحديات الضرائب
+                        المعقدة، تأسيس الشركات الكبرى، وإدارة عمليات التدقيق لكيانات اقتصادية ضخمة.
                     </p>
                     <ul class="mt-6 space-y-3">
                         <li class="flex items-center gap-3 text-gray-700 font-medium">
@@ -212,19 +232,23 @@
                     </ul>
                 </div>
                 <div class="md:w-1/2 grid grid-cols-2 gap-4">
-                    <div class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
+                    <div
+                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">500+</h4>
                         <p class="text-gray-600">عميل سعيد</p>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
+                    <div
+                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">25+</h4>
                         <p class="text-gray-600">سنة خبرة</p>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
+                    <div
+                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">50+</h4>
                         <p class="text-gray-600">خبير ومستشار</p>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
+                    <div
+                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
                         <h4 class="text-4xl font-extrabold text-blue-600 mb-2">100%</h4>
                         <p class="text-gray-600">نسبة الالتزام</p>
                     </div>
@@ -236,13 +260,16 @@
     <!-- 5. Organizational Structure -->
     <section class="py-20 bg-gray-50 overflow-hidden">
         <div class="container mx-auto px-4 text-center">
-            <span class="text-blue-600 font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-sm border border-blue-100">الهيكل التنظيمي</span>
+            <span
+                class="text-blue-600 font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-sm border border-blue-100">الهيكل
+                التنظيمي</span>
             <h2 class="text-3xl font-bold text-gray-900 mt-4 mb-12">فريق متكامل يعمل بتناغم</h2>
 
             <!-- Desktop Structure Tree Visualization -->
             <div class="hidden md:flex flex-col items-center">
                 <!-- Level 1: Board/Manager -->
-                <div class="bg-blue-900 text-white p-6 rounded-xl shadow-lg w-64 z-10 hover:scale-105 transition-transform">
+                <div
+                    class="bg-blue-900 text-white p-6 rounded-xl shadow-lg w-64 z-10 hover:scale-105 transition-transform">
                     <i data-lucide="users" class="mx-auto mb-2 w-8 h-8"></i>
                     <h3 class="font-bold text-lg">الإدارة العليا</h3>
                     <p class="text-blue-200 text-sm">مجلس الإدارة / المدير العام</p>
@@ -266,29 +293,37 @@
                 <!-- Level 2: Departments -->
                 <div class="grid grid-cols-4 gap-6 w-full max-w-5xl">
                     <!-- Dept 1 -->
-                    <div class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="calculator" class="w-6 h-6"></i>
                         </div>
                         <h4 class="font-bold text-gray-800">إدارة التدقيق والمراجعة</h4>
                     </div>
                     <!-- Dept 2 -->
-                    <div class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="file-text" class="w-6 h-6"></i>
                         </div>
                         <h4 class="font-bold text-gray-800">إدارة الضرائب والزكاة</h4>
                     </div>
                     <!-- Dept 3 -->
-                    <div class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="briefcase" class="w-6 h-6"></i>
                         </div>
                         <h4 class="font-bold text-gray-800">إدارة الاستشارات المالية</h4>
                     </div>
                     <!-- Dept 4 -->
-                    <div class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
-                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        <div
+                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
                             <i data-lucide="scale" class="w-6 h-6"></i>
                         </div>
                         <h4 class="font-bold text-gray-800">إدارة الشؤون القانونية</h4>
@@ -322,26 +357,33 @@
     <section class="py-20 bg-white border-t border-gray-100">
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-2xl font-bold text-gray-800 mb-10">الجهات المهنية ذات العلاقة</h2>
-            <p class="text-gray-500 mb-10 max-w-2xl mx-auto">نعتز بتعاوننا وعضويتنا في كبرى الهيئات والمؤسسات الرسمية والمهنية</p>
+            <p class="text-gray-500 mb-10 max-w-2xl mx-auto">نعتز بتعاوننا وعضويتنا في كبرى الهيئات والمؤسسات الرسمية
+                والمهنية</p>
 
-            <div class="flex flex-wrap justify-center gap-8 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-                <div class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
+            <div
+                class="flex flex-wrap justify-center gap-8 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                <div
+                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="building" class="w-6 h-6 text-gray-600"></i>
                     <span class="font-bold text-gray-700">وزارة المالية</span>
                 </div>
-                <div class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
+                <div
+                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="file-check" class="w-6 h-6 text-gray-600"></i>
                     <span class="font-bold text-gray-700">مصلحة الضرائب المصرية</span>
                 </div>
-                <div class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
+                <div
+                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="award" class="w-6 h-6 text-gray-600"></i>
                     <span class="font-bold text-gray-700">جمعية المحاسبين والمراجعين</span>
                 </div>
-                <div class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
+                <div
+                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="globe-2" class="w-6 h-6 text-gray-600"></i>
                     <span class="font-bold text-gray-700">الهيئة العامة للاستثمار</span>
                 </div>
-                <div class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
+                <div
+                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
                     <i data-lucide="bar-chart-3" class="w-6 h-6 text-gray-600"></i>
                     <span class="font-bold text-gray-700">الرقابة المالية</span>
                 </div>
@@ -357,5 +399,5 @@
         lucide.createIcons();
     </script>
 </body>
-</html>
 
+</html>
