@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 
 <head>
     <meta charset="UTF-8">
@@ -68,11 +68,11 @@
                 <i data-lucide="file-check" class="w-12 h-12"></i>
             </div>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
-                التدقيق والمراجعة
-                <span class="block text-2xl md:text-3xl font-light text-blue-200 mt-2">Audit & Assurance</span>
+                {{ __('services.audit.title') }}
+                <span
+                    class="block text-2xl md:text-3xl font-light text-blue-200 mt-2">{{ __('services.audit.subtitle') }}</span>
             </h1>
-            <p class="text-xl text-blue-100 max-w-3xl mx-auto">نقدم خدمات تدقيق ومراجعة احترافية تضمن دقة وشفافية
-                القوائم المالية وفقاً لأعلى المعايير المهنية</p>
+            <p class="text-xl text-blue-100 max-w-3xl mx-auto">{{ __('services.audit.hero_desc') }}</p>
         </div>
     </header>
 
@@ -80,11 +80,13 @@
     <div class="bg-white border-b border-gray-200 py-4">
         <div class="container mx-auto px-4">
             <div class="flex items-center gap-2 text-sm text-gray-600">
-                <a href="{{ route('home') }}" class="hover:text-blue-600 transition-colors">الرئيسية</a>
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span>خدماتنا</span>
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span class="text-blue-600 font-medium">التدقيق والمراجعة</span>
+                <a href="{{ route('home') }}" class="hover:text-blue-600 transition-colors">{{ __('nav.home') }}</a>
+                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
+                    class="w-4 h-4"></i>
+                <span>{{ __('nav.services') }}</span>
+                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
+                    class="w-4 h-4"></i>
+                <span class="text-blue-600 font-medium">{{ __('services.audit.title') }}</span>
             </div>
         </div>
     </div>
@@ -94,14 +96,10 @@
         <div class="container mx-auto px-4">
             <div class="max-w-4xl mx-auto text-center mb-12">
                 <span
-                    class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-4 py-2 rounded-full text-sm">نظرة
-                    عامة</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-6 mb-6">خدمات تدقيق ومراجعة شاملة</h2>
+                    class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-4 py-2 rounded-full text-sm">{{ __('services.audit.overview_badge') }}</span>
+                <h2 class="text-3xl font-bold text-gray-900 mt-6 mb-6">{{ __('services.audit.overview_title') }}</h2>
                 <p class="text-gray-600 text-lg leading-relaxed text-justify">
-                    يقدم مكتب عناني خدمات التدقيق والمراجعة المتخصصة للشركات والمؤسسات من مختلف الأحجام والقطاعات. نحن
-                    نلتزم بأعلى معايير الجودة والنزاهة المهنية، ونعمل على ضمان موثوقية المعلومات المالية وتعزيز ثقة
-                    أصحاب المصلحة. فريقنا من المراجعين المعتمدين يمتلك خبرة واسعة في تطبيق المعايير الدولية والمحلية
-                    للمراجعة.
+                    {{ __('services.audit.overview_text') }}
                 </p>
             </div>
         </div>
@@ -116,19 +114,19 @@
                 class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-blue-800 rtl:divide-x-reverse">
                 <div class="p-4">
                     <h3 class="text-4xl font-bold text-blue-300 mb-2">+25</h3>
-                    <p class="text-blue-100/80">عاماً من الخبرة</p>
+                    <p class="text-blue-100/80">{{ __('services.audit.stats.years') }}</p>
                 </div>
                 <div class="p-4">
                     <h3 class="text-4xl font-bold text-blue-300 mb-2">100%</h3>
-                    <p class="text-blue-100/80">نسبة الامتثال</p>
+                    <p class="text-blue-100/80">{{ __('services.audit.stats.compliance') }}</p>
                 </div>
                 <div class="p-4">
                     <h3 class="text-4xl font-bold text-blue-300 mb-2">+500</h3>
-                    <p class="text-blue-100/80">عملية تدقيق</p>
+                    <p class="text-blue-100/80">{{ __('services.audit.stats.audits') }}</p>
                 </div>
                 <div class="p-4">
                     <h3 class="text-4xl font-bold text-blue-300 mb-2">ISO</h3>
-                    <p class="text-blue-100/80">معايير الجودة</p>
+                    <p class="text-blue-100/80">{{ __('services.audit.stats.standards') }}</p>
                 </div>
             </div>
         </div>
@@ -138,9 +136,8 @@
     <section class="py-20 bg-gray-50">
         <div class="container mx-auto px-4">
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">منظومة التدقيق المتكاملة</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto text-lg">هيكلية دقيقة لخدمات المراجعة تغطي كافة جوانب العمل
-                    المالي</p>
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">{{ __('services.audit.services_title') }}</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">{{ __('services.audit.services_desc') }}</p>
             </div>
 
             <!-- Bento Grid Layout -->
@@ -157,20 +154,18 @@
                             class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-0 transition-transform duration-500">
                             <i data-lucide="file-check" class="w-8 h-8 text-white"></i>
                         </div>
-                        <h3 class="text-3xl font-bold text-gray-900 mb-4">مراجعة القوائم المالية</h3>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-4">{{ __('services.audit.financial_audit') }}</h3>
                         <p class="text-gray-600 text-lg leading-relaxed mb-6 flex-grow">
-                            الركيزة الأساسية لخدماتنا. نقدم رأياً فنياً محايداً حول عدالة القوائم المالية، مما يعزز
-                            الثقة لدى المساهمين والمستثمرين والجهات الرقابية. نستخدم منهجية مبنية على المخاطر لتركيز
-                            جهودنا على المجالات الأكثر أهمية.
+                            {{ __('services.audit.financial_audit_desc') }}
                         </p>
                         <a href="#contact"
                             class="inline-flex items-center text-blue-600 font-bold hover:gap-2 transition-all">
-                            اطلب الخدمة <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                            {{ __('services.audit.cta_button') }} <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5 mx-2"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Internal Control (Tall Tile) -->
+                <!-- Internal Audit (Tall Tile) -->
                 <div
                     class="md:col-span-1 lg:col-span-1 row-span-2 bg-blue-900 text-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
                     <div
@@ -181,95 +176,67 @@
                             class="w-12 h-12 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center mb-6">
                             <i data-lucide="shield-check" class="w-6 h-6 text-blue-300"></i>
                         </div>
-                        <h3 class="text-2xl font-bold mb-4">فحص الضوابط الداخلية</h3>
+                        <h3 class="text-2xl font-bold mb-4">{{ __('services.audit.internal_audit') }}</h3>
                         <p class="text-blue-100 leading-relaxed text-sm flex-grow">
-                            نغوص في عمق العمليات لنقيم كفاءة نظم الرقابة. نحدد الثغرات قبل أن تتحول إلى مخاطر، ونضع
-                            خارطة طريق لتحصين أصول المنشأة.
+                            {{ __('services.audit.internal_audit_desc') }}
                         </p>
-                        <div class="mt-6 pt-6 border-t border-white/10">
-                            <ul class="space-y-3 text-sm text-blue-200">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> تقييم
-                                    المخاطر</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> حوكمة
-                                    الشركات</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4"></i> كفاءة
-                                    التشغيل</li>
-                            </ul>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Investigative Audit -->
+                <!-- Zakat & Tax -->
                 <div
                     class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
                     <div class="flex items-center gap-4 mb-4">
                         <div
                             class="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center group-hover:bg-red-500 transition-colors">
-                            <i data-lucide="search"
+                            <i data-lucide="calculator"
                                 class="w-5 h-5 text-red-500 group-hover:text-white transition-colors"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900">المراجعة الاستقصائية</h3>
+                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.zakat_tax') }}</h3>
                     </div>
-                    <p class="text-gray-600 text-sm">كشف الاحتيال والتحقيق في المعاملات المالية المشبوهة بدقة جنائية.
-                    </p>
+                    <p class="text-gray-600 text-sm">{{ __('services.audit.zakat_tax_desc') }}</p>
                 </div>
 
-                <!-- Internal Audit -->
+                <!-- Forensic Audit -->
                 <div
                     class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
                     <div class="flex items-center gap-4 mb-4">
                         <div
                             class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center group-hover:bg-green-500 transition-colors">
-                            <i data-lucide="refresh-cw"
+                            <i data-lucide="search"
                                 class="w-5 h-5 text-green-500 group-hover:text-white transition-colors"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900">المراجعة الداخلية</h3>
+                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.forensic') }}</h3>
                     </div>
-                    <p class="text-gray-600 text-sm">شريكك الاستراتيجي لتحسين العمليات وضمان الامتثال المستمر للسياسات.
-                    </p>
+                    <p class="text-gray-600 text-sm">{{ __('services.audit.forensic_desc') }}</p>
                 </div>
 
-                <!-- Periodic Review (Wide) -->
+                <!-- Special Purpose (Wide) -->
                 <div
                     class="md:col-span-2 lg:col-span-2 bg-gray-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 group hover:bg-gray-200 transition-colors">
                     <div class="flex-shrink-0">
                         <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
-                            <i data-lucide="calendar-check" class="w-8 h-8 text-gray-700"></i>
+                            <i data-lucide="target" class="w-8 h-8 text-gray-700"></i>
                         </div>
                     </div>
                     <div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">المراجعة الدورية (ربع/نصف سنوية)</h3>
-                        <p class="text-gray-600">لا تنتظر حتى نهاية العام. تمنحك مراجعاتنا الدورية رؤية استباقية للوضع
-                            المالي، مما يسمح بتصحيح المسار فوراً واتخاذ قرارات مدروسة.</p>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">{{ __('services.audit.special_purpose') }}</h3>
+                        <p class="text-gray-600">{{ __('services.audit.special_purpose_desc') }}</p>
                     </div>
                 </div>
 
-                <!-- Credit/Investment Reports -->
+                <!-- Compliance Audit -->
                 <div
                     class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
                     <div class="flex items-center gap-4 mb-4">
                         <div
                             class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center group-hover:bg-purple-500 transition-colors">
-                            <i data-lucide="building-2"
+                            <i data-lucide="check-square"
                                 class="w-5 h-5 text-purple-500 group-hover:text-white transition-colors"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900">تقارير الاعتماد</h3>
+                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.compliance_audit') }}</h3>
                     </div>
-                    <p class="text-gray-600 text-sm">تقارير موثوقة للبنوك والمستثمرين تدعم ملفك الائتماني والتمويلي.</p>
-                </div>
-
-                <!-- Quality Assurance -->
-                <div
-                    class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div
-                            class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center group-hover:bg-orange-500 transition-colors">
-                            <i data-lucide="award"
-                                class="w-5 h-5 text-orange-500 group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">جودة التقارير</h3>
-                    </div>
-                    <p class="text-gray-600 text-sm">مراجعة ثانية لضمان أعلى معايير الإفصاح والشفافية المهنية.</p>
+                    <p class="text-gray-600 text-sm">{{ __('services.audit.compliance_audit_desc') }}</p>
                 </div>
 
             </div>
@@ -281,9 +248,8 @@
         <div class="container mx-auto px-4">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4">لماذا تختار مكتب عناني؟</h2>
-                    <p class="text-gray-600">نحن نجمع بين الخبرة العميقة والتقنيات الحديثة لتقديم خدمات تدقيق استثنائية
-                    </p>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ __('home.why_us') }}</h2>
+                    <p class="text-gray-600">{{ __('services.audit.why_us_desc') }}</p>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6">
@@ -294,9 +260,9 @@
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">فريق من الخبراء المعتمدين</h3>
-                            <p class="text-gray-600 text-sm">مراجعون قانونيون حاصلون على شهادات مهنية دولية (CPA, CIA,
-                                ACCA) مع خبرة تتجاوز 25 عاماً</p>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">
+                                {{ __('services.audit.certified_experts') }}</h3>
+                            <p class="text-gray-600 text-sm">{{ __('services.audit.certified_experts_desc') }}</p>
                         </div>
                     </div>
 
@@ -307,9 +273,8 @@
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">التزام بالمعايير الدولية</h3>
-                            <p class="text-gray-600 text-sm">تطبيق صارم لمعايير المراجعة الدولية (ISA) ومعايير المحاسبة
-                                (IFRS) وأفضل الممارسات العالمية</p>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.standards_commitment') }}</h3>
+                            <p class="text-gray-600 text-sm">{{ __('services.audit.standards_commitment_desc') }}</p>
                         </div>
                     </div>
 
@@ -320,9 +285,8 @@
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">السرية والاستقلالية التامة</h3>
-                            <p class="text-gray-600 text-sm">نحافظ على سرية المعلومات بأعلى المستويات، ونلتزم
-                                بالاستقلالية والموضوعية في جميع أعمالنا</p>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.confidentiality') }}</h3>
+                            <p class="text-gray-600 text-sm">{{ __('services.audit.confidentiality_desc') }}</p>
                         </div>
                     </div>
 
@@ -333,9 +297,8 @@
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">تقنيات تدقيق متقدمة</h3>
-                            <p class="text-gray-600 text-sm">استخدام أدوات التحليل الرقمي والذكاء الاصطناعي لتعزيز دقة
-                                وكفاءة عمليات المراجعة</p>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.advanced_tech') }}</h3>
+                            <p class="text-gray-600 text-sm">{{ __('services.audit.advanced_tech_desc') }}</p>
                         </div>
                     </div>
                 </div>
@@ -357,20 +320,20 @@
         </div>
 
         <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-3xl font-bold mb-4">هل تحتاج إلى خدمات تدقيق احترافية؟</h2>
+            <h2 class="text-3xl font-bold mb-4">{{ __('services.audit.cta_title') }}</h2>
             <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-                تواصل معنا اليوم للحصول على استشارة مجانية وتقييم احتياجاتك من خدمات التدقيق والمراجعة
+                {{ __('services.audit.cta_desc') }}
             </p>
             <div class="flex flex-wrap justify-center gap-4">
-                <a href="#"
+                <a href="#contact"
                     class="bg-white text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors inline-flex items-center gap-2">
                     <i data-lucide="phone" class="w-5 h-5"></i>
-                    اتصل بنا الآن
+                    {{ __('services.audit.cta_contact') }}
                 </a>
-                <a href="#"
+                <a href="#contact"
                     class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="mail" class="w-5 h-5"></i>
-                    راسلنا عبر البريد
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    {{ __('services.audit.cta_button') }}
                 </a>
             </div>
         </div>

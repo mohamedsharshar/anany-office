@@ -195,10 +195,9 @@
                     <div class="bg-blue-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg">
                         <i data-lucide="globe" class="text-white w-6 h-6"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-3">رؤيتنا</h3>
+                    <h3 class="text-2xl font-bold mb-3">{{ __('home.vision_title') }}</h3>
                     <p class="text-blue-100 leading-relaxed">
-                        أن نكون الخيار الأول والشريك الموثوق للشركات والمؤسسات في تقديم الخدمات المالية والإدارية، وأن
-                        نساهم بفاعلية في تطوير بيئة الأعمال.
+                        {{ __('home.vision_desc') }}
                     </p>
                 </div>
                 <!-- Mission -->
@@ -206,10 +205,9 @@
                     <div class="bg-blue-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-lg">
                         <i data-lucide="trending-up" class="text-white w-6 h-6"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-3">رسالتنا</h3>
+                    <h3 class="text-2xl font-bold mb-3">{{ __('home.mission_title') }}</h3>
                     <p class="text-blue-100 leading-relaxed">
-                        تقديم خدمات مهنية عالية الجودة تتسم بالنزاهة والشفافية، وتمكين عملائنا من تحقيق أهدافهم من خلال
-                        تقديم استشارات دقيقة وحلول عملية.
+                        {{ __('home.mission_desc') }}
                     </p>
                 </div>
             </div>
@@ -220,11 +218,10 @@
     <section id="services" class="py-20 bg-gray-50">
         <div class="container mx-auto px-4 text-center mb-16">
             <span
-                class="text-blue-600 font-bold uppercase tracking-wider bg-blue-100 px-3 py-1 rounded-full text-sm">خدماتنا</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">حلول شاملة لتنمية أعمالك</h2>
+                class="text-blue-600 font-bold uppercase tracking-wider bg-blue-100 px-3 py-1 rounded-full text-sm">{{ __('home.services') }}</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">{{ __('home.services_0_title') }}</h2>
             <p class="text-gray-600 max-w-2xl mx-auto">
-                نقدم مجموعة متكاملة من الخدمات المصممة خصيصاً لتلبية احتياجاتك، بدءاً من التأسيس ووصولاً إلى التوسع
-                والاستدامة.
+                {{ __('home.services_0_desc') }}
             </p>
         </div>
 
@@ -236,8 +233,8 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="calculator" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">التدقيق والمراجعة</h3>
-                <p class="text-gray-600 mb-6">خدمات فحص القوائم المالية والضوابط الداخلية وإصدار تقارير مهنية معتمدة.
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_1_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_1_desc') }}
                 </p>
             </div>
 
@@ -248,8 +245,9 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="scale" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">الضرائب والخدمات الضريبية</h3>
-                <p class="text-gray-600 mb-6">خدمات الإقرارات الضريبية، الفحص، إدارة المنازعات، والتخطيط الضريبي.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_2_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_2_desc') }}
+                </p>
             </div>
 
             <!-- Service 3 -->
@@ -259,8 +257,9 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="building-2" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">تأسيس الشركات</h3>
-                <p class="text-gray-600 mb-6">تأسيس الشركات بجميع أنواعها، إجراءات الترخيص، وإعادة الهيكلة.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_3_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_3_desc') }}
+                </p>
             </div>
 
             <!-- Service 4 -->
@@ -270,8 +269,9 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="trending-up" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">الاستشارات المالية</h3>
-                <p class="text-gray-600 mb-6">تحليل مالي، دراسات جدوى، تقييم، موازنات، وإدارة مخاطر.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_4_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_4_desc') }}
+                </p>
             </div>
 
             <!-- Service 5 -->
@@ -281,8 +281,9 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="briefcase" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">التحكيم والخدمات القانونية</h3>
-                <p class="text-gray-600 mb-6">حل المنازعات التجارية، صياغة العقود، والدعم القانوني للأعمال.</p>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_5_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_5_desc') }}
+                </p>
             </div>
 
             <!-- Service 6 -->
@@ -292,8 +293,8 @@
                     class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <i data-lucide="shield-check" class="w-8 h-8"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3">التدريب وشهادات ISO</h3>
-                <p class="text-gray-600 mb-6">تأهيل الشركات للحصول على شهادات الجودة والأمن السيبراني والذكاء الاصطناعي.
+                <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('home.service_6_title') }}</h3>
+                <p class="text-gray-600 mb-6">{{ __('home.service_6_desc') }}
                 </p>
             </div>
         </div>
