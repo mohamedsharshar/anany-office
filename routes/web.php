@@ -19,6 +19,7 @@ Route::get('locale/{locale}', function ($locale) {
 Route::get('/industries', [\App\Http\Controllers\Frontend\IndustryController::class, 'index'])->name('industries');
 
 Route::get('/achievements', [\App\Http\Controllers\Frontend\AchievementController::class, 'index'])->name('achievements');
+Route::get('/investments', [\App\Http\Controllers\Frontend\InvestmentController::class, 'index'])->name('investments');
 
 Route::get('/contact', function () {
     return view('contact');

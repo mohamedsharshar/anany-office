@@ -9,13 +9,11 @@
                     class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-blue-900 font-bold text-xl shadow-lg">
                     {{ app()->getLocale() == 'ar' ? 'ع' : 'A' }}
                 </div>
-                <span id="brand-text"
-                    class="text-2xl font-bold text-white drop-shadow-md transition-colors">{{ __('nav.brand') }}</span>
             </a>
         </div>
 
         <!-- Center Menu Links -->
-        <div class="hidden lg:flex gap-8 items-center">
+        <div class="hidden lg:flex xl:gap-8 lg:gap-4 items-center">
             <a href="{{ route('home') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.home') }}</a>
             <a href="{{ route('about') }}"
@@ -68,6 +66,9 @@
 
             <a href="{{ route('achievements') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.achievements') }}</a>
+
+            <a href="{{ route('investments') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.investment_opportunities') }}</a>
 
             <a href="#contact"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
@@ -181,6 +182,9 @@
 
         <a href="{{ route('achievements') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.achievements') }}</a>
+
+        <a href="{{ route('investments') }}"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.investment_opportunities') }}</a>
 
         <a href="#contact"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>

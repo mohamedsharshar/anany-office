@@ -13,6 +13,7 @@ return [
     // Sections
     'audit_projects' => 'Major Audit & Assurance Projects',
     'audit_desc' => 'Providing comprehensive audit and assurance services following a precise professional methodology in line with International Standards on Auditing (ISA), including financial statement audits, internal control examinations, investigative audits, and certified reports for banks and investors.',
+    'portfolio' => 'Our Portfolio',
 
     'success_stories' => 'Success Stories',
     'success_desc' => 'Partnering with startups to scale from local operations to regional market leaders through robust financial planning.',
@@ -63,6 +64,7 @@ return [
     'contracting_desc' => 'Managed financial valuation and fair equity distribution.',
 
     // Tax Section
+    'impact' => 'Financial Impact',
     'tax_expertise' => 'Expertise that saved millions in complex disputes',
     'general_tax_dispute' => 'Business Profits Tax Dispute',
     'final_settlement' => 'Final Settlement After Appeal',
@@ -85,4 +87,8 @@ return [
     'arbitration_desc' => 'Reaching amicable settlement in commercial partnership dispute valued at EGP 15 million, through preparing defense memorandums, managing arbitration sessions, and analyzing contracts and legal documents.',
     'fidic_contracts' => 'FIDIC Contracts Review for Construction',
     'fidic_desc' => 'Legal and financial review of major construction contracts in New Administrative Capital projects, analyzing financial clauses and ensuring compliance with international standards.',
+
+    // Legal CTA
+    'legal_team_desc' => 'A specialized team of lawyers and legal consultants ready to serve you in all commercial cases, contracts, and disputes.',
+    'book_legal_consultation' => 'Book Legal Consultation',
 ];

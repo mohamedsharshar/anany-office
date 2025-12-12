@@ -385,13 +385,13 @@
                             {{ __('achievements.consult_legal') }}
                         </h3>
                         <p class="text-primary-100 text-lg leading-relaxed max-w-2xl">
-                            فريق متخصص من المحامين والمستشارين القانونيين جاهز لخدمتك في جميع القضايا التجارية والعقود والنزاعات
+                            {{ __('achievements.legal_team_desc') }}
                         </p>
                     </div>
 
                     <a href="#contact"
                         class="flex-shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg group">
-                        <span>احجز استشارة قانونية</span>
+                        <span>{{ __('achievements.book_legal_consultation') }}</span>
                         <i data-lucide="arrow-left" class="w-5 h-5 rtl:rotate-180 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
