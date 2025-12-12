@@ -28,6 +28,7 @@ return [
 
     'legal_arbitration' => 'Legal Contracts & Arbitration',
     'legal_desc' => 'Drafted airtight commercial contracts and secured favorable rulings in high-stakes arbitration cases involving international trade.',
+    'legal_title' => 'Complete Legal Protection & Compliance',
 
     'cta_title' => 'Be Part of Our Next Success Story',
     'cta_desc' => 'Let us bring the same level of expertise and dedication to your business.',
@@ -71,6 +72,7 @@ return [
     'vat_desc' => 'Preparing legal and accounting defense memorandum proving non-taxability of provided services under current legislation, resulting in complete dismissal of EGP 5 million tax claim.',
     'payroll_tax' => 'Payroll & Wages Tax Settlement',
     'payroll_desc' => 'Processing tax examination differences on wages and salaries for 5 years, preparing accurate accounting reconciliations, reaching final settlement of EGP 300 thousand instead of EGP 1.2 million.',
+    'case_resolved' => 'Case Resolved',
 
     // Legal Section
     'legal_first_defense' => 'The firm relies on an integrated methodology in drafting commercial contracts and reviewing legal obligations, providing commercial arbitration and financial dispute resolution services to protect clients\' interests and ensure full compliance with legislation.',

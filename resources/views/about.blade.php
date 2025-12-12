@@ -9,8 +9,12 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts (Cairo for Arabic) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -21,20 +25,38 @@
                 extend: {
                     fontFamily: {
                         sans: ['Cairo', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
-                        blue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
                         }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80')",
                     }
                 }
             }
@@ -42,92 +64,123 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
         }
 
-        .about-header-bg {
-            background-image: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.7)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 
-<body class="font-sans text-gray-800 bg-gray-50 overflow-x-hidden">
+<body class="font-sans text-secondary-700 bg-white antialiased selection:bg-primary-500 selection:text-white">
 
     <!-- Navbar Component -->
     <x-navbar />
 
-    <!-- Page Header -->
-    <header class="about-header-bg h-[40vh] min-h-[300px] flex items-center justify-center relative">
-        <div class="container mx-auto px-4 text-center text-white z-10">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{{ __('about.hero_title') }}</h1>
-            <p class="text-xl text-blue-100 max-w-2xl mx-auto">{{ __('about.hero_subtitle') }}</p>
+    <!-- Hero Section -->
+    <header
+        class="relative h-[50vh] min-h-[400px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
+                Who We Are</div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
+                style="transition-delay: 100ms;">
+                {{ __('about.hero_title') }}
+            </h1>
+            <p class="text-lg md:text-xl text-secondary-200 max-w-2xl mx-auto leading-relaxed reveal-on-scroll"
+                style="transition-delay: 200ms;">
+                {{ __('about.hero_subtitle') }}
+            </p>
         </div>
     </header>
 
     <!-- 1. Definition Section -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center gap-12">
-                <div class="md:w-1/2">
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal-on-scroll">
                     <div class="relative">
-                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-blue-100 rounded-full opacity-50 z-0"></div>
-                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                        <div class="absolute -top-4 -right-4 w-32 h-32 bg-primary-100 rounded-sm -z-10"></div>
+                        <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-secondary-100 rounded-sm -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
                             alt="About Anani Office"
-                            class="rounded-2xl shadow-xl relative z-10 w-full object-cover h-[400px]">
+                            class="rounded-sm shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
+
                         <div
-                            class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-6 rounded-xl shadow-lg z-20 hidden md:block">
-                            <p class="text-3xl font-bold">+25</p>
-                            <p class="text-sm opacity-90">{{ __('home.stats_experience') }}</p>
+                            class="absolute bottom-8 left-8 bg-white p-6 rounded-sm shadow-xl z-20 hidden md:block border-l-4 border-primary-600">
+                            <p class="text-4xl font-bold text-primary-700 mb-1">+25</p>
+                            <p class="text-sm font-bold text-secondary-600 uppercase tracking-wide">
+                                {{ __('home.stats_experience') }}</p>
                         </div>
                     </div>
                 </div>
-                <div class="md:w-1/2 space-y-6">
-                    <span
-                        class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full text-sm">{{ __('about.hero_title') }}</span>
-                    <h2 class="text-3xl font-bold text-gray-900">{{ __('about.hero_subtitle') }}</h2>
-                    <p class="text-gray-600 leading-loose text-lg text-justify">
-                        {{ __('about.story_desc_1') }}
-                    </p>
-                    <p class="text-gray-600 leading-loose text-lg text-justify">
-                        {{ __('about.story_desc_2') }}
-                    </p>
+                <div class="lg:w-1/2 space-y-8 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div>
+                        <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
+                            {{ __('about.hero_title') }}
+                        </h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-6 leading-snug">
+                            {{ __('about.hero_subtitle') }}
+                        </h3>
+                    </div>
+                    <div class="prose prose-lg text-secondary-600 text-justify">
+                        <p>
+                            {{ __('about.story_desc_1') }}
+                        </p>
+                        <p>
+                            {{ __('about.story_desc_2') }}
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#teams"
+                            class="px-8 py-3 bg-secondary-900 text-white font-bold rounded-sm hover:bg-secondary-800 transition-colors text-center">
+                            {{ __('about.team_title') }}
+                        </a>
+                        <a href="#partners"
+                            class="px-8 py-3 bg-white border border-secondary-200 text-secondary-700 font-bold rounded-sm hover:bg-secondary-50 transition-colors text-center">
+                            {{ __('about.partners_title') }}
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 2. Vision & Mission -->
-    <section class="py-20 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="grid md:grid-cols-2 gap-8">
+    <section class="py-24 bg-secondary-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
                 <!-- Vision -->
                 <div
-                    class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="bg-blue-100 p-3 rounded-full text-blue-600">
+                    class="bg-white p-10 rounded-sm shadow-lg border-t-4 border-primary-600 transition-transform hover:-translate-y-2 reveal-on-scroll">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="bg-primary-50 p-4 rounded-full text-primary-600">
                             <i data-lucide="telescope" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900">{{ __('about.vision_title') }}</h3>
+                        <h3 class="text-2xl font-bold text-secondary-900">{{ __('about.vision_title') }}</h3>
                     </div>
-                    <p class="text-gray-600 leading-relaxed text-lg">
+                    <p class="text-secondary-600 leading-relaxed text-lg">
                         {{ __('about.vision_desc') }}
                     </p>
                 </div>
 
                 <!-- Mission -->
-                <div
-                    class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-green-500 hover:shadow-lg transition-shadow">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                <div class="bg-white p-10 rounded-sm shadow-lg border-t-4 border-secondary-600 transition-transform hover:-translate-y-2 reveal-on-scroll"
+                    style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="bg-secondary-100 p-4 rounded-full text-secondary-700">
                             <i data-lucide="target" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-2xl font-bold text-gray-900">{{ __('about.mission_title') }}</h3>
+                        <h3 class="text-2xl font-bold text-secondary-900">{{ __('about.mission_title') }}</h3>
                     </div>
-                    <p class="text-gray-600 leading-relaxed text-lg">
+                    <p class="text-secondary-600 leading-relaxed text-lg">
                         {{ __('about.mission_desc') }}
                     </p>
                 </div>
@@ -136,142 +189,138 @@
     </section>
 
     <!-- 3. Values -->
-    <section class="py-20 bg-blue-900 text-white relative overflow-hidden">
+    <section class="py-24 bg-primary-900 text-white relative overflow-hidden">
         <!-- Decoration BG -->
-        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
         </div>
 
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">{{ __('about.values_title') }}</h2>
-                <p class="text-blue-200 max-w-2xl mx-auto">{{ __('about.hero_subtitle') }}</p>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-primary-400 font-bold uppercase tracking-widest text-sm mb-4">
+                    {{ __('about.values_title') }}
+                </h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mb-6">{{ __('about.identity_desc') }}</h3>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Value 1: Integrity -->
                 <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="shield-check" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_1') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_1_desc') }}
-                    </p>
+                    class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll">
+                    <i data-lucide="shield-check"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_1') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_1_desc') }}</p>
                 </div>
 
                 <!-- Value 2: Objectivity -->
-                <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="scale" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_2') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_2_desc') }}</p>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll"
+                    style="transition-delay: 100ms;">
+                    <i data-lucide="scale"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_2') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_2_desc') }}</p>
                 </div>
 
                 <!-- Value 3: Independence -->
-                <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="user-check" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_3') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_3_desc') }}</p>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll"
+                    style="transition-delay: 200ms;">
+                    <i data-lucide="user-check"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_3') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_3_desc') }}</p>
                 </div>
 
                 <!-- Value 4: Confidentiality -->
-                <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="lock" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_4') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_4_desc') }}</p>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll"
+                    style="transition-delay: 300ms;">
+                    <i data-lucide="lock"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_4') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_4_desc') }}</p>
                 </div>
 
                 <!-- Value 5: Quality -->
-                <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="award" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_5') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_5_desc') }}</p>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll"
+                    style="transition-delay: 400ms;">
+                    <i data-lucide="award"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_5') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_5_desc') }}</p>
                 </div>
 
                 <!-- Value 6: Continuous Development -->
-                <div
-                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
-                    <div
-                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="trending-up" class="w-8 h-8"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_6') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_6_desc') }}</p>
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-sm border border-white/10 hover:bg-white/10 transition-colors group reveal-on-scroll"
+                    style="transition-delay: 500ms;">
+                    <i data-lucide="trending-up"
+                        class="w-10 h-10 text-primary-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl font-bold mb-3">{{ __('about.value_6') }}</h3>
+                    <p class="text-secondary-300 leading-relaxed">{{ __('about.value_6_desc') }}</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 4. Office Experience & Achievements -->
-    <section class="py-20 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center gap-12 mb-16">
-                <div class="md:w-1/2">
-                    <span
-                        class="text-blue-600 font-bold uppercase tracking-wider">{{ __('about.experience_title') }}</span>
-                    <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">{{ __('about.experience_subtitle') }}</h2>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal-on-scroll">
+                    <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
+                        {{ __('about.experience_title') }}
+                    </h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
+                        {{ __('about.experience_subtitle') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed text-justify mb-8 text-lg">
                         {{ __('about.experience_desc') }}
                     </p>
-                    <ul class="mt-6 space-y-3">
-                        <li class="flex items-center gap-3 text-gray-700 font-medium">
-                            <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            {{ __('about.achievement_1') }}
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-primary-50 p-1 rounded-full text-primary-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-secondary-700 font-medium">{{ __('about.achievement_1') }}</span>
                         </li>
-                        <li class="flex items-center gap-3 text-gray-700 font-medium">
-                            <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            {{ __('about.achievement_2') }}
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-primary-50 p-1 rounded-full text-primary-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-secondary-700 font-medium">{{ __('about.achievement_2') }}</span>
                         </li>
-                        <li class="flex items-center gap-3 text-gray-700 font-medium">
-                            <i data-lucide="check" class="text-green-500 w-5 h-5"></i>
-                            {{ __('about.achievement_3') }}
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-primary-50 p-1 rounded-full text-primary-600">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <span class="text-secondary-700 font-medium">{{ __('about.achievement_3') }}</span>
                         </li>
                     </ul>
                 </div>
-                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+
+                <div class="lg:w-1/2 grid grid-cols-2 gap-6 reveal-on-scroll" style="transition-delay: 200ms;">
                     <div
-                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
-                        <h4 class="text-4xl font-extrabold text-blue-600 mb-2">500+</h4>
-                        <p class="text-gray-600">{{ __('about.stat_clients') }}</p>
+                        class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
+                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">500+</h4>
+                        <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
+                            {{ __('about.stat_clients') }}</p>
                     </div>
                     <div
-                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
-                        <h4 class="text-4xl font-extrabold text-blue-600 mb-2">25+</h4>
-                        <p class="text-gray-600">{{ __('about.stat_years') }}</p>
+                        class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
+                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">25+</h4>
+                        <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
+                            {{ __('about.stat_years') }}</p>
                     </div>
                     <div
-                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
-                        <h4 class="text-4xl font-extrabold text-blue-600 mb-2">50+</h4>
-                        <p class="text-gray-600">{{ __('about.stat_experts') }}</p>
+                        class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
+                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">50+</h4>
+                        <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
+                            {{ __('about.stat_experts') }}</p>
                     </div>
                     <div
-                        class="bg-gray-50 p-6 rounded-xl text-center border border-gray-100 hover:border-blue-200 transition-colors">
-                        <h4 class="text-4xl font-extrabold text-blue-600 mb-2">100%</h4>
-                        <p class="text-gray-600">{{ __('about.stat_commitment') }}</p>
+                        class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
+                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">100%</h4>
+                        <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
+                            {{ __('about.stat_commitment') }}</p>
                     </div>
                 </div>
             </div>
@@ -279,132 +328,148 @@
     </section>
 
     <!-- 5. Organizational Structure -->
-    <section class="py-20 bg-gray-50 overflow-hidden">
-        <div class="container mx-auto px-4 text-center">
-            <span
-                class="text-blue-600 font-bold uppercase tracking-wider bg-white px-3 py-1 rounded-full text-sm border border-blue-100">{{ __('about.structure_title') }}</span>
-            <h2 class="text-3xl font-bold text-gray-900 mt-4 mb-12">{{ __('about.structure_subtitle') }}</h2>
+    <section id="teams" class="py-24 bg-secondary-50 overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4 reveal-on-scroll">
+                {{ __('about.structure_title') }}
+            </h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-16 reveal-on-scroll">
+                {{ __('about.structure_subtitle') }}
+            </h3>
 
             <!-- Desktop Structure Tree Visualization -->
-            <div class="hidden md:flex flex-col items-center">
+            <div class="hidden md:flex flex-col items-center reveal-on-scroll">
                 <!-- Level 1: Board/Manager -->
                 <div
-                    class="bg-blue-900 text-white p-6 rounded-xl shadow-lg w-64 z-10 hover:scale-105 transition-transform">
-                    <i data-lucide="users" class="mx-auto mb-2 w-8 h-8"></i>
-                    <h3 class="font-bold text-lg">{{ __('about.structure_top') }}</h3>
-                    <p class="text-blue-200 text-sm">{{ __('about.structure_top_desc') }}</p>
+                    class="bg-primary-900 text-white p-6 rounded-sm shadow-xl w-72 z-10 transition-transform hover:scale-105 border-b-4 border-primary-500">
+                    <i data-lucide="users" class="mx-auto mb-3 w-8 h-8 text-primary-300"></i>
+                    <h3 class="font-bold text-lg mb-1">{{ __('about.structure_top') }}</h3>
+                    <p class="text-primary-200 text-sm">{{ __('about.structure_top_desc') }}</p>
                 </div>
 
                 <!-- Vertical Line -->
-                <div class="h-12 w-1 bg-gray-300"></div>
+                <div class="h-16 w-0.5 bg-secondary-300"></div>
 
                 <!-- Horizontal Line -->
-                <div class="h-1 w-3/4 bg-gray-300 relative">
+                <div class="h-0.5 w-[80%] bg-secondary-300 relative">
                     <!-- Vertical Connectors -->
-                    <div class="absolute top-0 left-0 h-8 w-1 bg-gray-300 transform translate-y-1"></div>
-                    <div class="absolute top-0 left-1/3 h-8 w-1 bg-gray-300 transform translate-y-1"></div>
-                    <div class="absolute top-0 right-1/3 h-8 w-1 bg-gray-300 transform translate-y-1"></div>
-                    <div class="absolute top-0 right-0 h-8 w-1 bg-gray-300 transform translate-y-1"></div>
+                    <div class="absolute top-0 left-0 h-10 w-0.5 bg-secondary-300 transform translate-y-0"></div>
+                    <div class="absolute top-0 left-[33%] h-10 w-0.5 bg-secondary-300 transform translate-y-0"></div>
+                    <div class="absolute top-0 right-[33%] h-10 w-0.5 bg-secondary-300 transform translate-y-0"></div>
+                    <div class="absolute top-0 right-0 h-10 w-0.5 bg-secondary-300 transform translate-y-0"></div>
                 </div>
 
                 <!-- Vertical Spacing -->
-                <div class="h-8"></div>
+                <div class="h-10"></div>
 
                 <!-- Level 2: Departments -->
-                <div class="grid grid-cols-4 gap-6 w-full max-w-5xl">
+                <div class="grid grid-cols-4 gap-8 w-full max-w-6xl">
                     <!-- Dept 1 -->
                     <div
-                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        class="bg-white p-6 rounded-sm shadow-lg border-t-4 border-secondary-400 hover:border-primary-500 hover:-translate-y-2 transition-all">
                         <div
-                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
-                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                            class="w-14 h-14 bg-secondary-50 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600">
+                            <i data-lucide="calculator" class="w-7 h-7"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">{{ __('about.dept_audit') }}</h4>
+                        <h4 class="font-bold text-secondary-900">{{ __('about.dept_audit') }}</h4>
                     </div>
                     <!-- Dept 2 -->
                     <div
-                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        class="bg-white p-6 rounded-sm shadow-lg border-t-4 border-secondary-400 hover:border-primary-500 hover:-translate-y-2 transition-all">
                         <div
-                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
-                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                            class="w-14 h-14 bg-secondary-50 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600">
+                            <i data-lucide="file-text" class="w-7 h-7"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">{{ __('about.dept_tax') }}</h4>
+                        <h4 class="font-bold text-secondary-900">{{ __('about.dept_tax') }}</h4>
                     </div>
                     <!-- Dept 3 -->
                     <div
-                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        class="bg-white p-6 rounded-sm shadow-lg border-t-4 border-secondary-400 hover:border-primary-500 hover:-translate-y-2 transition-all">
                         <div
-                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
-                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                            class="w-14 h-14 bg-secondary-50 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600">
+                            <i data-lucide="briefcase" class="w-7 h-7"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">{{ __('about.dept_consulting') }}</h4>
+                        <h4 class="font-bold text-secondary-900">{{ __('about.dept_consulting') }}</h4>
                     </div>
                     <!-- Dept 4 -->
                     <div
-                        class="bg-white p-6 rounded-xl shadow border border-gray-200 hover:-translate-y-2 transition-transform">
+                        class="bg-white p-6 rounded-sm shadow-lg border-t-4 border-secondary-400 hover:border-primary-500 hover:-translate-y-2 transition-all">
                         <div
-                            class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3 text-blue-600">
-                            <i data-lucide="scale" class="w-6 h-6"></i>
+                            class="w-14 h-14 bg-secondary-50 rounded-full flex items-center justify-center mx-auto mb-4 text-primary-600">
+                            <i data-lucide="scale" class="w-7 h-7"></i>
                         </div>
-                        <h4 class="font-bold text-gray-800">{{ __('about.dept_legal') }}</h4>
+                        <h4 class="font-bold text-secondary-900">{{ __('about.dept_legal') }}</h4>
                     </div>
                 </div>
             </div>
 
             <!-- Mobile Structure Stack -->
             <div class="md:hidden space-y-4">
-                <div class="bg-blue-900 text-white p-4 rounded-lg shadow">
-                    <h3 class="font-bold">{{ __('about.structure_top') }}</h3>
+                <div class="bg-primary-900 text-white p-6 rounded-sm shadow-lg border-l-4 border-primary-500">
+                    <h3 class="font-bold text-xl mb-1">{{ __('about.structure_top') }}</h3>
+                    <p class="text-primary-200 text-sm">{{ __('about.structure_top_desc') }}</p>
                 </div>
-                <div class="flex justify-center"><i data-lucide="arrow-down" class="text-gray-400"></i></div>
-                <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">{{ __('about.dept_audit') }}</h4>
+                <div class="flex justify-center"><i data-lucide="arrow-down" class="text-secondary-400 h-8 w-8"></i>
                 </div>
-                <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">{{ __('about.dept_tax') }}</h4>
+
+                <div class="bg-white p-4 rounded-sm shadow-md border-r-4 border-primary-500 text-right">
+                    <h4 class="font-bold text-secondary-800">{{ __('about.dept_audit') }}</h4>
                 </div>
-                <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">{{ __('about.dept_consulting') }}</h4>
+                <div class="bg-white p-4 rounded-sm shadow-md border-r-4 border-primary-500 text-right">
+                    <h4 class="font-bold text-secondary-800">{{ __('about.dept_tax') }}</h4>
                 </div>
-                <div class="bg-white p-4 rounded-lg shadow border-r-4 border-blue-500 text-right">
-                    <h4 class="font-bold">{{ __('about.dept_legal') }}</h4>
+                <div class="bg-white p-4 rounded-sm shadow-md border-r-4 border-primary-500 text-right">
+                    <h4 class="font-bold text-secondary-800">{{ __('about.dept_consulting') }}</h4>
+                </div>
+                <div class="bg-white p-4 rounded-sm shadow-md border-r-4 border-primary-500 text-right">
+                    <h4 class="font-bold text-secondary-800">{{ __('about.dept_legal') }}</h4>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 6. Professional Bodies -->
-    <section class="py-20 bg-white border-t border-gray-100">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-2xl font-bold text-gray-800 mb-10">{{ __('about.partners_title') }}</h2>
-            <p class="text-gray-500 mb-10 max-w-2xl mx-auto">{{ __('about.partners_desc') }}</p>
+    <section id="partners" class="py-24 bg-white border-t border-secondary-100">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-secondary-900 mb-6 reveal-on-scroll text-2xl md:text-3xl">
+                {{ __('about.partners_title') }}</h2>
+            <p class="text-secondary-500 mb-12 max-w-2xl mx-auto reveal-on-scroll">{{ __('about.partners_desc') }}</p>
 
-            <div
-                class="flex flex-wrap justify-center gap-8 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+            <div class="flex flex-wrap justify-center gap-8 reveal-on-scroll">
                 <div
-                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
-                    <i data-lucide="building" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">{{ __('about.partner_finance') }}</span>
+                    class="flex items-center gap-3 border border-secondary-200 rounded-sm px-8 py-4 hover:shadow-lg bg-white hover:border-primary-300 transition-all duration-300 group">
+                    <i data-lucide="building"
+                        class="w-6 h-6 text-secondary-400 group-hover:text-primary-600 transition-colors"></i>
+                    <span
+                        class="font-bold text-secondary-700 group-hover:text-secondary-900 transition-colors">{{ __('about.partner_finance') }}</span>
                 </div>
                 <div
-                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
-                    <i data-lucide="file-check" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">{{ __('about.partner_tax') }}</span>
+                    class="flex items-center gap-3 border border-secondary-200 rounded-sm px-8 py-4 hover:shadow-lg bg-white hover:border-primary-300 transition-all duration-300 group">
+                    <i data-lucide="file-check"
+                        class="w-6 h-6 text-secondary-400 group-hover:text-primary-600 transition-colors"></i>
+                    <span
+                        class="font-bold text-secondary-700 group-hover:text-secondary-900 transition-colors">{{ __('about.partner_tax') }}</span>
                 </div>
                 <div
-                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
-                    <i data-lucide="award" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">{{ __('about.partner_accountants') }}</span>
+                    class="flex items-center gap-3 border border-secondary-200 rounded-sm px-8 py-4 hover:shadow-lg bg-white hover:border-primary-300 transition-all duration-300 group">
+                    <i data-lucide="award"
+                        class="w-6 h-6 text-secondary-400 group-hover:text-primary-600 transition-colors"></i>
+                    <span
+                        class="font-bold text-secondary-700 group-hover:text-secondary-900 transition-colors">{{ __('about.partner_accountants') }}</span>
                 </div>
                 <div
-                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
-                    <i data-lucide="globe-2" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">{{ __('about.partner_investment') }}</span>
+                    class="flex items-center gap-3 border border-secondary-200 rounded-sm px-8 py-4 hover:shadow-lg bg-white hover:border-primary-300 transition-all duration-300 group">
+                    <i data-lucide="globe-2"
+                        class="w-6 h-6 text-secondary-400 group-hover:text-primary-600 transition-colors"></i>
+                    <span
+                        class="font-bold text-secondary-700 group-hover:text-secondary-900 transition-colors">{{ __('about.partner_investment') }}</span>
                 </div>
                 <div
-                    class="flex items-center gap-2 border border-gray-200 rounded-lg px-6 py-3 hover:shadow-md bg-gray-50 hover:bg-white transition-all">
-                    <i data-lucide="bar-chart-3" class="w-6 h-6 text-gray-600"></i>
-                    <span class="font-bold text-gray-700">{{ __('about.partner_control') }}</span>
+                    class="flex items-center gap-3 border border-secondary-200 rounded-sm px-8 py-4 hover:shadow-lg bg-white hover:border-primary-300 transition-all duration-300 group">
+                    <i data-lucide="bar-chart-3"
+                        class="w-6 h-6 text-secondary-400 group-hover:text-primary-600 transition-colors"></i>
+                    <span
+                        class="font-bold text-secondary-700 group-hover:text-secondary-900 transition-colors">{{ __('about.partner_control') }}</span>
                 </div>
             </div>
         </div>
@@ -416,6 +481,25 @@
     <!-- Scripts -->
     <script>
         lucide.createIcons();
+
+        // Reveal on scroll
+        const observeElements = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', observeElements);
     </script>
 </body>
 
