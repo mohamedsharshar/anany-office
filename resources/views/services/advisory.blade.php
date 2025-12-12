@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('services.advisory.title') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ __('services.advisory.title') }} - {{ __('app.name') }}</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts (Cairo for Arabic) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -21,20 +25,38 @@
                 extend: {
                     fontFamily: {
                         sans: ['Cairo', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
-                        blue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
                         }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80')",
                     }
                 }
             }
@@ -42,298 +64,385 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
         }
 
-        .service-header-bg {
-            background-image: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 58, 138, 0.85)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 
-<body class="font-sans text-gray-800 bg-gray-50">
+<body class="font-sans text-secondary-700 bg-white antialiased selection:bg-primary-500 selection:text-white">
 
     <!-- Navbar Component -->
     <x-navbar />
 
-    <!-- Page Header -->
-    <header class="service-header-bg h-[45vh] min-h-[350px] flex items-center justify-center relative">
-        <div class="container mx-auto px-4 text-center text-white z-10">
-            <div
-                class="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl mb-6">
-                <i data-lucide="trending-up" class="w-12 h-12"></i>
+    <!-- Hero Section -->
+    <header
+        class="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
+                {{ __('services.advisory.hero_subtitle') }}
             </div>
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{{ __('services.advisory.title') }}</h1>
-            <p class="text-xl text-blue-100 max-w-3xl mx-auto">{{ __('services.advisory.hero_desc') }}</p>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
+                style="transition-delay: 100ms;">
+                {{ __('services.advisory.title') }}
+            </h1>
+            <p class="text-lg md:text-xl text-secondary-200 max-w-3xl mx-auto leading-relaxed mb-10 reveal-on-scroll"
+                style="transition-delay: 200ms;">
+                {{ __('services.advisory.hero_desc') }}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll"
+                style="transition-delay: 300ms;">
+                <a href="#contact"
+                    class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-none border border-primary-600 transition-all font-semibold tracking-wide uppercase text-sm">
+                    {{ __('services.advisory.cta_button') }}
+                </a>
+                <a href="#services"
+                    class="px-8 py-4 bg-transparent hover:bg-white/10 text-white rounded-none border border-white transition-all font-semibold tracking-wide uppercase text-sm">
+                    {{ __('services.advisory.services_title') }}
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Breadcrumb -->
-    <div class="bg-white border-b border-gray-200 py-4">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center gap-2 text-sm text-gray-600">
-                <a href="{{ route('home') }}" class="hover:text-blue-600 transition-colors">{{ __('nav.home') }}</a>
-                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
-                    class="w-4 h-4"></i>
-                <span>{{ __('nav.services') }}</span>
-                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
-                    class="w-4 h-4"></i>
-                <span class="text-blue-600 font-medium">{{ __('services.advisory.title') }}</span>
-            </div>
-        </div>
-    </div>
+    <!-- Overview Section -->
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="lg:w-1/2 reveal-on-scroll">
+                    <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
+                        {{ __('services.advisory.overview_badge') }}
+                    </h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-8 leading-snug">
+                        {{ __('services.advisory.overview_title') }}
+                    </h3>
+                    <div class="prose prose-lg text-secondary-600 text-justify">
+                        <p>
+                            {{ __('services.advisory.overview_text') }}
+                        </p>
+                    </div>
 
-    <!-- Service Overview -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-12">
-                <span
-                    class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-4 py-2 rounded-full text-sm">{{ __('services.advisory.overview_badge') }}</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-6 mb-6">{{ __('services.advisory.overview_title') }}</h2>
-                <p class="text-gray-600 text-lg leading-relaxed text-justify">
-                    {{ __('services.advisory.overview_text') }}
-                </p>
+                    <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
+                        <div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">1B+</div>
+                            <div class="text-sm text-secondary-500 uppercase tracking-wide">
+                                {{ __('services.advisory.stats_value_assessed') }}
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">500+</div>
+                            <div class="text-sm text-secondary-500 uppercase tracking-wide">
+                                {{ __('services.advisory.stats_studies_conducted') }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="relative z-10">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80"
+                            alt="Advisory Analysis"
+                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Services List -->
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ __('services.advisory.services_title') }}</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto">{{ __('services.advisory.services_desc') }}</p>
+    <!-- Services Grid -->
+    <section id="services" class="py-24 bg-secondary-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
+                    {{ __('services.advisory.services_title') }}
+                </h2>
+                <p class="text-secondary-600 text-lg">{{ __('services.advisory.services_desc') }}</p>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service 1 -->
                 <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="file-bar-chart"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="file-bar-chart" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.feasibility_studies') }}
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.feasibility') }}
                     </h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
-                        {{ __('services.advisory.feasibility_studies_desc') }}
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.advisory.feasibility_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 2 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 100ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="calculator"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="calculator" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.valuation') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.valuation') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.advisory.valuation_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 3 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 200ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="target"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="target" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.budgeting') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.budgeting') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.advisory.budgeting_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 4 -->
                 <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="bar-chart-3"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.financial_analysis') }}
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.financial_analysis') }}
                     </h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+                    <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.advisory.financial_analysis_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 5 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 100ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="crystal-ball"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="crystal-ball" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.forecasting') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.forecasting') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.advisory.forecasting_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 6 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 200ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="alert-triangle"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="alert-triangle" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.risk_management') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
-                        {{ __('services.advisory.risk_management_desc') }}
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.risk_mgmt') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.advisory.risk_mgmt_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 7 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 300ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="line-chart"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="line-chart" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">{{ __('services.advisory.economic_reports') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.economic_reports') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.advisory.economic_reports_desc') }}
                     </p>
                 </div>
 
                 <!-- Service 8 -->
-                <div
-                    class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all group">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 400ms;">
                     <div
-                        class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-blue-600 transition-colors">
-                        <i data-lucide="banknote"
-                            class="w-7 h-7 text-blue-600 group-hover:text-white transition-colors"></i>
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="banknote" class="w-7 h-7"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">
-                        {{ __('services.advisory.financing_restructuring') }}</h3>
-                    <p class="text-gray-600 leading-relaxed text-justify">
-                        {{ __('services.advisory.financing_restructuring_desc') }}
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.advisory.funding_restructuring') }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.advisory.funding_restructuring_desc') }}
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Advisory Areas -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ __('services.advisory.areas_title') }}</h2>
-                    <p class="text-gray-600">{{ __('services.advisory.areas_desc') }}</p>
+    <!-- Methodology Section (Timeline/Process) -->
+    <section class="py-24 bg-secondary-900 text-white relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-primary-400 font-bold uppercase tracking-widest text-sm mb-4">
+                    {{ __('services.advisory.approach_title') }}
+                </h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mb-6">{{ __('services.advisory.approach_desc') }}
+                </h3>
+            </div>
+
+            <div class="max-w-5xl mx-auto space-y-12">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            1</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
+                        </div>
+                    </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.advisory.understanding') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.advisory.understanding_desc') }}</p>
+                    </div>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div
-                        class="flex items-start gap-4 p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100">
-                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i data-lucide="pie-chart" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">
-                                {{ __('services.advisory.strategic_planning') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.advisory.strategic_planning_desc') }}</p>
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            2</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
                         </div>
                     </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.advisory.analysis') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.advisory.analysis_desc') }}</p>
+                    </div>
+                </div>
 
-                    <div
-                        class="flex items-start gap-4 p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100">
-                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">
-                                {{ __('services.advisory.working_capital') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.advisory.working_capital_desc') }}</p>
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            3</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
                         </div>
                     </div>
-
-                    <div
-                        class="flex items-start gap-4 p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100">
-                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">
-                                {{ __('services.advisory.growth_strategies') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.advisory.growth_strategies_desc') }}</p>
-                        </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.advisory.solutions') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.advisory.solutions_desc') }}</p>
                     </div>
+                </div>
 
-                    <div
-                        class="flex items-start gap-4 p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100">
-                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <i data-lucide="shield" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.advisory.profitability') }}
-                            </h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.advisory.profitability_desc') }}</p>
-                        </div>
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-green-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            4</div>
+                    </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.advisory.followup') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.advisory.followup_desc') }}</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Approach Section -->
-    <section class="py-16 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ __('services.advisory.approach_title') }}</h2>
-                    <p class="text-gray-600">{{ __('services.advisory.approach_desc') }}</p>
+    <!-- Advisory Areas (Why Us Style) -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-on-scroll" style="transition-delay: 200ms;">
+                    <h2 class="text-3xl font-bold text-secondary-900 mb-8">{{ __('services.advisory.areas_title') }}
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="pie-chart" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.advisory.strategic_planning') }}
+                                </h4>
+                                <p class="text-secondary-600">{{ __('services.advisory.strategic_planning_desc') }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="wallet" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.advisory.working_capital') }}
+                                </h4>
+                                <p class="text-secondary-600">{{ __('services.advisory.working_capital_desc') }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="trending-up" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.advisory.growth_strategy') }}
+                                </h4>
+                                <p class="text-secondary-600">{{ __('services.advisory.growth_strategy_desc') }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="shield" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.advisory.profitability') }}
+                                </h4>
+                                <p class="text-secondary-600">{{ __('services.advisory.profitability_desc') }}</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="grid md:grid-cols-4 gap-6">
-                    <div
-                        class="bg-white p-6 rounded-xl text-center border border-gray-100 hover:shadow-md transition-shadow">
-                        <div
-                            class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                            1</div>
-                        <h3 class="font-bold text-gray-900 mb-2">{{ __('services.advisory.understanding') }}</h3>
-                        <p class="text-gray-600 text-sm">{{ __('services.advisory.understanding_desc') }}</p>
-                    </div>
-
-                    <div
-                        class="bg-white p-6 rounded-xl text-center border border-gray-100 hover:shadow-md transition-shadow">
-                        <div
-                            class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                            2</div>
-                        <h3 class="font-bold text-gray-900 mb-2">{{ __('services.advisory.analysis') }}</h3>
-                        <p class="text-gray-600 text-sm">{{ __('services.advisory.analysis_desc') }}</p>
-                    </div>
-
-                    <div
-                        class="bg-white p-6 rounded-xl text-center border border-gray-100 hover:shadow-md transition-shadow">
-                        <div
-                            class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                            3</div>
-                        <h3 class="font-bold text-gray-900 mb-2">{{ __('services.advisory.custom_solutions') }}</h3>
-                        <p class="text-gray-600 text-sm">{{ __('services.advisory.custom_solutions_desc') }}</p>
-                    </div>
-
-                    <div
-                        class="bg-white p-6 rounded-xl text-center border border-gray-100 hover:shadow-md transition-shadow">
-                        <div
-                            class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                            4</div>
-                        <h3 class="font-bold text-gray-900 mb-2">{{ __('services.advisory.ongoing_support') }}</h3>
-                        <p class="text-gray-600 text-sm">{{ __('services.advisory.ongoing_support_desc') }}</p>
+                <div class="reveal-on-scroll">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                            alt="Advisory Areas"
+                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-secondary-200 z-[-1]"></div>
                     </div>
                 </div>
             </div>
@@ -341,33 +450,21 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-            </svg>
+    <section id="contact" class="py-20 bg-primary-900 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10">
         </div>
-
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-3xl font-bold mb-4">{{ __('services.advisory.cta_title') }}</h2>
-            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-                {{ __('services.advisory.cta_desc') }}
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#contact"
-                    class="bg-white text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="phone" class="w-5 h-5"></i>
-                    {{ __('services.advisory.cta_button') }}
-                </a>
-                <a href="#contact"
-                    class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="calendar" class="w-5 h-5"></i>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ __('services.advisory.cta_title') }}</h2>
+            <p class="text-primary-100 text-lg mb-10 max-w-2xl mx-auto">{{ __('services.advisory.cta_desc') }}</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ route('home') }}#contact"
+                    class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
                     {{ __('services.advisory.cta_contact') }}
+                </a>
+                <a href="tel:+201000000000"
+                    class="px-8 py-4 bg-transparent border border-white text-white font-bold rounded-sm hover:bg-white/10 transition-colors uppercase tracking-wide">
+                    {{ __('services.advisory.cta_button') }}
                 </a>
             </div>
         </div>
@@ -376,9 +473,27 @@
     <!-- Footer Component -->
     <x-footer />
 
-    <!-- Scripts -->
     <script>
         lucide.createIcons();
+
+        // Reveal on scroll
+        const observeElements = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', observeElements);
     </script>
 </body>
 

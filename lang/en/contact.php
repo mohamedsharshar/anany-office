@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'title' => 'Contact Us',
+    'hero_title' => 'We Are Here to Help',
+    'hero_desc' => 'Do you have an inquiry or need professional advice? Our team of experts is ready to assist you in achieving your goals.',
+    'get_in_touch' => 'Get in Touch',
+    'office_info' => 'Office Information',
+    'address_label' => 'Address',
+    'address' => 'Grand Plaza Tower - 48 El Marghany St - Heliopolis - Cairo',
+    'phone_label' => 'Phone Numbers',
+    'email_label' => 'Email Address',
+    'working_hours_label' => 'Working Hours',
+    'working_hours' => 'Sunday - Thursday: 9:00 AM - 5:00 PM',
+    'form_title' => 'Send Us a Message',
+    'form_desc' => 'Fill out the form below and one of our consultants will contact you as soon as possible.',
+    'name_placeholder' => 'Full Name',
+    'email_placeholder' => 'Email Address',
+    'phone_placeholder' => 'Phone Number',
+    'subject_placeholder' => 'Subject',
+    'message_placeholder' => 'Your Message Details...',
+    'submit_btn' => 'Send Message',
+    'success_message' => 'Your message has been sent successfully! We will contact you soon.',
+    'location_map' => 'Our Location',
+];

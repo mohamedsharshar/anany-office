@@ -103,4 +103,21 @@ return [
     'contact_service_audit' => 'Audit & Review',
     'contact_service_tax' => 'Tax Services',
     'contact_service_legal' => 'Legal Consulting',
+
+    // Values
+    'values_title' => 'Our Core Values',
+    'value_integrity' => 'Integrity',
+    'value_objectivity' => 'Objectivity',
+    'value_independence' => 'Independence',
+    'value_confidentiality' => 'Confidentiality',
+    'value_quality' => 'Precision & Quality',
+    'value_development' => 'Continuous Development',
+
+    // Methodology
+    'methodology_title' => 'Work Methodology',
+    'method_step_1' => 'Deep Understanding',
+    'method_step_2' => 'Precise Planning',
+    'method_step_3' => 'Effective Execution',
+    'method_step_4' => 'Continuous Communication',
+    'method_step_5' => 'Delivering Value',
 ];

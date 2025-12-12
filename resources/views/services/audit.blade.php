@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>التدقيق والمراجعة - مكتب عناني</title>
+    <title>{{ __('services.audit.title') }} - {{ __('app.name') }}</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts (Cairo for Arabic) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -21,20 +25,38 @@
                 extend: {
                     fontFamily: {
                         sans: ['Cairo', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
                     },
                     colors: {
-                        blue: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            950: '#082f49',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
                         }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
                     }
                 }
             }
@@ -42,263 +64,399 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
         }
 
-        .service-header-bg {
-            background-image: linear-gradient(rgba(37, 99, 235, 0.9), rgba(30, 58, 138, 0.85)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 
-<body class="font-sans text-gray-800 bg-gray-50">
+<body class="font-sans text-secondary-700 bg-white antialiased selection:bg-primary-500 selection:text-white">
 
     <!-- Navbar Component -->
     <x-navbar />
 
-    <!-- Page Header -->
-    <header class="service-header-bg h-[45vh] min-h-[350px] flex items-center justify-center relative">
-        <div class="container mx-auto px-4 text-center text-white z-10">
-            <div
-                class="inline-flex items-center justify-center w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl mb-6">
-                <i data-lucide="file-check" class="w-12 h-12"></i>
-            </div>
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+    <!-- Hero Section -->
+    <header
+        class="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
+                Professional Assurance</div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
+                style="transition-delay: 100ms;">
                 {{ __('services.audit.title') }}
-                <span
-                    class="block text-2xl md:text-3xl font-light text-blue-200 mt-2">{{ __('services.audit.subtitle') }}</span>
             </h1>
-            <p class="text-xl text-blue-100 max-w-3xl mx-auto">{{ __('services.audit.hero_desc') }}</p>
+            <p class="text-lg md:text-xl text-secondary-200 max-w-3xl mx-auto leading-relaxed mb-10 reveal-on-scroll"
+                style="transition-delay: 200ms;">
+                {{ __('services.audit.hero_desc') }}
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll"
+                style="transition-delay: 300ms;">
+                <a href="#contact"
+                    class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-none border border-primary-600 transition-all font-semibold tracking-wide uppercase text-sm">
+                    {{ __('services.audit.cta_button') }}
+                </a>
+                <a href="#methodology"
+                    class="px-8 py-4 bg-transparent hover:bg-white/10 text-white rounded-none border border-white transition-all font-semibold tracking-wide uppercase text-sm">
+                    {{ __('services.audit.process_title') }}
+                </a>
+            </div>
         </div>
     </header>
 
-    <!-- Breadcrumb -->
-    <div class="bg-white border-b border-gray-200 py-4">
-        <div class="container mx-auto px-4">
-            <div class="flex items-center gap-2 text-sm text-gray-600">
-                <a href="{{ route('home') }}" class="hover:text-blue-600 transition-colors">{{ __('nav.home') }}</a>
-                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
-                    class="w-4 h-4"></i>
-                <span>{{ __('nav.services') }}</span>
-                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'chevron-left' : 'chevron-right' }}"
-                    class="w-4 h-4"></i>
-                <span class="text-blue-600 font-medium">{{ __('services.audit.title') }}</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Service Overview -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-12">
-                <span
-                    class="text-blue-600 font-bold uppercase tracking-wider bg-blue-50 px-4 py-2 rounded-full text-sm">{{ __('services.audit.overview_badge') }}</span>
-                <h2 class="text-3xl font-bold text-gray-900 mt-6 mb-6">{{ __('services.audit.overview_title') }}</h2>
-                <p class="text-gray-600 text-lg leading-relaxed text-justify">
-                    {{ __('services.audit.overview_text') }}
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-10 bg-blue-900 text-white relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10">
-        </div>
-        <div class="container mx-auto px-4 relative z-10">
-            <div
-                class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-blue-800 rtl:divide-x-reverse">
-                <div class="p-4">
-                    <h3 class="text-4xl font-bold text-blue-300 mb-2">+25</h3>
-                    <p class="text-blue-100/80">{{ __('services.audit.stats.years') }}</p>
-                </div>
-                <div class="p-4">
-                    <h3 class="text-4xl font-bold text-blue-300 mb-2">100%</h3>
-                    <p class="text-blue-100/80">{{ __('services.audit.stats.compliance') }}</p>
-                </div>
-                <div class="p-4">
-                    <h3 class="text-4xl font-bold text-blue-300 mb-2">+500</h3>
-                    <p class="text-blue-100/80">{{ __('services.audit.stats.audits') }}</p>
-                </div>
-                <div class="p-4">
-                    <h3 class="text-4xl font-bold text-blue-300 mb-2">ISO</h3>
-                    <p class="text-blue-100/80">{{ __('services.audit.stats.standards') }}</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Bento Grid -->
-    <section class="py-20 bg-gray-50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">{{ __('services.audit.services_title') }}</h2>
-                <p class="text-gray-600 max-w-2xl mx-auto text-lg">{{ __('services.audit.services_desc') }}</p>
-            </div>
-
-            <!-- Bento Grid Layout -->
-            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[minmax(250px,auto)]">
-
-                <!-- Main Service: Financial Audit (Large Tile) -->
-                <div
-                    class="md:col-span-2 lg:col-span-2 row-span-2 bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 relative group overflow-hidden">
-                    <div
-                        class="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    </div>
-                    <div class="relative z-10 h-full flex flex-col">
-                        <div
-                            class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg rotate-3 group-hover:rotate-0 transition-transform duration-500">
-                            <i data-lucide="file-check" class="w-8 h-8 text-white"></i>
-                        </div>
-                        <h3 class="text-3xl font-bold text-gray-900 mb-4">{{ __('services.audit.financial_audit') }}</h3>
-                        <p class="text-gray-600 text-lg leading-relaxed mb-6 flex-grow">
-                            {{ __('services.audit.financial_audit_desc') }}
-                        </p>
-                        <a href="#contact"
-                            class="inline-flex items-center text-blue-600 font-bold hover:gap-2 transition-all">
-                            {{ __('services.audit.cta_button') }} <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5 mx-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Internal Audit (Tall Tile) -->
-                <div
-                    class="md:col-span-1 lg:col-span-1 row-span-2 bg-blue-900 text-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
-                    <div
-                        class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-700 rounded-full blur-3xl opacity-50 group-hover:opacity-75 transition-opacity">
-                    </div>
-                    <div class="relative z-10 flex flex-col h-full">
-                        <div
-                            class="w-12 h-12 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center mb-6">
-                            <i data-lucide="shield-check" class="w-6 h-6 text-blue-300"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-4">{{ __('services.audit.internal_audit') }}</h3>
-                        <p class="text-blue-100 leading-relaxed text-sm flex-grow">
-                            {{ __('services.audit.internal_audit_desc') }}
+    <!-- Overview Section -->
+    <section class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="lg:w-1/2 reveal-on-scroll">
+                    <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
+                        {{ __('services.audit.overview_badge') }}</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-8 leading-snug">
+                        {{ __('services.audit.overview_title') }}
+                    </h3>
+                    <div class="prose prose-lg text-secondary-600 text-justify">
+                        <p>
+                            {{ __('services.audit.overview_text') }}
                         </p>
                     </div>
+
+                    <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
+                        <div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">25+</div>
+                            <div class="text-sm text-secondary-500 uppercase tracking-wide">
+                                {{ __('services.audit.stats.years') }}</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">100%</div>
+                            <div class="text-sm text-secondary-500 uppercase tracking-wide">
+                                {{ __('services.audit.stats.compliance') }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="relative z-10">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+                            alt="Audit Meeting"
+                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-24 bg-secondary-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
+                    {{ __('services.audit.services_title') }}</h2>
+                <p class="text-secondary-600 text-lg">{{ __('services.audit.services_desc') }}</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="file-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.financial_audit') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.financial_audit_desc') }}
+                    </p>
                 </div>
 
-                <!-- Zakat & Tax -->
+                <!-- Service 2 -->
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 100ms;">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.internal_audit') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.internal_audit_desc') }}
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 200ms;">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="calculator" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.zakat_tax') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.zakat_tax_desc') }}
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
                 <div
-                    class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
-                    <div class="flex items-center gap-4 mb-4">
+                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="search" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.forensic') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.forensic_desc') }}
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 100ms;">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.special_purpose') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.special_purpose_desc') }}
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
+                    style="transition-delay: 200ms;">
+                    <div
+                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="check-square" class="w-7 h-7"></i>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ __('services.audit.compliance_audit') }}</h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ __('services.audit.compliance_audit_desc') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section (Timeline/Steps) -->
+    <section id="methodology" class="py-24 bg-secondary-900 text-white relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-primary-400 font-bold uppercase tracking-widest text-sm mb-4">
+                    {{ __('services.audit.process_tile_badge') }}</h2>
+                <h3 class="text-3xl md:text-5xl font-bold text-white mb-6">{{ __('services.audit.methodology_title') }}
+                </h3>
+                <p class="text-secondary-300 text-lg max-w-2xl mx-auto">{{ __('services.audit.methodology_desc') }}</p>
+            </div>
+
+            <div class="max-w-5xl mx-auto space-y-12">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
                         <div
-                            class="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center group-hover:bg-red-500 transition-colors">
-                            <i data-lucide="calculator"
-                                class="w-5 h-5 text-red-500 group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.zakat_tax') }}</h3>
-                    </div>
-                    <p class="text-gray-600 text-sm">{{ __('services.audit.zakat_tax_desc') }}</p>
-                </div>
-
-                <!-- Forensic Audit -->
-                <div
-                    class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
-                    <div class="flex items-center gap-4 mb-4">
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            1</div>
                         <div
-                            class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center group-hover:bg-green-500 transition-colors">
-                            <i data-lucide="search"
-                                class="w-5 h-5 text-green-500 group-hover:text-white transition-colors"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.forensic') }}</h3>
-                    </div>
-                    <p class="text-gray-600 text-sm">{{ __('services.audit.forensic_desc') }}</p>
-                </div>
-
-                <!-- Special Purpose (Wide) -->
-                <div
-                    class="md:col-span-2 lg:col-span-2 bg-gray-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 group hover:bg-gray-200 transition-colors">
-                    <div class="flex-shrink-0">
-                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-md">
-                            <i data-lucide="target" class="w-8 h-8 text-gray-700"></i>
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
                         </div>
                     </div>
-                    <div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">{{ __('services.audit.special_purpose') }}</h3>
-                        <p class="text-gray-600">{{ __('services.audit.special_purpose_desc') }}</p>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.audit.step1_title') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.audit.step1_desc') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(explode('|', __('services.audit.step1_items')) as $item)
+                                <span
+                                    class="bg-secondary-800 text-secondary-300 px-3 py-1 text-sm rounded-full border border-secondary-700">{{ trim($item) }}</span>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 
-                <!-- Compliance Audit -->
-                <div
-                    class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
-                    <div class="flex items-center gap-4 mb-4">
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
                         <div
-                            class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center group-hover:bg-purple-500 transition-colors">
-                            <i data-lucide="check-square"
-                                class="w-5 h-5 text-purple-500 group-hover:text-white transition-colors"></i>
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            2</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900">{{ __('services.audit.compliance_audit') }}</h3>
                     </div>
-                    <p class="text-gray-600 text-sm">{{ __('services.audit.compliance_audit_desc') }}</p>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.audit.step2_title') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.audit.step2_desc') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(explode('|', __('services.audit.step2_items')) as $item)
+                                <span
+                                    class="bg-secondary-800 text-secondary-300 px-3 py-1 text-sm rounded-full border border-secondary-700">{{ trim($item) }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            3</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
+                        </div>
+                    </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.audit.step3_title') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.audit.step3_desc') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(explode('|', __('services.audit.step3_items')) as $item)
+                                <span
+                                    class="bg-secondary-800 text-secondary-300 px-3 py-1 text-sm rounded-full border border-secondary-700">{{ trim($item) }}</span>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-primary-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            4</div>
+                        <div
+                            class="hidden md:block absolute top-16 left-1/2 -translate-x-1/2 w-0.5 h-full bg-secondary-700 -z-0">
+                        </div>
+                    </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.audit.step4_title') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.audit.step4_desc') }}</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
+                                <h5 class="font-bold text-white text-sm mb-1">
+                                    {{ __('services.audit.step4_substantive') }}</h5>
+                            </div>
+                            <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
+                                <h5 class="font-bold text-white text-sm mb-1">
+                                    {{ __('services.audit.step4_analytical') }}</h5>
+                            </div>
+                            <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
+                                <h5 class="font-bold text-white text-sm mb-1">
+                                    {{ __('services.audit.step4_reconciliation') }}</h5>
+                            </div>
+                            <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
+                                <h5 class="font-bold text-white text-sm mb-1">
+                                    {{ __('services.audit.step4_reperformance') }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="flex flex-col md:flex-row gap-8 items-start reveal-on-scroll">
+                    <div class="flex-shrink-0 relative">
+                        <div
+                            class="w-16 h-16 bg-green-600 flex items-center justify-center text-2xl font-bold text-white rounded-full shadow-lg border-4 border-secondary-800 z-10 relative">
+                            5</div>
+                    </div>
+                    <div class="flex-grow pt-2">
+                        <h4 class="text-2xl font-bold text-white mb-3">{{ __('services.audit.step5_title') }}</h4>
+                        <p class="text-secondary-300 mb-4">{{ __('services.audit.step5_desc') }}</p>
+                        <div class="flex flex-wrap gap-2">
+                            @if(Lang::has('services.audit.step5_opinions'))
+                                @foreach(explode('|', __('services.audit.step5_opinions')) as $item)
+                                    <span
+                                        class="bg-green-900/50 text-green-300 px-3 py-1 text-sm rounded-full border border-green-700">{{ trim($item) }}</span>
+                                @endforeach
+                            @endif
+                        </div>
+                    </div>
                 </div>
 
             </div>
         </div>
     </section>
 
-    <!-- Why Choose Us -->
-    <section class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ __('home.why_us') }}</h2>
-                    <p class="text-gray-600">{{ __('services.audit.why_us_desc') }}</p>
+    <!-- Why Us (Features) -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-on-scroll">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                            alt="Why Us"
+                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary-600 z-[-1]"></div>
+                        <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-secondary-200 z-[-1]"></div>
+                    </div>
                 </div>
+                <div class="reveal-on-scroll" style="transition-delay: 200ms;">
+                    <h2 class="text-3xl font-bold text-secondary-900 mb-8">{{ __('home.why_us') }}</h2>
+                    <p class="text-secondary-600 text-lg mb-8">{{ __('services.audit.why_us_desc') }}</p>
 
-                <div class="grid md:grid-cols-2 gap-6">
-                    <div class="flex gap-4 p-6 bg-blue-50 rounded-xl">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                                <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                    <div class="space-y-6">
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.audit.certified_experts') }}</h4>
+                                <p class="text-secondary-600">{{ __('services.audit.certified_experts_desc') }}</p>
                             </div>
                         </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">
-                                {{ __('services.audit.certified_experts') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.audit.certified_experts_desc') }}</p>
-                        </div>
-                    </div>
 
-                    <div class="flex gap-4 p-6 bg-blue-50 rounded-xl">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                                <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.audit.standards_commitment') }}</h4>
+                                <p class="text-secondary-600">{{ __('services.audit.standards_commitment_desc') }}</p>
                             </div>
                         </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.standards_commitment') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.audit.standards_commitment_desc') }}</p>
-                        </div>
-                    </div>
 
-                    <div class="flex gap-4 p-6 bg-blue-50 rounded-xl">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                                <i data-lucide="lock" class="w-6 h-6 text-white"></i>
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-primary-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.audit.confidentiality') }}</h4>
+                                <p class="text-secondary-600">{{ __('services.audit.confidentiality_desc') }}</p>
                             </div>
                         </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.confidentiality') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.audit.confidentiality_desc') }}</p>
-                        </div>
-                    </div>
 
-                    <div class="flex gap-4 p-6 bg-blue-50 rounded-xl">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
-                                <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                        <div class="flex gap-6">
+                            <div class="flex-shrink-0 mt-1">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-primary-600"></i>
                             </div>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ __('services.audit.advanced_tech') }}</h3>
-                            <p class="text-gray-600 text-sm">{{ __('services.audit.advanced_tech_desc') }}</p>
+                            <div>
+                                <h4 class="text-xl font-bold text-secondary-900 mb-2">
+                                    {{ __('services.audit.advanced_tech') }}</h4>
+                                <p class="text-secondary-600">{{ __('services.audit.advanced_tech_desc') }}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -307,32 +465,20 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-16 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 text-white relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1" />
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-            </svg>
+    <section id="contact" class="py-20 bg-primary-900 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10">
         </div>
-
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h2 class="text-3xl font-bold mb-4">{{ __('services.audit.cta_title') }}</h2>
-            <p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
-                {{ __('services.audit.cta_desc') }}
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="#contact"
-                    class="bg-white text-blue-900 px-8 py-3 rounded-lg font-bold hover:bg-blue-50 transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="phone" class="w-5 h-5"></i>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ __('services.audit.cta_title') }}</h2>
+            <p class="text-primary-100 text-lg mb-10 max-w-2xl mx-auto">{{ __('services.audit.cta_desc') }}</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ route('home') }}#contact"
+                    class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
                     {{ __('services.audit.cta_contact') }}
                 </a>
-                <a href="#contact"
-                    class="border-2 border-white text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors inline-flex items-center gap-2">
-                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                <a href="tel:+201000000000"
+                    class="px-8 py-4 bg-transparent border border-white text-white font-bold rounded-sm hover:bg-white/10 transition-colors uppercase tracking-wide">
                     {{ __('services.audit.cta_button') }}
                 </a>
             </div>
@@ -342,9 +488,27 @@
     <!-- Footer Component -->
     <x-footer />
 
-    <!-- Scripts -->
     <script>
         lucide.createIcons();
+
+        // Reveal on scroll
+        const observeElements = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', observeElements);
     </script>
 </body>
 

@@ -104,4 +104,21 @@ return [
     'contact_service_audit' => 'التدقيق والمراجعة',
     'contact_service_tax' => 'الضرائب',
     'contact_service_legal' => 'استشارات قانونية',
+
+    // Values
+    'values_title' => 'قيمنا المؤسسية',
+    'value_integrity' => 'النزاهة',
+    'value_objectivity' => 'الموضوعية',
+    'value_independence' => 'الاستقلالية',
+    'value_confidentiality' => 'السرية المهنية',
+    'value_quality' => 'الدقة والجودة',
+    'value_development' => 'التطوير المستمر',
+
+    // Methodology
+    'methodology_title' => 'منهجية العمل',
+    'method_step_1' => 'الفهم العميق',
+    'method_step_2' => 'التخطيط الدقيق',
+    'method_step_3' => 'التنفيذ الفعّال',
+    'method_step_4' => 'التواصل المستمر',
+    'method_step_5' => 'تقديم القيمة',
 ];

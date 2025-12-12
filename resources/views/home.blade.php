@@ -214,6 +214,124 @@
         </div>
     </section>
 
+    <!-- Values Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">{{ __('home.values_title') }}</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Value 1: Integrity -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_integrity') }}</h3>
+                </div>
+                <!-- Value 2: Objectivity -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="scale" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_objectivity') }}</h3>
+                </div>
+                <!-- Value 3: Independence -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="user-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_independence') }}</h3>
+                </div>
+                <!-- Value 4: Confidentiality -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="lock" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_confidentiality') }}</h3>
+                </div>
+                <!-- Value 5: Quality -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_quality') }}</h3>
+                </div>
+                <!-- Value 6: Continuous Development -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center group">
+                    <div
+                        class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900">{{ __('home.value_development') }}</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">{{ __('home.methodology_title') }}</h2>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 relative">
+                <!-- Line connector for desktop -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-100 -z-0 -translate-y-1/2"></div>
+
+                <!-- Step 1 -->
+                <div
+                    class="relative bg-white p-6 rounded-xl border-2 border-blue-100 hover:border-blue-500 transition-colors w-full md:w-1/5 text-center group z-10">
+                    <div
+                        class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        1</div>
+                    <h4 class="font-bold text-gray-800">{{ __('home.method_step_1') }}</h4>
+                </div>
+
+                <!-- Step 2 -->
+                <div
+                    class="relative bg-white p-6 rounded-xl border-2 border-blue-100 hover:border-blue-500 transition-colors w-full md:w-1/5 text-center group z-10">
+                    <div
+                        class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        2</div>
+                    <h4 class="font-bold text-gray-800">{{ __('home.method_step_2') }}</h4>
+                </div>
+
+                <!-- Step 3 -->
+                <div
+                    class="relative bg-white p-6 rounded-xl border-2 border-blue-100 hover:border-blue-500 transition-colors w-full md:w-1/5 text-center group z-10">
+                    <div
+                        class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        3</div>
+                    <h4 class="font-bold text-gray-800">{{ __('home.method_step_3') }}</h4>
+                </div>
+
+                <!-- Step 4 -->
+                <div
+                    class="relative bg-white p-6 rounded-xl border-2 border-blue-100 hover:border-blue-500 transition-colors w-full md:w-1/5 text-center group z-10">
+                    <div
+                        class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        4</div>
+                    <h4 class="font-bold text-gray-800">{{ __('home.method_step_4') }}</h4>
+                </div>
+
+                <!-- Step 5 -->
+                <div
+                    class="relative bg-white p-6 rounded-xl border-2 border-blue-100 hover:border-blue-500 transition-colors w-full md:w-1/5 text-center group z-10">
+                    <div
+                        class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        5</div>
+                    <h4 class="font-bold text-gray-800">{{ __('home.method_step_5') }}</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Services Section -->
     <section id="services" class="py-20 bg-gray-50">
         <div class="container mx-auto px-4 text-center mb-16">
@@ -285,7 +403,8 @@
                         <h4 class="font-bold text-xl text-blue-300 mb-2">{{ $opportunity->{'title_' . app()->getLocale()} }}
                         </h4>
                         <p class="text-sm text-gray-300">
-                            {{ Str::limit($opportunity->{'description_' . app()->getLocale()}, 80) }}</p>
+                            {{ Str::limit($opportunity->{'description_' . app()->getLocale()}, 80) }}
+                        </p>
                     </div>
                 @endforeach
             </div>

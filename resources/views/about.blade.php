@@ -155,8 +155,8 @@
                 <p class="text-blue-200 max-w-2xl mx-auto">{{ __('about.hero_subtitle') }}</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Value 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Value 1: Integrity -->
                 <div
                     class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
                     <div
@@ -168,37 +168,59 @@
                     </p>
                 </div>
 
-                <!-- Value 2 -->
+                <!-- Value 2: Objectivity -->
                 <div
                     class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
                     <div
                         class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="star" class="w-8 h-8"></i>
+                        <i data-lucide="scale" class="w-8 h-8"></i>
                     </div>
                     <h3 class="text-xl font-bold mb-2">{{ __('about.value_2') }}</h3>
                     <p class="text-blue-100 text-sm">{{ __('about.value_2_desc') }}</p>
                 </div>
 
-                <!-- Value 3 -->
+                <!-- Value 3: Independence -->
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="user-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_3') }}</h3>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_3_desc') }}</p>
+                </div>
+
+                <!-- Value 4: Confidentiality -->
                 <div
                     class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
                     <div
                         class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <i data-lucide="lock" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_3') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_3_desc') }}</p>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_4') }}</h3>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_4_desc') }}</p>
                 </div>
 
-                <!-- Value 4 -->
+                <!-- Value 5: Quality -->
                 <div
                     class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
                     <div
                         class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                        <i data-lucide="lightbulb" class="w-8 h-8"></i>
+                        <i data-lucide="award" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_4') }}</h3>
-                    <p class="text-blue-100 text-sm">{{ __('about.value_4_desc') }}</p>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_5') }}</h3>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_5_desc') }}</p>
+                </div>
+
+                <!-- Value 6: Continuous Development -->
+                <div
+                    class="bg-blue-800/50 backdrop-blur p-6 rounded-xl border border-blue-700 hover:bg-blue-700 transition-colors text-center group">
+                    <div
+                        class="bg-white text-blue-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">{{ __('about.value_6') }}</h3>
+                    <p class="text-blue-100 text-sm">{{ __('about.value_6_desc') }}</p>
                 </div>
             </div>
         </div>
@@ -209,7 +231,8 @@
         <div class="container mx-auto px-4">
             <div class="flex flex-col md:flex-row items-center gap-12 mb-16">
                 <div class="md:w-1/2">
-                    <span class="text-blue-600 font-bold uppercase tracking-wider">{{ __('about.experience_title') }}</span>
+                    <span
+                        class="text-blue-600 font-bold uppercase tracking-wider">{{ __('about.experience_title') }}</span>
                     <h2 class="text-3xl font-bold text-gray-900 mt-2 mb-4">{{ __('about.experience_subtitle') }}</h2>
                     <p class="text-gray-600 leading-relaxed text-justify">
                         {{ __('about.experience_desc') }}

@@ -20,6 +20,10 @@ Route::get('/industries', [\App\Http\Controllers\Frontend\IndustryController::cl
 
 Route::get('/achievements', [\App\Http\Controllers\Frontend\AchievementController::class, 'index'])->name('achievements');
 
+Route::get('/contact', function () {
+    return view('contact');
+})->name('contact');
+
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {
     Route::get('/audit', function () {
