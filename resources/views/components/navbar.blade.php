@@ -70,6 +70,9 @@
             <a href="{{ route('investments') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.investment_opportunities') }}</a>
 
+            <a href="{{ route('knowledge-center') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.knowledge_center') }}</a>
+
             <a href="#contact"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
         </div>
@@ -185,6 +188,9 @@
 
         <a href="{{ route('investments') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.investment_opportunities') }}</a>
+
+        <a href="{{ route('knowledge-center') }}"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.knowledge_center') }}</a>
 
         <a href="#contact"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>
