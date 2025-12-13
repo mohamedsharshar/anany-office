@@ -21,6 +21,7 @@ Route::get('/industries', [\App\Http\Controllers\Frontend\IndustryController::cl
 Route::get('/achievements', [\App\Http\Controllers\Frontend\AchievementController::class, 'index'])->name('achievements');
 Route::get('/investments', [\App\Http\Controllers\Frontend\InvestmentController::class, 'index'])->name('investments');
 Route::get('/knowledge-center', [\App\Http\Controllers\Frontend\KnowledgeCenterController::class, 'index'])->name('knowledge-center');
+Route::get('/faq', [\App\Http\Controllers\Frontend\FaqController::class, 'index'])->name('faq');
 
 Route::get('/contact', function () {
     return view('contact');

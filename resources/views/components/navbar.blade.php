@@ -73,8 +73,9 @@
             <a href="{{ route('knowledge-center') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.knowledge_center') }}</a>
 
-            <a href="#contact"
-                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
+            <a href="{{ route('faq') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.faq') }}</a>
+
         </div>
 
         <!-- Auth & Language Section -->
@@ -191,6 +192,9 @@
 
         <a href="{{ route('knowledge-center') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.knowledge_center') }}</a>
+
+        <a href="{{ route('faq') }}"
+            class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.faq') }}</a>
 
         <a href="#contact"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>
