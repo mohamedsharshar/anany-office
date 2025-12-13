@@ -13,7 +13,7 @@
         </div>
 
         <!-- Center Menu Links -->
-        <div class="hidden lg:flex xl:gap-8 lg:gap-4 items-center">
+        <div class="hidden lg:flex xl:gap-8 lg:gap-3 items-center lg:text-[13px] xl:text-base">
             <a href="{{ route('home') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.home') }}</a>
             <a href="{{ route('about') }}"
@@ -75,6 +75,9 @@
 
             <a href="{{ route('faq') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.faq') }}</a>
+
+            <a href="{{ route('contact') }}"
+                class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.contact') }}</a>
 
         </div>
 
@@ -196,7 +199,7 @@
         <a href="{{ route('faq') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.faq') }}</a>
 
-        <a href="#contact"
+        <a href="{{ route('contact') }}"
             class="mobile-link text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100">{{ __('nav.contact') }}</a>
 
         @auth

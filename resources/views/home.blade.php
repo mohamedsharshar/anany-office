@@ -431,53 +431,107 @@
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="phone"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">{{ __('home.contact_phone_label') }}</h4>
-                                <p class="text-gray-600">{{ __('home.contact_phone') }}</p>
+                                <h4 class="font-bold text-gray-900">{{ __('contact.phone_label') }}</h4>
+                                <p class="text-gray-600" dir="ltr">{{ __('contact.phone_1') }}</p>
+                                <p class="text-gray-600" dir="ltr">{{ __('contact.phone_2') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="mail"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">{{ __('home.contact_email_label') }}</h4>
-                                <p class="text-gray-600">{{ __('home.contact_email') }}</p>
+                                <h4 class="font-bold text-gray-900">{{ __('contact.email_label') }}</h4>
+                                <p class="text-gray-600">{{ __('contact.email') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i data-lucide="map-pin"
                                     class="w-6 h-6"></i></div>
                             <div>
-                                <h4 class="font-bold text-gray-900">{{ __('home.contact_address_label') }}</h4>
-                                <p class="text-gray-600">{{ __('home.contact_address') }}</p>
+                                <h4 class="font-bold text-gray-900">{{ __('contact.address_label') }}</h4>
+                                <p class="text-gray-600">{{ __('contact.address') }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Form -->
+                <!-- Form -->
                 <div class="md:w-1/2 bg-blue-600 p-10 md:p-14 text-white flex flex-col justify-center">
                     <h3 class="text-2xl font-bold mb-6">{{ __('home.contact_form_title') }}</h3>
-                    <form class="space-y-4"
-                        onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح! سنتواصل معك قريباً.');">
-                        <input type="text" placeholder="{{ __('home.contact_form_name') }}"
+
+                    @if(session('success'))
+                        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4"
+                            role="alert">
+                            <strong class="font-bold">{{ __('contact.success_message') }}</strong>
+                        </div>
+                    @endif
+
+                    @if ($errors->any())
+                        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
+                        @csrf
+                        <input type="text" name="name" placeholder="{{ __('home.contact_form_name') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                            required />
-                        <input type="email" placeholder="{{ __('home.contact_form_email') }}"
-                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                            required />
-                        <select
-                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:bg-white/20 transition-colors cursor-pointer">
-                            <option class="text-gray-900" value="">{{ __('home.contact_form_service') }}</option>
-                            <option class="text-gray-900" value="audit">{{ __('home.contact_service_audit') }}</option>
-                            <option class="text-gray-900" value="tax">{{ __('home.contact_service_tax') }}</option>
-                            <option class="text-gray-900" value="legal">{{ __('home.contact_service_legal') }}</option>
+                            required value="{{ old('name') }}" />
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="email" name="email" placeholder="{{ __('home.contact_form_email') }}"
+                                class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
+                                required value="{{ old('email') }}" />
+
+                            <input type="tel" name="phone" placeholder="{{ __('contact.phone_placeholder') }}"
+                                class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
+                                required value="{{ old('phone') }}" />
+                        </div>
+
+                        <select name="service_interested_in"
+                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:bg-white/20 transition-colors cursor-pointer [&>option]:text-gray-900">
+                            <option value="">{{ __('home.contact_form_service') }}</option>
+                            <option value="audit" {{ old('service_interested_in') == 'audit' ? 'selected' : '' }}>
+                                {{ __('home.contact_service_audit') }}
+                            </option>
+                            <option value="tax" {{ old('service_interested_in') == 'tax' ? 'selected' : '' }}>
+                                {{ __('home.contact_service_tax') }}
+                            </option>
+                            <option value="legal" {{ old('service_interested_in') == 'legal' ? 'selected' : '' }}>
+                                {{ __('home.contact_service_legal') }}
+                            </option>
+                            <option value="consulting" {{ old('service_interested_in') == 'consulting' ? 'selected' : '' }}>{{ __('nav.advisory') }}</option>
                         </select>
-                        <textarea rows="4" placeholder="{{ __('home.contact_form_message') }}"
+
+                        <input type="text" name="subject" placeholder="{{ __('contact.subject_placeholder') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                            required></textarea>
-                        <button
-                            class="w-full bg-white text-blue-900 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors shadow-lg">{{ __('home.contact_form_submit') }}</button>
+                            value="{{ old('subject') }}" />
+
+                        <textarea rows="4" name="message" placeholder="{{ __('home.contact_form_message') }}"
+                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
+                            required>{{ old('message') }}</textarea>
+
+                        <button type="submit"
+                            class="w-full bg-white text-blue-900 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors shadow-lg flex justify-center items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4 rtl:rotate-180"></i>
+                            {{ __('home.contact_form_submit') }}
+                        </button>
                     </form>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="mt-16 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <div class="rounded-xl overflow-hidden h-[400px]">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110461.34685141016!2d31.25848419688536!3d30.089868777088926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145815f9b4b0e3f7%3A0x6b1428c830953!2sHeliopolis%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1700661138407!5m2!1sen!2seg"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>

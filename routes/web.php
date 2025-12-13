@@ -23,9 +23,8 @@ Route::get('/investments', [\App\Http\Controllers\Frontend\InvestmentController:
 Route::get('/knowledge-center', [\App\Http\Controllers\Frontend\KnowledgeCenterController::class, 'index'])->name('knowledge-center');
 Route::get('/faq', [\App\Http\Controllers\Frontend\FaqController::class, 'index'])->name('faq');
 
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
+Route::get('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'submit'])->name('contact.submit');
 
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {

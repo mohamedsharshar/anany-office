@@ -104,8 +104,8 @@
                                         <h3 class="text-lg font-bold text-white mb-1">{{ __('contact.phone_label') }}
                                         </h3>
                                         <div class="text-blue-100" dir="ltr">
-                                            <p class="mb-1">+20 100 609 6603</p>
-                                            <p>+20 110 398 0004</p>
+                                            <p class="mb-1">{{ __('contact.phone_1') }}</p>
+                                            <p>{{ __('contact.phone_2') }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -118,7 +118,7 @@
                                     <div>
                                         <h3 class="text-lg font-bold text-white mb-1">{{ __('contact.email_label') }}
                                         </h3>
-                                        <p class="text-blue-100">info@anany-office.com</p>
+                                        <p class="text-blue-100">{{ __('contact.email') }}</p>
                                     </div>
                                 </div>
 
@@ -129,7 +129,8 @@
                                     </div>
                                     <div>
                                         <h3 class="text-lg font-bold text-white mb-1">
-                                            {{ __('contact.working_hours_label') }}</h3>
+                                            {{ __('contact.working_hours_label') }}
+                                        </h3>
                                         <p class="text-blue-100">{{ __('contact.working_hours') }}</p>
                                     </div>
                                 </div>
@@ -163,20 +164,37 @@
                             <p class="text-gray-600">{{ __('contact.form_desc') }}</p>
                         </div>
 
-                        <form action="#" method="POST" class="space-y-6">
+                        @if(session('success'))
+                            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4"
+                                role="alert">
+                                <strong class="font-bold">{{ __('contact.success_message') }}</strong>
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                             @csrf
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label
                                         class="block text-sm font-medium text-gray-700 mb-2">{{ __('contact.name_placeholder') }}</label>
-                                    <input type="text"
+                                    <input type="text" name="name" required value="{{ old('name') }}"
                                         class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
                                         placeholder="{{ __('contact.name_placeholder') }}">
                                 </div>
                                 <div>
                                     <label
                                         class="block text-sm font-medium text-gray-700 mb-2">{{ __('contact.phone_placeholder') }}</label>
-                                    <input type="tel"
+                                    <input type="tel" name="phone" required value="{{ old('phone') }}"
                                         class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
                                         placeholder="{{ __('contact.phone_placeholder') }}">
                                 </div>
@@ -185,15 +203,34 @@
                             <div>
                                 <label
                                     class="block text-sm font-medium text-gray-700 mb-2">{{ __('contact.email_placeholder') }}</label>
-                                <input type="email"
+                                <input type="email" name="email" required value="{{ old('email') }}"
                                     class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
                                     placeholder="{{ __('contact.email_placeholder') }}">
                             </div>
 
                             <div>
                                 <label
+                                    class="block text-sm font-medium text-gray-700 mb-2">{{ __('home.contact_form_service') }}</label>
+                                <select name="service_interested_in"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all cursor-pointer bg-white">
+                                    <option value="">{{ __('home.contact_form_service') }}</option>
+                                    <option value="audit" {{ old('service_interested_in') == 'audit' ? 'selected' : '' }}>
+                                        {{ __('home.contact_service_audit') }}
+                                    </option>
+                                    <option value="tax" {{ old('service_interested_in') == 'tax' ? 'selected' : '' }}>
+                                        {{ __('home.contact_service_tax') }}
+                                    </option>
+                                    <option value="legal" {{ old('service_interested_in') == 'legal' ? 'selected' : '' }}>
+                                        {{ __('home.contact_service_legal') }}
+                                    </option>
+                                    <option value="consulting" {{ old('service_interested_in') == 'consulting' ? 'selected' : '' }}>{{ __('nav.advisory') }}</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label
                                     class="block text-sm font-medium text-gray-700 mb-2">{{ __('contact.subject_placeholder') }}</label>
-                                <input type="text"
+                                <input type="text" name="subject" value="{{ old('subject') }}"
                                     class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all"
                                     placeholder="{{ __('contact.subject_placeholder') }}">
                             </div>
@@ -201,9 +238,9 @@
                             <div>
                                 <label
                                     class="block text-sm font-medium text-gray-700 mb-2">{{ __('contact.message_placeholder') }}</label>
-                                <textarea rows="5"
+                                <textarea rows="5" name="message" required
                                     class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none transition-all resize-none"
-                                    placeholder="{{ __('contact.message_placeholder') }}"></textarea>
+                                    placeholder="{{ __('contact.message_placeholder') }}">{{ old('message') }}</textarea>
                             </div>
 
                             <button type="submit"
