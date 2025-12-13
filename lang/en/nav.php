@@ -24,5 +24,5 @@ return [
     'investment_opportunities' => 'Investment Opportunities',
     'knowledge_center' => 'Knowledge Center',
     'faq' => 'FAQ',
-    'iso_training' => 'ISO Training',
+    'iso_training' => 'ISO Training & Certification',
 ];

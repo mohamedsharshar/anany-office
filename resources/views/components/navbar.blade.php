@@ -61,6 +61,58 @@
                 </div>
             </div>
 
+            <!-- ISO Dropdown -->
+            <div class="relative group">
+                <button
+                    class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm flex items-center gap-1">
+                    {{ __('nav.iso_training') }}
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                </button>
+                <div
+                    class="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute top-full ltr:right-0 rtl:left-0 mt-2 w-72 bg-white rounded-lg shadow-xl py-3 border border-gray-100 transition-all duration-200 text-start">
+                    <a href="{{ route('services.iso.category', 'quality') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="award" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.quality') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'environment') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="leaf" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.environment') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'health_safety') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="shield-check" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.health_safety') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'food_agriculture') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="sprout" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.food_agriculture') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'cybersecurity') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="lock" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.cybersecurity') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'innovation') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="lightbulb" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.innovation') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'ai') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="cpu" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.ai') }}
+                    </a>
+                    <a href="{{ route('services.iso.category', 'space') }}"
+                        class="block px-5 py-2.5 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i data-lucide="rocket" class="w-4 h-4 inline me-2"></i>
+                        {{ __('iso.categories.space') }}
+                    </a>
+                </div>
+            </div>
+
             <a href="{{ route('industries') }}"
                 class="nav-link font-medium text-white hover:text-blue-200 transition-colors drop-shadow-sm">{{ __('nav.industries') }}</a>
 
@@ -182,6 +234,33 @@
                         class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('nav.advanced') }}</a>
                 </div>
             </div>
+
+            <!-- ISO Dropdown Mobile -->
+            <div class="border-b border-gray-100">
+                <button id="mobile-iso-btn"
+                    class="w-full flex justify-between items-center text-gray-700 hover:text-blue-600 font-medium py-2">
+                    <span>{{ __('nav.iso_training') }}</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 transition-transform" id="mobile-iso-icon"></i>
+                </button>
+                <div id="mobile-iso-menu" class="hidden ltr:pr-4 rtl:pl-4 space-y-2 mt-2 mb-2">
+                    <a href="{{ route('services.iso.category', 'quality') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.quality') }}</a>
+                    <a href="{{ route('services.iso.category', 'environment') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.environment') }}</a>
+                    <a href="{{ route('services.iso.category', 'health_safety') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.health_safety') }}</a>
+                    <a href="{{ route('services.iso.category', 'food_agriculture') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.food_agriculture') }}</a>
+                    <a href="{{ route('services.iso.category', 'cybersecurity') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.cybersecurity') }}</a>
+                    <a href="{{ route('services.iso.category', 'innovation') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.innovation') }}</a>
+                    <a href="{{ route('services.iso.category', 'ai') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.ai') }}</a>
+                    <a href="{{ route('services.iso.category', 'space') }}"
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.space') }}</a>
+                </div>
+            </div>
         </div>
 
         <a href="{{ route('industries') }}"
@@ -270,6 +349,18 @@
         mobileServicesBtn.addEventListener('click', () => {
             mobileServicesMenu.classList.toggle('hidden');
             mobileServicesIcon.style.transform = mobileServicesMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    }
+
+    // Mobile ISO Submenu
+    const mobileIsoBtn = document.getElementById('mobile-iso-btn');
+    const mobileIsoMenu = document.getElementById('mobile-iso-menu');
+    const mobileIsoIcon = document.getElementById('mobile-iso-icon');
+
+    if (mobileIsoBtn) {
+        mobileIsoBtn.addEventListener('click', () => {
+            mobileIsoMenu.classList.toggle('hidden');
+            mobileIsoIcon.style.transform = mobileIsoMenu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
         });
     }
 </script>
