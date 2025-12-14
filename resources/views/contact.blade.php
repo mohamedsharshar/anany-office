@@ -183,7 +183,8 @@
                             </div>
                         @endif
 
-                        <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
+                        <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-6"
+                            data-auth="{{ auth()->check() ? 'true' : 'false' }}">
                             @csrf
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
@@ -279,6 +280,16 @@
             e.preventDefault();
 
             const form = this;
+            const messagesDiv = document.getElementById('js-messages');
+            const isAuth = form.dataset.auth === 'true';
+
+            if (!isAuth) {
+                messagesDiv.classList.remove('hidden');
+                messagesDiv.className = 'mb-4 rounded-lg p-4 bg-yellow-100 text-yellow-700 border border-yellow-400';
+                messagesDiv.innerHTML = '<strong class="font-bold">' + "{{ __('Please login first to send a message') }}" + '</strong> <a href="{{ route('login') }}" class="underline font-bold ml-2">{{ __('nav.login') }}</a>';
+                return;
+            }
+
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalBtnContent = submitBtn.innerHTML;
             const messagesDiv = document.getElementById('js-messages');
