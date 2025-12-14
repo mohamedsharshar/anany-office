@@ -1,7 +1,7 @@
 <!-- Navbar -->
 <nav id="navbar" class="fixed w-full z-50 bg-blue-900 shadow-lg transition-all duration-300 py-3"
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-    <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+    <div class="w-full px-4 md:px-8 flex justify-between items-center">
         <!-- Logo -->
         <div class="flex items-center gap-2">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
@@ -244,21 +244,28 @@
                 </button>
                 <div id="mobile-iso-menu" class="hidden ltr:pr-4 rtl:pl-4 space-y-2 mt-2 mb-2">
                     <a href="{{ route('services.iso.category', 'quality') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.quality') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.quality') }}</a>
                     <a href="{{ route('services.iso.category', 'environment') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.environment') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.environment') }}</a>
                     <a href="{{ route('services.iso.category', 'health_safety') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.health_safety') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.health_safety') }}</a>
                     <a href="{{ route('services.iso.category', 'food_agriculture') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.food_agriculture') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.food_agriculture') }}</a>
                     <a href="{{ route('services.iso.category', 'cybersecurity') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.cybersecurity') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.cybersecurity') }}</a>
                     <a href="{{ route('services.iso.category', 'innovation') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.innovation') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.innovation') }}</a>
                     <a href="{{ route('services.iso.category', 'ai') }}"
                         class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.ai') }}</a>
                     <a href="{{ route('services.iso.category', 'space') }}"
-                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">• {{ __('iso.categories.space') }}</a>
+                        class="block text-gray-600 hover:text-blue-600 py-2 text-sm">•
+                        {{ __('iso.categories.space') }}</a>
                 </div>
             </div>
         </div>
