@@ -164,6 +164,8 @@
                             <p class="text-gray-600">{{ __('contact.form_desc') }}</p>
                         </div>
 
+                        <div id="js-messages" class="hidden mb-4 rounded-lg p-4"></div>
+
                         @if(session('success'))
                             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4"
                                 role="alert">
@@ -181,7 +183,7 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
+                        <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-6">
                             @csrf
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
@@ -272,6 +274,75 @@
 
     <script>
         lucide.createIcons();
+
+        document.getElementById('contact-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnContent = submitBtn.innerHTML;
+            const messagesDiv = document.getElementById('js-messages');
+
+            // Reset messages
+            messagesDiv.classList.add('hidden');
+            messagesDiv.className = 'hidden mb-4 rounded-lg p-4';
+            messagesDiv.innerHTML = '';
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-spin inline-block mr-2">⟳</span> ' + "{{ __('contact.submit_btn') }}...";
+
+            try {
+                const formData = new FormData(form);
+
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json',
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                messagesDiv.classList.remove('hidden');
+
+                if (response.ok) {
+                    // Success
+                    form.reset();
+                    messagesDiv.className = 'mb-4 rounded-lg p-4 bg-green-100 text-green-700 border border-green-400';
+                    messagesDiv.innerHTML = `<strong class="font-bold">${data.message}</strong>`;
+                } else {
+                    // Error
+                    messagesDiv.className = 'mb-4 rounded-lg p-4 bg-red-100 text-red-700 border border-red-400';
+
+                    if (data.errors) {
+                        let errorHtml = '<ul class="list-disc list-inside">';
+                        for (const [key, messages] of Object.entries(data.errors)) {
+                            messages.forEach(msg => {
+                                errorHtml += `<li>${msg}</li>`;
+                            });
+                        }
+                        errorHtml += '</ul>';
+                        messagesDiv.innerHTML = errorHtml;
+                    } else {
+                        messagesDiv.innerHTML = data.message || 'Something went wrong. Please try again.';
+                    }
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                messagesDiv.classList.remove('hidden');
+                messagesDiv.className = 'mb-4 rounded-lg p-4 bg-red-100 text-red-700 border border-red-400';
+                messagesDiv.innerHTML = 'An unexpected error occurred. Please try again later.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                // Re-initialize icons if button content changed (though here we restored original content which has the icon HTML)
+                lucide.createIcons();
+            }
+        });
     </script>
 </body>
 

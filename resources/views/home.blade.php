@@ -469,6 +469,8 @@
                 <div class="md:w-1/2 bg-blue-600 p-10 md:p-14 text-white flex flex-col justify-center">
                     <h3 class="text-2xl font-bold mb-6">{{ __('home.contact_form_title') }}</h3>
 
+                    <div id="home-js-messages" class="hidden mb-4 rounded-lg p-4"></div>
+
                     @if(session('success'))
                         <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4"
                             role="alert">
@@ -486,7 +488,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
+                    <form id="home-contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-4">
                         @csrf
                         <input type="text" name="name" placeholder="{{ __('home.contact_form_name') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
@@ -552,6 +554,74 @@
     <script>
         // Initialize Icons
         lucide.createIcons();
+
+        document.getElementById('home-contact-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const form = this;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnContent = submitBtn.innerHTML;
+            const messagesDiv = document.getElementById('home-js-messages');
+
+            // Reset messages
+            messagesDiv.classList.add('hidden');
+            messagesDiv.className = 'hidden mb-4 rounded-lg p-4';
+            messagesDiv.innerHTML = '';
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-spin inline-block mr-2">⟳</span> ' + "{{ __('home.contact_form_submit') }}...";
+
+            try {
+                const formData = new FormData(form);
+
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Accept': 'application/json',
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                messagesDiv.classList.remove('hidden');
+
+                if (response.ok) {
+                    // Success
+                    form.reset();
+                    messagesDiv.className = 'mb-4 rounded-lg p-4 bg-green-100 text-green-700 border border-green-400';
+                    messagesDiv.innerHTML = `<strong class="font-bold">${data.message}</strong>`;
+                } else {
+                    // Error
+                    messagesDiv.className = 'mb-4 rounded-lg p-4 bg-red-100 text-red-700 border border-red-400';
+
+                    if (data.errors) {
+                        let errorHtml = '<ul class="list-disc list-inside">';
+                        for (const [key, messages] of Object.entries(data.errors)) {
+                            messages.forEach(msg => {
+                                errorHtml += `<li>${msg}</li>`;
+                            });
+                        }
+                        errorHtml += '</ul>';
+                        messagesDiv.innerHTML = errorHtml;
+                    } else {
+                        messagesDiv.innerHTML = data.message || 'Something went wrong. Please try again.';
+                    }
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                messagesDiv.classList.remove('hidden');
+                messagesDiv.className = 'mb-4 rounded-lg p-4 bg-red-100 text-red-700 border border-red-400';
+                messagesDiv.innerHTML = 'An unexpected error occurred. Please try again later.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                lucide.createIcons();
+            }
+        });
     </script>
 </body>
 
