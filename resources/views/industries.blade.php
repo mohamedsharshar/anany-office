@@ -105,64 +105,53 @@
     </div>
 
     <!-- Main Content Area -->
-    <div class="py-20">
+    <div class="py-20 bg-white">
         <div class="container mx-auto px-4">
 
-            <!-- Grid Layout with Image Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="text-center mb-16">
+                <span
+                    class="text-blue-600 font-bold uppercase tracking-wider text-sm">{{ __('industries.subtitle') }}</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">{{ __('industries.services_title') }}</h2>
+                <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            </div>
 
-                @foreach($industries as $index => $industry)
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-                    <!-- SPECIAL SECTION: Insert after 3rd item (index 0,1,2 -> insert before 3) -->
-                    @if($index == 3)
-                        <div class="md:col-span-2 lg:col-span-3 my-8">
-                            <div
-                                class="bg-gradient-to-r from-blue-800 to-blue-900 rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl border border-blue-700">
-                                <div
-                                    class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20">
-                                </div>
-                                <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
-                                    <div
-                                        class="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm text-blue-200 flex-shrink-0">
-                                        <i data-lucide="rocket" class="w-10 h-10"></i>
-                                    </div>
-                                    <div class="flex-1 text-center md:text-right">
-                                        <h3 class="text-3xl font-bold text-white mb-3">{{ __('industries.startups') }} &
-                                            {{ __('industries.smes') }}</h3>
-                                        <p class="text-blue-100 text-lg mb-2">{{ __('industries.smes_desc') }}</p>
-                                        <p class="text-blue-300 text-sm">{{ __('industries.startups_desc') }}</p>
-                                    </div>
-                                    <a href="#contact"
-                                        class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 py-3 rounded-xl transition-colors shadow-lg shadow-blue-500/20 whitespace-nowrap">
-                                        {{ __('industries.cta_button') }}
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
+                @foreach($industries as $industry)
                     <div
-                        class="industry-card group relative h-[350px] md:h-[400px] rounded-2xl overflow-hidden shadow-xl cursor-pointer @if($industry->slug == 'services') lg:col-span-2 @endif">
+                        class="industry-card group relative h-[450px] rounded-3xl overflow-hidden shadow-lg cursor-pointer bg-gray-100">
+                        <!-- Image Background -->
                         <img src="{{ $industry->image ?? 'https://via.placeholder.com/800' }}"
-                            class="industry-bg-img absolute inset-0 w-full h-full object-cover"
+                            class="industry-bg-img absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                             alt="{{ $industry->{'name_' . app()->getLocale()} }}">
-                        <div class="industry-overlay absolute inset-0 flex flex-col justify-end p-8">
-                            <div class="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                <div
-                                    class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4 text-white shadow-lg border border-blue-400/30">
-                                    <i data-lucide="{{ $industry->icon ?? 'building' }}" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-2xl font-bold text-white mb-2">
-                                    {{ $industry->{'name_' . app()->getLocale()} }}</h3>
-                                <p
-                                    class="text-blue-100 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 line-clamp-3">
-                                    {{ $industry->{'description_' . app()->getLocale()} ?? __('industries.industrial_desc') }}
-                                </p>
-                                <span
-                                    class="inline-flex items-center gap-2 text-blue-300 text-sm font-bold mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
-                                    {{ __('industries.cta_button') }} <i data-lucide="arrow-left"
-                                        class="w-4 h-4 rtl:rotate-180"></i>
-                                </span>
+
+                        <!-- Overlay -->
+                        <div
+                            class="industry-overlay absolute inset-0 bg-gradient-to-t from-blue-900 via-blue-900/80 to-transparent opacity-90 transition-opacity duration-300">
+                        </div>
+
+                        <!-- Content -->
+                        <div
+                            class="absolute inset-0 flex flex-col justify-end p-8 text-white z-10 transition-transform duration-500 translate-y-4 group-hover:translate-y-0">
+                            <div
+                                class="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-6 border border-white/20 group-hover:bg-blue-600 group-hover:border-blue-500 transition-colors duration-300">
+                                <i data-lucide="{{ $industry->icon ?? 'briefcase' }}" class="w-7 h-7 text-white"></i>
+                            </div>
+
+                            <h3 class="text-2xl font-bold mb-3 leading-tight">
+                                {{ $industry->{'name_' . app()->getLocale()} }}</h3>
+
+                            <p
+                                class="text-blue-100 text-sm leading-relaxed line-clamp-3 mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                {{ $industry->{'description_' . app()->getLocale()} }}
+                            </p>
+
+                            <div
+                                class="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-200 transform translate-y-4 group-hover:translate-y-0 text-blue-300 font-semibold group-hover:text-white">
+                                <span>{{ __('industries.cta_button') }}</span>
+                                <i data-lucide="arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}"
+                                    class="w-5 h-5"></i>
                             </div>
                         </div>
                     </div>

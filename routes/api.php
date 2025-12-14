@@ -58,3 +58,17 @@ Route::prefix('admin')->name('api.admin.')->group(function () {
         Route::get('analytics/dashboard', [\App\Http\Controllers\Api\Admin\AnalyticsController::class, 'dashboard']);
     });
 });
+
+// Frontend Routes
+Route::prefix('frontend')->name('api.frontend.')->group(function () {
+    // Home Page
+    Route::get('home', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'index']);
+    Route::get('home/hero', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'hero']);
+    Route::get('home/about', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'about']);
+    Route::get('home/services', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'services']);
+    Route::get('home/industries', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'industries']);
+    Route::get('home/achievements', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'achievements']);
+    Route::get('home/investment-opportunities', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'investmentOpportunities']);
+    Route::get('home/statistics', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'statistics']);
+    Route::get('home/why-choose-us', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'whyChooseUs']);
+});

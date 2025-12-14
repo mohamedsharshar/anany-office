@@ -358,6 +358,15 @@
                 </div>
             @endforeach
         </div>
+
+        <!-- View All Services Button -->
+        <div class="container mx-auto px-4 text-center mt-12">
+            <a href="#contact"
+                class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition-all shadow-lg hover:-translate-y-1">
+                {{ app()->getLocale() == 'ar' ? 'تواصل معنا لمعرفة المزيد' : 'Contact Us For More' }}
+                <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5"></i>
+            </a>
+        </div>
     </section>
 
     <!-- Sectors Section -->
@@ -481,16 +490,16 @@
                         @csrf
                         <input type="text" name="name" placeholder="{{ __('home.contact_form_name') }}"
                             class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                            required value="{{ old('name') }}" />
+                            value="{{ old('name') }}" />
 
                         <div class="grid grid-cols-2 gap-3">
                             <input type="email" name="email" placeholder="{{ __('home.contact_form_email') }}"
                                 class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                                required value="{{ old('email') }}" />
+                                value="{{ old('email') }}" />
 
                             <input type="tel" name="phone" placeholder="{{ __('contact.phone_placeholder') }}"
                                 class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                                required value="{{ old('phone') }}" />
+                                value="{{ old('phone') }}" />
                         </div>
 
                         <select name="service_interested_in"
@@ -513,8 +522,7 @@
                             value="{{ old('subject') }}" />
 
                         <textarea rows="4" name="message" placeholder="{{ __('home.contact_form_message') }}"
-                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors"
-                            required>{{ old('message') }}</textarea>
+                            class="w-full bg-white/10 border border-white/20 rounded-lg p-3 text-white placeholder-blue-200 focus:outline-none focus:bg-white/20 transition-colors">{{ old('message') }}</textarea>
 
                         <button type="submit"
                             class="w-full bg-white text-blue-900 font-bold py-3 rounded-lg hover:bg-blue-50 transition-colors shadow-lg flex justify-center items-center gap-2">
