@@ -4,6 +4,7 @@ return [
     'title' => 'Industries We Serve',
     'subtitle' => 'Our Expertise Across Sectors',
     'hero_desc' => 'We possess deep specialized knowledge across a wide range of vital sectors, allowing us to provide tailored solutions that address the specific challenges of each industry.',
+    'services_title' => 'Services Checklist',
 
     // Sectors
     'industrial' => 'Industrial Sector',

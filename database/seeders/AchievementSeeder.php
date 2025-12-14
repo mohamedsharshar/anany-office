@@ -99,13 +99,20 @@ class AchievementSeeder extends Seeder
         ]);
 
         // 5. Legal
-        $legal = ['Franchise Contracts', 'JSC Incorporation', 'Commercial Arbitration', 'FIDIC Contracts'];
-        foreach ($legal as $l) {
+        $legal = [
+            ['key' => 'franchise_contracts', 'desc' => 'franchise_desc'],
+            ['key' => 'jsc_incorporation', 'desc' => 'jsc_desc'],
+            ['key' => 'commercial_arbitration', 'desc' => 'arbitration_desc'],
+            ['key' => 'fidic_contracts', 'desc' => 'fidic_desc'],
+        ];
+
+        foreach ($legal as $item) {
             Achievement::create([
-                'title_en' => $l,
-                'title_ar' => $l, // Simplification for seeder
+                'title_en' => __('achievements.' . $item['key'], [], 'en'),
+                'title_ar' => __('achievements.' . $item['key'], [], 'ar'),
                 'type' => 'legal',
-                'description_en' => 'Legal desc',
+                'description_en' => __('achievements.' . $item['desc'], [], 'en'),
+                'description_ar' => __('achievements.' . $item['desc'], [], 'ar'),
                 'order' => 9,
                 'is_published' => true,
             ]);

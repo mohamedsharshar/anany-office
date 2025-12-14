@@ -30,6 +30,15 @@ return [
     'risk_title' => 'Risk & Return Studies',
     'risk_desc' => 'Comprehensive assessment of potential risks (market, operational, and financial) and hedging strategies, ensuring a safe and sustainable investment.',
 
+    // Additional Analysis Points
+    'dcf_npv' => 'DCF & NPV Analysis',
+    'sensitivity_analysis' => 'Sensitivity Analysis',
+    'break_even' => 'Break-even Analysis',
+    'market_risk' => 'Market Risk Assessment',
+    'operational_mitigation' => 'Operational Mitigation Strategies',
+    'regulatory_compliance' => 'Regulatory Compliance Check',
+    'growth_prosperity' => 'Growth & Prosperity',
+
     'cta_title' => 'Seize the Opportunity',
     'cta_desc' => 'Contact us to obtain the full investment dossier for any of the available opportunities.',
     'cta_button' => 'Request Investment Dossier',

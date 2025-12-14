@@ -6,6 +6,7 @@ return [
     'hero_title_2' => 'For Audit, Compliance & Financial Advisory',
     'hero_description' => 'We provide audit, tax, financial advisory, compliance, governance, arbitration, and quality systems services, in accordance with International Standards on Auditing (ISA), Egyptian Standards, and requirements issued by regulatory and supervisory bodies.',
     'dashboard' => 'Dashboard',
+    'all' => 'All',
     'explore_services' => 'Explore Our Services',
     'start_now' => 'Start Now',
     'contact_us' => 'Contact Us Now',

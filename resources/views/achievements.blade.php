@@ -87,7 +87,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
-                Success Stories</div>
+                {{ __('achievements.success_stories') }}
+            </div>
             <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
                 style="transition-delay: 100ms;">
                 {{ __('achievements.title') }}
@@ -107,22 +108,26 @@
                 <div class="p-4">
                     <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">+500</div>
                     <div class="text-sm text-secondary-500 font-bold uppercase tracking-wide">
-                        {{ __('achievements.stat_projects') }}</div>
+                        {{ __('achievements.stat_projects') }}
+                    </div>
                 </div>
                 <div class="p-4 border-l rtl:border-r rtl:border-l-0 border-secondary-100">
                     <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">50M</div>
                     <div class="text-sm text-secondary-500 font-bold uppercase tracking-wide">
-                        {{ __('achievements.stat_value') }}</div>
+                        {{ __('achievements.stat_value') }}
+                    </div>
                 </div>
                 <div class="p-4 border-l rtl:border-r rtl:border-l-0 border-secondary-100">
                     <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">%98</div>
                     <div class="text-sm text-secondary-500 font-bold uppercase tracking-wide">
-                        {{ __('achievements.stat_clients') }}</div>
+                        {{ __('achievements.stat_clients') }}
+                    </div>
                 </div>
                 <div class="p-4 border-l rtl:border-r rtl:border-l-0 border-secondary-100">
                     <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">+20</div>
                     <div class="text-sm text-secondary-500 font-bold uppercase tracking-wide">
-                        {{ __('achievements.stat_years') }}</div>
+                        {{ __('achievements.stat_years') }}
+                    </div>
                 </div>
             </div>
         </div>
@@ -162,8 +167,7 @@
                             <div
                                 class="absolute inset-0 bg-primary-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                 <span
-                                    class="px-4 py-2 border border-white text-white font-bold uppercase text-sm tracking-wide">View
-                                    Case</span>
+                                    class="px-4 py-2 border border-white text-white font-bold uppercase text-sm tracking-wide">{{ __('achievements.view_case') }}</span>
                             </div>
                         </div>
                         <div class="p-8">
@@ -221,9 +225,11 @@
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-lg text-secondary-900 mb-2">
-                                        {{ $project->{'title_' . app()->getLocale()} }}</h4>
+                                        {{ $project->{'title_' . app()->getLocale()} }}
+                                    </h4>
                                     <p class="text-sm text-secondary-600 leading-relaxed">
-                                        {{ $project->{'description_' . app()->getLocale()} }}</p>
+                                        {{ $project->{'description_' . app()->getLocale()} }}
+                                    </p>
                                 </div>
                             </div>
                         @endforeach
@@ -241,7 +247,8 @@
                                 class="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase">{{ __('achievements.roi_label') }}</span>
                         </div>
                         <h3 class="text-2xl font-bold text-secondary-900 mb-3">
-                            {{ __('achievements.production_expansion') }}</h3>
+                            {{ __('achievements.production_expansion') }}
+                        </h3>
                         <p class="text-secondary-600">{{ __('achievements.production_desc') }}</p>
                     </div>
 
@@ -268,7 +275,8 @@
         <div class="container mx-auto px-6 relative z-10">
             <div class="text-center mb-16 reveal-on-scroll">
                 <h2 class="text-primary-400 font-bold uppercase tracking-widest text-sm mb-4">
-                    {{ __('achievements.impact') }}</h2>
+                    {{ __('achievements.impact') }}
+                </h2>
                 <h3 class="text-3xl md:text-5xl font-bold mb-6">{{ __('achievements.tax_settlements') }}</h3>
                 <p class="text-secondary-300 max-w-2xl mx-auto">{{ __('achievements.tax_expertise') }}</p>
             </div>
@@ -292,7 +300,8 @@
                                 {{ __('achievements.case_resolved') }}
                             </span>
                             <p class="text-primary-100 text-sm leading-relaxed">
-                                {{ $project->{'description_' . app()->getLocale()} }}</p>
+                                {{ $project->{'description_' . app()->getLocale()} }}
+                            </p>
                         </div>
                     @else
                         <!-- Regular Card -->
@@ -311,7 +320,8 @@
                                 {{ __('achievements.final_settlement') }}
                             </span>
                             <p class="text-secondary-300 text-sm leading-relaxed">
-                                {{ $project->{'description_' . app()->getLocale()} }}</p>
+                                {{ $project->{'description_' . app()->getLocale()} }}
+                            </p>
                         </div>
                     @endif
                 @endforeach
@@ -324,7 +334,8 @@
         <div class="container mx-auto px-6">
             <!-- Header -->
             <div class="text-center mb-16 reveal-on-scroll">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary-50 text-primary-700 text-xs font-bold uppercase tracking-wider mb-6">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-primary-50 text-primary-700 text-xs font-bold uppercase tracking-wider mb-6">
                     <i data-lucide="scale" class="w-4 h-4"></i>
                     {{ __('achievements.legal_arbitration') }}
                 </div>
@@ -340,13 +351,17 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
                 @foreach($legalCases as $index => $project)
                     <div class="reveal-on-scroll" style="transition-delay: {{ $index * 100 }}ms;">
-                        <div class="bg-white rounded-sm shadow-sm hover:shadow-2xl transition-all duration-300 h-full group border-t-4 border-primary-600">
+                        <div
+                            class="bg-white rounded-sm shadow-sm hover:shadow-2xl transition-all duration-300 h-full group border-t-4 border-primary-600">
                             <!-- Icon Header -->
                             <div class="p-8 pb-0">
-                                <div class="w-16 h-16 bg-primary-50 rounded-sm flex items-center justify-center mb-6 group-hover:bg-primary-600 transition-colors">
-                                    <i data-lucide="gavel" class="w-8 h-8 text-primary-600 group-hover:text-white transition-colors"></i>
+                                <div
+                                    class="w-16 h-16 bg-primary-50 rounded-sm flex items-center justify-center mb-6 group-hover:bg-primary-600 transition-colors">
+                                    <i data-lucide="gavel"
+                                        class="w-8 h-8 text-primary-600 group-hover:text-white transition-colors"></i>
                                 </div>
-                                <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                                <h3
+                                    class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                                     {{ $project->{'title_' . app()->getLocale()} }}
                                 </h3>
                             </div>
@@ -374,12 +389,12 @@
             <div class="relative overflow-hidden rounded-sm shadow-xl reveal-on-scroll">
                 <div class="absolute inset-0">
                     <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
-                         alt="Legal Excellence"
-                         class="w-full h-full object-cover">
+                        alt="Legal Excellence" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-r from-secondary-900/95 to-primary-900/95"></div>
                 </div>
 
-                <div class="relative z-10 py-16 px-8 md:px-16 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div
+                    class="relative z-10 py-16 px-8 md:px-16 flex flex-col md:flex-row items-center justify-between gap-8">
                     <div class="flex-1 text-white">
                         <h3 class="text-2xl md:text-3xl font-bold mb-4">
                             {{ __('achievements.consult_legal') }}
@@ -392,7 +407,8 @@
                     <a href="#contact"
                         class="flex-shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg group">
                         <span>{{ __('achievements.book_legal_consultation') }}</span>
-                        <i data-lucide="arrow-left" class="w-5 h-5 rtl:rotate-180 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform"></i>
+                        <i data-lucide="arrow-left"
+                            class="w-5 h-5 rtl:rotate-180 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform"></i>
                     </a>
                 </div>
             </div>

@@ -3,6 +3,7 @@
 return [
     'audit' => [
         'title' => 'Audit & Assurance',
+        'professional_assurance' => 'Professional Assurance',
         'subtitle' => 'Audit & Assurance',
         'hero_desc' => 'We provide professional audit and assurance services ensuring accuracy and transparency of financial statements according to highest professional standards',
         'overview_badge' => 'Overview',

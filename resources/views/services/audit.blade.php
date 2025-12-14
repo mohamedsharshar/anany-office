@@ -88,7 +88,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
-                Professional Assurance</div>
+                {{ __('services.audit.professional_assurance') }}
+            </div>
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
                 style="transition-delay: 100ms;">
                 {{ __('services.audit.title') }}
@@ -117,7 +118,8 @@
             <div class="flex flex-col lg:flex-row gap-16 items-start">
                 <div class="lg:w-1/2 reveal-on-scroll">
                     <h2 class="text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
-                        {{ __('services.audit.overview_badge') }}</h2>
+                        {{ __('services.audit.overview_badge') }}
+                    </h2>
                     <h3 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-8 leading-snug">
                         {{ __('services.audit.overview_title') }}
                     </h3>
@@ -131,12 +133,14 @@
                         <div>
                             <div class="text-4xl font-bold text-primary-700 mb-1">25+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
-                                {{ __('services.audit.stats.years') }}</div>
+                                {{ __('services.audit.stats.years') }}
+                            </div>
                         </div>
                         <div>
                             <div class="text-4xl font-bold text-primary-700 mb-1">100%</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
-                                {{ __('services.audit.stats.compliance') }}</div>
+                                {{ __('services.audit.stats.compliance') }}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -159,7 +163,8 @@
         <div class="container mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-20 reveal-on-scroll">
                 <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
-                    {{ __('services.audit.services_title') }}</h2>
+                    {{ __('services.audit.services_title') }}
+                </h2>
                 <p class="text-secondary-600 text-lg">{{ __('services.audit.services_desc') }}</p>
             </div>
 
@@ -173,7 +178,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.financial_audit') }}</h3>
+                        {{ __('services.audit.financial_audit') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.financial_audit_desc') }}
                     </p>
@@ -188,7 +194,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.internal_audit') }}</h3>
+                        {{ __('services.audit.internal_audit') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.internal_audit_desc') }}
                     </p>
@@ -203,7 +210,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.zakat_tax') }}</h3>
+                        {{ __('services.audit.zakat_tax') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.zakat_tax_desc') }}
                     </p>
@@ -218,7 +226,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.forensic') }}</h3>
+                        {{ __('services.audit.forensic') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.forensic_desc') }}
                     </p>
@@ -233,7 +242,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.special_purpose') }}</h3>
+                        {{ __('services.audit.special_purpose') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.special_purpose_desc') }}
                     </p>
@@ -248,7 +258,8 @@
                     </div>
                     <h3
                         class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
-                        {{ __('services.audit.compliance_audit') }}</h3>
+                        {{ __('services.audit.compliance_audit') }}
+                    </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
                         {{ __('services.audit.compliance_audit_desc') }}
                     </p>
@@ -265,7 +276,8 @@
         <div class="container mx-auto px-6 relative z-10">
             <div class="text-center mb-16 reveal-on-scroll">
                 <h2 class="text-primary-400 font-bold uppercase tracking-widest text-sm mb-4">
-                    {{ __('services.audit.process_tile_badge') }}</h2>
+                    {{ __('services.audit.process_tile_badge') }}
+                </h2>
                 <h3 class="text-3xl md:text-5xl font-bold text-white mb-6">{{ __('services.audit.methodology_title') }}
                 </h3>
                 <p class="text-secondary-300 text-lg max-w-2xl mx-auto">{{ __('services.audit.methodology_desc') }}</p>
@@ -354,19 +366,23 @@
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
                                 <h5 class="font-bold text-white text-sm mb-1">
-                                    {{ __('services.audit.step4_substantive') }}</h5>
+                                    {{ __('services.audit.step4_substantive') }}
+                                </h5>
                             </div>
                             <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
                                 <h5 class="font-bold text-white text-sm mb-1">
-                                    {{ __('services.audit.step4_analytical') }}</h5>
+                                    {{ __('services.audit.step4_analytical') }}
+                                </h5>
                             </div>
                             <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
                                 <h5 class="font-bold text-white text-sm mb-1">
-                                    {{ __('services.audit.step4_reconciliation') }}</h5>
+                                    {{ __('services.audit.step4_reconciliation') }}
+                                </h5>
                             </div>
                             <div class="bg-secondary-800 p-4 border-l-4 border-primary-500">
                                 <h5 class="font-bold text-white text-sm mb-1">
-                                    {{ __('services.audit.step4_reperformance') }}</h5>
+                                    {{ __('services.audit.step4_reperformance') }}
+                                </h5>
                             </div>
                         </div>
                     </div>
@@ -421,7 +437,8 @@
                             </div>
                             <div>
                                 <h4 class="text-xl font-bold text-secondary-900 mb-2">
-                                    {{ __('services.audit.certified_experts') }}</h4>
+                                    {{ __('services.audit.certified_experts') }}
+                                </h4>
                                 <p class="text-secondary-600">{{ __('services.audit.certified_experts_desc') }}</p>
                             </div>
                         </div>
@@ -432,7 +449,8 @@
                             </div>
                             <div>
                                 <h4 class="text-xl font-bold text-secondary-900 mb-2">
-                                    {{ __('services.audit.standards_commitment') }}</h4>
+                                    {{ __('services.audit.standards_commitment') }}
+                                </h4>
                                 <p class="text-secondary-600">{{ __('services.audit.standards_commitment_desc') }}</p>
                             </div>
                         </div>
@@ -443,7 +461,8 @@
                             </div>
                             <div>
                                 <h4 class="text-xl font-bold text-secondary-900 mb-2">
-                                    {{ __('services.audit.confidentiality') }}</h4>
+                                    {{ __('services.audit.confidentiality') }}
+                                </h4>
                                 <p class="text-secondary-600">{{ __('services.audit.confidentiality_desc') }}</p>
                             </div>
                         </div>
@@ -454,7 +473,8 @@
                             </div>
                             <div>
                                 <h4 class="text-xl font-bold text-secondary-900 mb-2">
-                                    {{ __('services.audit.advanced_tech') }}</h4>
+                                    {{ __('services.audit.advanced_tech') }}
+                                </h4>
                                 <p class="text-secondary-600">{{ __('services.audit.advanced_tech_desc') }}</p>
                             </div>
                         </div>

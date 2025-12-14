@@ -88,7 +88,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
-                Who We Are</div>
+                {{ __('about.who_we_are') }}
+            </div>
             <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
                 style="transition-delay: 100ms;">
                 {{ __('about.hero_title') }}
@@ -116,7 +117,8 @@
                             class="absolute bottom-8 left-8 bg-white p-6 rounded-sm shadow-xl z-20 hidden md:block border-l-4 border-primary-600">
                             <p class="text-4xl font-bold text-primary-700 mb-1">+25</p>
                             <p class="text-sm font-bold text-secondary-600 uppercase tracking-wide">
-                                {{ __('home.stats_experience') }}</p>
+                                {{ __('home.stats_experience') }}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -302,25 +304,29 @@
                         class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
                         <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">500+</h4>
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
-                            {{ __('about.stat_clients') }}</p>
+                            {{ __('about.stat_clients') }}
+                        </p>
                     </div>
                     <div
                         class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
                         <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">25+</h4>
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
-                            {{ __('about.stat_years') }}</p>
+                            {{ __('about.stat_years') }}
+                        </p>
                     </div>
                     <div
                         class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
                         <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">50+</h4>
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
-                            {{ __('about.stat_experts') }}</p>
+                            {{ __('about.stat_experts') }}
+                        </p>
                     </div>
                     <div
                         class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
                         <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">100%</h4>
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
-                            {{ __('about.stat_commitment') }}</p>
+                            {{ __('about.stat_commitment') }}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -432,7 +438,8 @@
     <section id="partners" class="py-24 bg-white border-t border-secondary-100">
         <div class="container mx-auto px-6 text-center">
             <h2 class="text-3xl font-bold text-secondary-900 mb-6 reveal-on-scroll text-2xl md:text-3xl">
-                {{ __('about.partners_title') }}</h2>
+                {{ __('about.partners_title') }}
+            </h2>
             <p class="text-secondary-500 mb-12 max-w-2xl mx-auto reveal-on-scroll">{{ __('about.partners_desc') }}</p>
 
             <div class="flex flex-wrap justify-center gap-8 reveal-on-scroll">

@@ -87,7 +87,8 @@
         <div class="absolute inset-0 bg-gradient-to-t from-primary-950/90 to-primary-900/40"></div>
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
-                Growth & Prosperity</div>
+                {{ __('investment.growth_prosperity') }}
+            </div>
             <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
                 style="transition-delay: 100ms;">
                 {{ __('investment.title') }}
@@ -221,13 +222,15 @@
                     </p>
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> DCF & NPV Analysis
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> {{ __('investment.dcf_npv') }}
                         </li>
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> Sensitivity Analysis
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i>
+                            {{ __('investment.sensitivity_analysis') }}
                         </li>
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> Break-even Analysis
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i>
+                            {{ __('investment.break_even') }}
                         </li>
                     </ul>
                 </div>
@@ -244,14 +247,16 @@
                     </p>
                     <ul class="space-y-3">
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> Market Risk Assessment
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i>
+                            {{ __('investment.market_risk') }}
                         </li>
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> Operational Mitigation
-                            Strategies
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i>
+                            {{ __('investment.operational_mitigation') }}
                         </li>
                         <li class="flex items-center gap-3 text-primary-200">
-                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i> Regulatory Compliance Check
+                            <i data-lucide="check" class="text-primary-400 w-5 h-5"></i>
+                            {{ __('investment.regulatory_compliance') }}
                         </li>
                     </ul>
                 </div>

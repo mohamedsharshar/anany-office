@@ -3,6 +3,7 @@
 return [
     'audit' => [
         'title' => 'التدقيق والمراجعة',
+        'professional_assurance' => 'ضمان الجودة المهنية',
         'subtitle' => 'Audit & Assurance',
         'hero_desc' => 'خدمات تدقيق ومراجعة وفق منهجية مهنية دقيقة تتماشى مع المعايير الدولية للمراجعة (ISA)',
         'overview_badge' => 'نظرة عامة',

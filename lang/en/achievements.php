@@ -14,7 +14,7 @@ return [
     'audit_projects' => 'Major Audit & Assurance Projects',
     'audit_desc' => 'Providing comprehensive audit and assurance services following a precise professional methodology in line with International Standards on Auditing (ISA), including financial statement audits, internal control examinations, investigative audits, and certified reports for banks and investors.',
     'portfolio' => 'Our Portfolio',
-
+    'view_case' => 'View Case',
     'success_stories' => 'Success Stories',
     'success_desc' => 'Partnering with startups to scale from local operations to regional market leaders through robust financial planning.',
 
