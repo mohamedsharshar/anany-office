@@ -40,7 +40,6 @@ class ContactController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
-            'phone' => $validated['phone'],
             'subject' => $validated['subject'] ?? null,
             'message' => $validated['message'],
             'service_interested_in' => $validated['service_interested_in'] ?? null,
