@@ -20,9 +20,12 @@ class UserSeeder extends Seeder
                 'name' => 'Admin',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'role' => 'admin',
             ]
         );
-        $admin->assignRole('admin');
+        $admin->role = 'admin';
+        $admin->save();
+        $admin->syncRoles('admin');
 
         // Create Regular User
         $user = User::firstOrCreate(
@@ -31,8 +34,11 @@ class UserSeeder extends Seeder
                 'name' => 'User',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
+                'role' => 'user',
             ]
         );
-        $user->assignRole('user');
+        $user->role = 'user';
+        $user->save();
+        $user->syncRoles('user');
     }
 }

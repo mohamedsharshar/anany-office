@@ -17,17 +17,16 @@ class ServiceResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'name' => $this->name,
+            'name' => $this->name_ar,
             'name_en' => $this->name_en,
-            'short_description' => $this->short_description,
-            'short_description_en' => $this->short_description_en,
+            'description' => $this->description_ar,
+            'description_en' => $this->description_en,
+            'full_description' => $this->full_description_ar,
+            'full_description_en' => $this->full_description_en,
             'icon' => $this->icon,
-            'display_order' => $this->display_order,
+            'order' => $this->order,
             'is_featured' => $this->is_featured,
-            'image' => $this->when($this->hasMedia('featured_image'), function () {
-                return $this->getFirstMediaUrl('featured_image');
-            }),
-            'sub_services_count' => $this->sub_services_count ?? 0,
+            'is_active' => $this->is_active,
         ];
     }
 }

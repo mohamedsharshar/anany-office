@@ -64,8 +64,7 @@ class HomeService
     {
         return Service::where('is_active', true)
             ->where('is_featured', true)
-            ->with(['media'])
-            ->orderBy('display_order', 'asc')
+            ->orderBy('order', 'asc')
             ->limit($limit)
             ->get();
     }
@@ -79,8 +78,7 @@ class HomeService
     public function getActiveIndustries(int $limit = 8): Collection
     {
         return Industry::where('is_active', true)
-            ->with(['media'])
-            ->orderBy('display_order', 'asc')
+            ->orderBy('order', 'asc')
             ->limit($limit)
             ->get();
     }
@@ -93,10 +91,9 @@ class HomeService
      */
     public function getLatestAchievements(int $limit = 6): Collection
     {
-        return Achievement::where('is_active', true)
+        return Achievement::where('is_published', true)
             ->where('is_featured', true)
-            ->with(['media'])
-            ->orderBy('achievement_date', 'desc')
+            ->orderBy('created_at', 'desc')
             ->limit($limit)
             ->get();
     }
@@ -111,8 +108,7 @@ class HomeService
     {
         return InvestmentOpportunity::where('is_active', true)
             ->where('is_featured', true)
-            ->with(['media'])
-            ->orderBy('display_order', 'asc')
+            ->orderBy('created_at', 'desc')
             ->limit($limit)
             ->get();
     }

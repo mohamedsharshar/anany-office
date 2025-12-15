@@ -17,15 +17,13 @@ class IndustryResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'name' => $this->name,
+            'name' => $this->name_ar,
             'name_en' => $this->name_en,
-            'description' => $this->description,
+            'description' => $this->description_ar,
             'description_en' => $this->description_en,
             'icon' => $this->icon,
-            'display_order' => $this->display_order,
-            'image' => $this->when($this->hasMedia('featured_image'), function () {
-                return $this->getFirstMediaUrl('featured_image');
-            }),
+            'order' => $this->order,
+            'image' => $this->image,
         ];
     }
 }

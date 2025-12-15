@@ -17,9 +17,9 @@ class InvestmentOpportunityResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'title' => $this->title,
+            'title' => $this->title_ar,
             'title_en' => $this->title_en,
-            'description' => $this->description,
+            'description' => $this->description_ar,
             'description_en' => $this->description_en,
             'investment_amount' => $this->investment_amount,
             'expected_return' => $this->expected_return,
@@ -28,9 +28,7 @@ class InvestmentOpportunityResource extends JsonResource
             'status' => $this->status,
             'is_featured' => $this->is_featured,
             'display_order' => $this->display_order,
-            'image' => $this->when($this->hasMedia('featured_image'), function () {
-                return $this->getFirstMediaUrl('featured_image');
-            }),
+            'image' => $this->image,
         ];
     }
 }

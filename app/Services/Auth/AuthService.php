@@ -28,8 +28,23 @@ class AuthService
 
         $token = $user->createToken($deviceName)->plainTextToken;
 
+        $userData = [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => $user->phone,
+            'role' => $user->roles->first()?->name ?? 'user',
+            'roles' => $user->roles->pluck('name'),
+            'permissions' => $user->getAllPermissions()->pluck('name'),
+            'is_active' => $user->is_active,
+            'last_login' => $user->last_login,
+            'email_verified_at' => $user->email_verified_at,
+            'created_at' => $user->created_at,
+            'updated_at' => $user->updated_at,
+        ];
+
         return [
-            'user' => $user,
+            'user' => $userData,
             'token' => $token,
         ];
     }

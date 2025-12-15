@@ -17,17 +17,14 @@ class AchievementResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
-            'title' => $this->title,
+            'title' => $this->title_ar,
             'title_en' => $this->title_en,
-            'description' => $this->description,
+            'description' => $this->description_ar,
             'description_en' => $this->description_en,
-            'achievement_date' => $this->achievement_date?->format('Y-m-d'),
-            'achievement_date_formatted' => $this->achievement_date?->translatedFormat('d F Y'),
-            'category' => $this->category,
+            'type' => $this->type,
+            'client_name' => $this->client_name,
             'is_featured' => $this->is_featured,
-            'image' => $this->when($this->hasMedia('featured_image'), function () {
-                return $this->getFirstMediaUrl('featured_image');
-            }),
+            'image' => $this->image,
         ];
     }
 }
