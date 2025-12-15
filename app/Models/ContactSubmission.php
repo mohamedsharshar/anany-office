@@ -10,7 +10,7 @@ class ContactSubmission extends Model
         'name',
         'email',
         'phone',
-        'company',
+        'phone',
         'subject',
         'message',
         'service_interested_in',
