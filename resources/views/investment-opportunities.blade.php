@@ -82,7 +82,8 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white"
+        style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
                 alt="Investment Background" class="w-full h-full object-cover opacity-15">
@@ -90,8 +91,12 @@
         </div>
 
         <!-- Decorative Elements -->
-        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+        <div
+            class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl">
+        </div>
+        <div
+            class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl">
+        </div>
 
         <div class="container mx-auto px-4 md:px-6 relative z-10 py-16">
             <div class="max-w-3xl mx-auto text-center">
@@ -103,27 +108,41 @@
                 </nav>
 
                 <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
                     <i data-lucide="trending-up" class="w-4 h-4"></i>
                     <span>{{ __('investment.growth_prosperity') }}</span>
                 </div>
 
                 <!-- Title -->
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight reveal-on-scroll">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight reveal-on-scroll">
                     {{ __('investment.title') }}
                 </h1>
 
                 <!-- Description -->
-                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-2xl mx-auto reveal-on-scroll" style="transition-delay: 100ms;">
+                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-2xl mx-auto reveal-on-scroll mb-8"
+                    style="transition-delay: 100ms;">
                     {{ __('investment.hero_desc') }}
                 </p>
+
+                <!-- Request Button -->
+                <div class="reveal-on-scroll" style="transition-delay: 200ms;">
+                    <button onclick="openInvestmentModal()"
+                        class="px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-full shadow-lg hover:shadow-primary-500/50 transition-all flex items-center justify-center gap-2 mx-auto">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        {{ __('investment.request_file') }}
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Wave Divider -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z"
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -134,7 +153,7 @@
             <div class="flex flex-col lg:flex-row items-center gap-16">
                 <div class="lg:w-1/2 reveal-on-scroll">
                     <div class="relative rounded-sm overflow-hidden shadow-2xl border-b-8 border-primary-600 group">
-                        <img src="https://images.unsplash.com/photo-1587351021759-3e566b9af923?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80"
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80"
                             alt="{{ __('investment.hospital_name') }}"
                             class="w-full h-[400px] object-cover transform group-hover:scale-110 transition-transform duration-700">
                         <div
@@ -166,11 +185,11 @@
                     </div>
 
                     <div class="pt-6">
-                        <a href="{{ route('contact') }}"
+                        <button onclick="openInvestmentModal()"
                             class="inline-flex items-center gap-2 px-8 py-3 bg-secondary-900 text-white font-bold rounded-sm hover:bg-secondary-800 transition-colors">
                             {{ __('investment.cta_button') }}
-                            <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180"></i>
-                        </a>
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -195,10 +214,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.industrial_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.industrial_desc') }}</p>
-                    <a href="{{ route('contact') }}"
+                    <button onclick="openInvestmentModal()"
                         class="text-primary-600 font-bold hover:underline flex items-center gap-1">
-                        {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
-                    </a>
+                        {{ __('investment.request_file') }} <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
                 <!-- Commercial -->
@@ -210,10 +229,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.commercial_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.commercial_desc') }}</p>
-                    <a href="{{ route('contact') }}"
+                    <button onclick="openInvestmentModal()"
                         class="text-primary-600 font-bold hover:underline flex items-center gap-1">
-                        {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
-                    </a>
+                        {{ __('investment.request_file') }} <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
                 <!-- Service -->
@@ -225,10 +244,10 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.service_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.service_desc') }}</p>
-                    <a href="{{ route('contact') }}"
+                    <button onclick="openInvestmentModal()"
                         class="text-primary-600 font-bold hover:underline flex items-center gap-1">
-                        {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
-                    </a>
+                        {{ __('investment.request_file') }} <i data-lucide="file-text" class="w-4 h-4"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -300,14 +319,93 @@
         <div class="container mx-auto px-6 text-center reveal-on-scroll">
             <h2 class="text-3xl font-bold text-secondary-900 mb-6">{{ __('investment.cta_title') }}</h2>
             <p class="text-secondary-600 text-lg mb-10 max-w-2xl mx-auto">{{ __('investment.cta_desc') }}</p>
-            <a href="{{ route('contact') }}"
-                class="inline-block px-10 py-4 bg-primary-600 text-white font-bold rounded-sm hover:bg-primary-700 transition-colors uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+            <button onclick="openInvestmentModal()"
+                class="inline-flex items-center justify-center gap-2 px-10 py-4 bg-primary-600 text-white font-bold rounded-sm hover:bg-primary-700 transition-colors uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
                 {{ __('investment.cta_button') }}
-            </a>
+            </button>
         </div>
     </section>
 
     <x-footer />
+
+    <!-- Investment Request Modal -->
+    <div id="investmentModal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog"
+        aria-modal="true">
+        <!-- Background backdrop -->
+        <div class="fixed inset-0 bg-gray-900/75 backdrop-blur-sm transition-opacity opacity-0"
+            id="investmentModalBackdrop"></div>
+
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <!-- Modal panel -->
+                <div class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                    id="investmentModalPanel">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div
+                                class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 sm:mx-0 sm:h-10 sm:w-10">
+                                <i data-lucide="file-bar-chart-2" class="h-6 w-6 text-primary-600"></i>
+                            </div>
+                            <div class="mt-3 text-center sm:ms-4 sm:mt-0 sm:text-start w-full">
+                                <h3 class="text-xl font-semibold leading-6 text-gray-900" id="modal-title">
+                                    {{ __('investment.request_modal_title') }}
+                                </h3>
+                                <div class="mt-4">
+                                    <form id="investmentRequestForm" class="space-y-4">
+                                        @csrf
+                                        <div>
+                                            <label for="name"
+                                                class="block text-sm font-medium leading-6 text-gray-900 text-start">{{ __('investment.form_name') }}</label>
+                                            <div class="mt-1">
+                                                <input type="text" name="name" id="name" required
+                                                    class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label for="email"
+                                                class="block text-sm font-medium leading-6 text-gray-900 text-start">{{ __('investment.form_email') }}</label>
+                                            <div class="mt-1">
+                                                <input type="email" name="email" id="email" required
+                                                    class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label for="phone"
+                                                class="block text-sm font-medium leading-6 text-gray-900 text-start">{{ __('investment.form_phone') }}</label>
+                                            <div class="mt-1">
+                                                <input type="tel" name="phone" id="phone" required
+                                                    class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label for="company"
+                                                class="block text-sm font-medium leading-6 text-gray-900 text-start">{{ __('investment.form_company') }}</label>
+                                            <div class="mt-1">
+                                                <input type="text" name="company" id="company"
+                                                    class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary-600 sm:text-sm sm:leading-6">
+                                            </div>
+                                        </div>
+                                        <div id="formFeedback" class="hidden rounded-md p-3 text-sm"></div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+                        <button type="submit" form="investmentRequestForm" id="submitBtn"
+                            class="inline-flex w-full justify-center rounded-md bg-primary-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 sm:ms-3 sm:w-auto transition-colors">
+                            {{ __('investment.form_submit') }}
+                        </button>
+                        <button type="button" onclick="closeInvestmentModal()"
+                            class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition-colors">
+                            {{ __('investment.form_cancel') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         lucide.createIcons();
@@ -330,6 +428,91 @@
         };
 
         document.addEventListener('DOMContentLoaded', observeElements);
+
+        // Modal Logic
+        const modal = document.getElementById('investmentModal');
+        const backdrop = document.getElementById('investmentModalBackdrop');
+        const panel = document.getElementById('investmentModalPanel');
+
+        function openInvestmentModal() {
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before transition
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+                panel.classList.add('opacity-100', 'translate-y-0', 'sm:scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInvestmentModal() {
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('opacity-100', 'translate-y-0', 'sm:scale-100');
+            panel.classList.add('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                // Reset form
+                document.getElementById('investmentRequestForm').reset();
+                const feedback = document.getElementById('formFeedback');
+                feedback.classList.add('hidden');
+                feedback.innerHTML = '';
+            }, 300); // Wait for transition
+        }
+
+        // Close on clicking backdrop
+        backdrop.addEventListener('click', closeInvestmentModal);
+
+        // AJAX Submission
+        document.getElementById('investmentRequestForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const form = this;
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnText = submitBtn.innerText;
+            const feedback = document.getElementById('formFeedback');
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
+
+            const formData = new FormData(form);
+
+            fetch('{{ route("investment.request.store") }}', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    feedback.classList.remove('hidden');
+                    if (data.status === 'success') {
+                        feedback.className = 'rounded-md p-3 text-sm bg-green-50 text-green-700';
+                        feedback.innerText = data.message;
+                        setTimeout(() => {
+                            closeInvestmentModal();
+                        }, 2000);
+                    } else {
+                        feedback.className = 'rounded-md p-3 text-sm bg-red-50 text-red-700';
+                        feedback.innerText = data.message || 'Something went wrong.';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    feedback.classList.remove('hidden');
+                    feedback.className = 'rounded-md p-3 text-sm bg-red-50 text-red-700';
+                    feedback.innerText = 'An error occurred. Please try again.';
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = originalBtnText;
+                });
+        });
     </script>
 </body>
 

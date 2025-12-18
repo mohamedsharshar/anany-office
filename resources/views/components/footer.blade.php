@@ -17,24 +17,23 @@
         <div>
             <h4 class="text-white font-bold mb-4">{{ __('home.footer_links') }}</h4>
             <ul class="space-y-2">
-                <li><a href="{{ route('home') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.home') }}</a>
-                </li>
-                <li><a href="{{ route('about') }}"
-                        class="hover:text-blue-400 transition-colors">{{ __('nav.about') }}</a></li>
+                <li><a href="{{ route('home') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.home') }}</a></li>
+                <li><a href="{{ route('about') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.about') }}</a></li>
+                <li><a href="{{ route('industries') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.industries') }}</a></li>
+                <li><a href="{{ route('investments') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.investment_opportunities') }}</a></li>
+                <li><a href="{{ route('contact') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.contact') }}</a></li>
             </ul>
         </div>
 
         <div>
             <h4 class="text-white font-bold mb-4">{{ __('nav.services') }}</h4>
             <ul class="space-y-2">
-                <li><a href="{{ route('services.audit') }}"
-                        class="hover:text-blue-400 transition-colors">{{ __('nav.audit') }}</a></li>
-                <li><a href="{{ route('services.tax') }}"
-                        class="hover:text-blue-400 transition-colors">{{ __('nav.tax') }}</a></li>
-                <li><a href="{{ route('services.corporate') }}"
-                        class="hover:text-blue-400 transition-colors">{{ __('nav.corporate') }}</a></li>
-                <li><a href="{{ route('services.advisory') }}"
-                        class="hover:text-blue-400 transition-colors">{{ __('nav.advisory') }}</a></li>
+                <li><a href="{{ route('services.audit') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.audit') }}</a></li>
+                <li><a href="{{ route('services.tax') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.tax') }}</a></li>
+                <li><a href="{{ route('services.corporate') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.corporate') }}</a></li>
+                <li><a href="{{ route('services.advisory') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.advisory') }}</a></li>
+                <li><a href="{{ route('services.legal') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.legal') }}</a></li>
+                <li><a href="{{ route('services.iso') }}" class="hover:text-blue-400 transition-colors">{{ __('nav.iso_training') }}</a></li>
             </ul>
         </div>
     </div>

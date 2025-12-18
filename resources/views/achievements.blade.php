@@ -439,16 +439,35 @@
 
     <!-- Footer CTA -->
     <section id="contact" class="py-20 bg-primary-900 relative overflow-hidden">
-        <div
-            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10">
-        </div>
-        <div class="container mx-auto px-6 text-center relative z-10 reveal-on-scroll">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ __('achievements.cta_title') }}</h2>
-            <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-100 -z-0 -translate-y-1/2"></div>
-            <a href="{{ route('contact') }}"
-                class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
-                {{ __('home.contact_us') }}
-            </a>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-64 h-64 bg-primary-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-10' : 'left-10' }} w-48 h-48 bg-primary-400/20 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 reveal-on-scroll">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Icon -->
+                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8 backdrop-blur-sm border border-white/20">
+                    <i data-lucide="rocket" class="w-10 h-10 text-primary-300"></i>
+                </div>
+                
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">{{ __('achievements.cta_title') }}</h2>
+                <p class="text-primary-200 text-lg mb-10 max-w-xl mx-auto">{{ __('achievements.cta_desc') }}</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{{ route('contact') }}"
+                        class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        {{ __('home.contact_us') }}
+                    </a>
+                    <a href="{{ route('quote.request') }}"
+                        class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border-2 border-white/30 text-white font-bold rounded-sm hover:bg-white/10 transition-all">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        {{ __('services.audit.cta_button') }}
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 

@@ -82,48 +82,48 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <header
-        class="relative h-[40vh] min-h-[350px] flex items-center justify-center bg-iso-pattern bg-cover bg-center bg-fixed text-white overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
-
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <div
-                class="inline-flex items-center justify-center p-5 bg-white/10 rounded-2xl mb-8 backdrop-blur-md border border-white/10 shadow-xl reveal-on-scroll">
-                <i data-lucide="{{ $data['icon'] }}" class="w-10 h-10 text-primary-300"></i>
-            </div>
-
-            <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight font-serif tracking-tight reveal-on-scroll"
-                style="transition-delay: 100ms;">
-                {{ __('iso.categories.' . $slug) }}
-            </h1>
-
-            <nav class="flex justify-center reveal-on-scroll" style="transition-delay: 200ms;" aria-label="Breadcrumb">
-                <ol
-                    class="inline-flex items-center space-x-1 md:space-x-3 rtl:space-x-reverse bg-white/5 px-6 py-2 rounded-full backdrop-blur-sm border border-white/10">
-                    <li class="inline-flex items-center">
-                        <a href="{{ route('home') }}"
-                            class="inline-flex items-center text-sm font-medium text-primary-200 hover:text-white transition-colors">
-                            {{ __('nav.home') }}
-                        </a>
-                    </li>
-                    <li>
-                        <div class="flex items-center">
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 rtl:rotate-180"></i>
-                            <a href="{{ route('services.iso') }}"
-                                class="ms-1 text-sm font-medium text-primary-200 hover:text-white md:ms-2 transition-colors">{{ __('iso.title') }}</a>
-                        </div>
-                    </li>
-                    <li aria-current="page">
-                        <div class="flex items-center">
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 rtl:rotate-180"></i>
-                            <span
-                                class="ms-1 text-sm font-medium text-white md:ms-2">{{ __('iso.categories.' . $slug) }}</span>
-                        </div>
-                    </li>
-                </ol>
-            </nav>
+    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="ISO Category Background" class="w-full h-full object-cover opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
-    </header>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Breadcrumb -->
+                <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-8">
+                    <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('nav.home') }}</a>
+                    <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
+                    <a href="{{ route('services.iso') }}" class="hover:text-white transition-colors">{{ __('iso.title') }}</a>
+                    <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
+                    <span class="text-white">{{ __('iso.categories.' . $slug) }}</span>
+                </nav>
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-8 backdrop-blur-sm reveal-on-scroll">
+                    <i data-lucide="{{ $data['icon'] }}" class="w-4 h-4"></i>
+                    <span>{{ __('iso.title') }}</span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight tracking-tight reveal-on-scroll" style="transition-delay: 100ms;">
+                    {{ __('iso.categories.' . $slug) }}
+                </h1>
+            </div>
+        </div>
+
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+    </section>
 
     <!-- Main Content -->
     <div class="py-24 bg-white">

@@ -4,6 +4,15 @@ return [
     'title' => 'Investment Opportunities',
     'hero_title' => 'Gateway to Sustainable Investment',
     'hero_desc' => 'We offer carefully curated investment opportunities in vital sectors, backed by precise financial analysis and comprehensive risk studies to ensure the highest return on investment.',
+    'request_file' => 'Request Investment File',
+    'request_modal_title' => 'Get Complete Investment File',
+    'form_name' => 'Full Name',
+    'form_email' => 'Email Address',
+    'form_phone' => 'Phone Number',
+    'form_company' => 'Company Name (Optional)',
+    'form_submit' => 'Send Request',
+    'form_cancel' => 'Cancel',
+    'request_success' => 'Your request has been received. We will contact you shortly.',
 
     // Featured Opportunity
     'featured_title' => 'Featured Opportunity',

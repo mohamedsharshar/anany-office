@@ -369,6 +369,15 @@
                     </div>
                 @endforeach
             </div>
+
+            <div class="reveal-on-scroll" style="transition-delay: 300ms;">
+                <a href="{{ route('investments') }}"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-sm shadow-lg hover:shadow-xl transition-all">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    {{ __('investment.title') }}
+                    <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5"></i>
+                </a>
+            </div>
         </div>
     </section>
 

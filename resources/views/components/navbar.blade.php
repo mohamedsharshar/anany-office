@@ -1,7 +1,7 @@
 <!-- Professional Responsive Navbar -->
 <nav id="navbar" class="fixed w-full z-50 bg-blue-900 shadow-lg transition-all duration-300"
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
-    <div class="container mx-auto px-4">
+    <div class="w-full px-6 lg:px-10 xl:px-12">
         <div class="flex justify-between items-center h-16 lg:h-20">
             <!-- Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0">
