@@ -55,7 +55,7 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <section class="relative min-h-[50vh] flex items-center overflow-hidden pt-20 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <!-- Background -->
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
@@ -246,7 +246,7 @@
                                                 <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                     <i data-lucide="user" class="w-5 h-5 text-secondary-400"></i>
                                                 </div>
-                                                <input type="text" name="name" required value="{{ old('name') }}"
+                                                <input type="text" name="name" id="quote-name" value="{{ old('name') }}"
                                                     class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                                     placeholder="{{ __('contact.name_placeholder') }}">
                                             </div>
@@ -259,7 +259,7 @@
                                                 <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                     <i data-lucide="phone" class="w-5 h-5 text-secondary-400"></i>
                                                 </div>
-                                                <input type="tel" name="phone" required value="{{ old('phone') }}"
+                                                <input type="tel" name="phone" id="quote-phone" value="{{ old('phone') }}"
                                                     class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                                     placeholder="{{ __('contact.phone_placeholder') }}">
                                             </div>
@@ -275,7 +275,7 @@
                                                 <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                     <i data-lucide="mail" class="w-5 h-5 text-secondary-400"></i>
                                                 </div>
-                                                <input type="email" name="email" required value="{{ old('email') }}"
+                                                <input type="email" name="email" id="quote-email" value="{{ old('email') }}"
                                                     class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                                     placeholder="{{ __('contact.email_placeholder') }}">
                                             </div>
@@ -426,6 +426,29 @@
             }
         });
 
+        // Custom Validation Function
+        function validateQuoteForm() {
+            const name = document.getElementById('quote-name').value.trim();
+            const email = document.getElementById('quote-email').value.trim();
+            const phone = document.getElementById('quote-phone').value.trim();
+            const errors = [];
+            const isAr = '{{ app()->getLocale() }}' === 'ar';
+
+            if (!name) {
+                errors.push(isAr ? 'الاسم مطلوب' : 'Name is required');
+            }
+            if (!email) {
+                errors.push(isAr ? 'البريد الإلكتروني مطلوب' : 'Email is required');
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push(isAr ? 'البريد الإلكتروني غير صالح' : 'Invalid email format');
+            }
+            if (!phone) {
+                errors.push(isAr ? 'رقم الهاتف مطلوب' : 'Phone is required');
+            }
+
+            return errors;
+        }
+
         // Form submission
         document.getElementById('quote-form').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -439,6 +462,19 @@
             messagesDiv.classList.add('hidden');
             messagesDiv.className = 'hidden mb-6 rounded-xl p-4';
             messagesDiv.innerHTML = '';
+
+            // Custom Validation
+            const validationErrors = validateQuoteForm();
+            if (validationErrors.length > 0) {
+                messagesDiv.classList.remove('hidden');
+                messagesDiv.className = 'mb-6 rounded-xl p-4 bg-red-50 text-red-700 border border-red-200';
+                let errorHtml = '<div class="flex items-start gap-3"><svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><ul class="list-disc list-inside space-y-1">';
+                validationErrors.forEach(err => { errorHtml += `<li>${err}</li>`; });
+                errorHtml += '</ul></div>';
+                messagesDiv.innerHTML = errorHtml;
+                window.scrollTo({ top: messagesDiv.offsetTop - 100, behavior: 'smooth' });
+                return;
+            }
 
             // Disable button and show loading
             submitBtn.disabled = true;

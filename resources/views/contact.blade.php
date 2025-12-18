@@ -56,7 +56,7 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <section class="relative min-h-[50vh] flex items-center hero-gradient text-white overflow-hidden pt-20">
+    <section class="relative min-h-[60vh] flex items-center hero-gradient text-white overflow-hidden pt-24 pb-16">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
                 alt="Contact Background" class="w-full h-full object-cover opacity-15">
@@ -227,7 +227,7 @@
                                             <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="user" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
-                                            <input type="text" name="name" required value="{{ old('name') }}"
+                                            <input type="text" name="name" id="contact-name" value="{{ old('name') }}"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                                 placeholder="{{ __('contact.name_placeholder') }}">
                                         </div>
@@ -238,7 +238,7 @@
                                             <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="phone" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
-                                            <input type="tel" name="phone" required value="{{ old('phone') }}"
+                                            <input type="tel" name="phone" id="contact-phone" value="{{ old('phone') }}"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                                 placeholder="{{ __('contact.phone_placeholder') }}">
                                         </div>
@@ -251,7 +251,7 @@
                                         <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                             <i data-lucide="mail" class="w-5 h-5 text-secondary-400"></i>
                                         </div>
-                                        <input type="email" name="email" required value="{{ old('email') }}"
+                                        <input type="email" name="email" id="contact-email" value="{{ old('email') }}"
                                             class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
                                             placeholder="{{ __('contact.email_placeholder') }}">
                                     </div>
@@ -292,7 +292,7 @@
 
                                 <div class="space-y-2">
                                     <label class="block text-sm font-medium text-secondary-700">{{ __('contact.message_placeholder') }} <span class="text-red-500">*</span></label>
-                                    <textarea rows="5" name="message" required
+                                    <textarea rows="5" name="message" id="contact-message"
                                         class="form-input w-full px-4 py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all resize-none"
                                         placeholder="{{ __('contact.message_placeholder') }}">{{ old('message') }}</textarea>
                                 </div>
@@ -346,6 +346,33 @@
 
         document.addEventListener('DOMContentLoaded', observeElements);
 
+        // Custom Validation Function
+        function validateContactForm() {
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            const errors = [];
+            const isAr = '{{ app()->getLocale() }}' === 'ar';
+
+            if (!name) {
+                errors.push(isAr ? 'الاسم مطلوب' : 'Name is required');
+            }
+            if (!email) {
+                errors.push(isAr ? 'البريد الإلكتروني مطلوب' : 'Email is required');
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push(isAr ? 'البريد الإلكتروني غير صالح' : 'Invalid email format');
+            }
+            if (!phone) {
+                errors.push(isAr ? 'رقم الهاتف مطلوب' : 'Phone is required');
+            }
+            if (!message) {
+                errors.push(isAr ? 'الرسالة مطلوبة' : 'Message is required');
+            }
+
+            return errors;
+        }
+
         // Form submission
         document.getElementById('contact-form').addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -353,6 +380,19 @@
             const form = this;
             const isAuth = form.dataset.auth === 'true';
             const messagesDiv = document.getElementById('js-messages');
+
+            // Custom Validation
+            const validationErrors = validateContactForm();
+            if (validationErrors.length > 0) {
+                messagesDiv.classList.remove('hidden');
+                messagesDiv.className = 'mb-6 rounded-sm p-4 bg-red-50 text-red-700 border border-red-200';
+                let errorHtml = '<ul class="list-disc list-inside space-y-1">';
+                validationErrors.forEach(err => { errorHtml += `<li>${err}</li>`; });
+                errorHtml += '</ul>';
+                messagesDiv.innerHTML = errorHtml;
+                window.scrollTo({ top: messagesDiv.offsetTop - 100, behavior: 'smooth' });
+                return;
+            }
 
             if (!isAuth) {
                 messagesDiv.classList.remove('hidden');

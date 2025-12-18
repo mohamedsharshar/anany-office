@@ -76,16 +76,51 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <header class="bg-primary-900 text-white py-20 relative overflow-hidden">
-        <div class="absolute inset-0 bg-primary-800 opacity-50"></div>
-        <div class="container mx-auto px-4 relative z-10 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">{{ __('faq.page_title', ['default' => 'الأسئلة الشائعة']) }}
-            </h1>
-            <p class="text-lg text-primary-100 max-w-2xl mx-auto">
-                {{ __('faq.page_subtitle', ['default' => 'اعثر على إجابات لأسئلتك حول خدماتنا، الضرائب، التدقيق، والمزيد.']) }}
-            </p>
+    <section class="relative min-h-[55vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                alt="FAQ Background" class="w-full h-full object-cover opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
-    </header>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Breadcrumb -->
+                <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-8">
+                    <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('nav.home') }}</a>
+                    <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
+                    <span class="text-white">{{ __('faq.page_title', ['default' => 'الأسئلة الشائعة']) }}</span>
+                </nav>
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-8 backdrop-blur-sm">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    <span>{{ app()->getLocale() == 'ar' ? 'نجيب على استفساراتك' : 'We answer your questions' }}</span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight tracking-tight">
+                    {{ __('faq.page_title', ['default' => 'الأسئلة الشائعة']) }}
+                </h1>
+
+                <!-- Description -->
+                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-2xl mx-auto">
+                    {{ __('faq.page_subtitle', ['default' => 'اعثر على إجابات لأسئلتك حول خدماتنا، الضرائب، التدقيق، والمزيد.']) }}
+                </p>
+            </div>
+        </div>
+
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#f9fafb"></path>
+            </svg>
+        </div>
+    </section>
 
     <!-- Main Content -->
     <section class="py-16">

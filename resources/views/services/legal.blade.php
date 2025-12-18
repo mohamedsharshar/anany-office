@@ -83,34 +83,64 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <header
-        class="relative h-[60vh] min-h-[500px] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed text-white overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-primary-950/80 to-transparent"></div>
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <div dir="ltr" class="mb-4 text-primary-300 font-serif italic text-xl md:text-2xl reveal-on-scroll">
-                {{ __('services.legal.hero_subtitle') }}
-            </div>
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight tracking-tight reveal-on-scroll"
-                style="transition-delay: 100ms;">
-                {{ __('services.legal.title') }}
-            </h1>
-            <p class="text-lg md:text-xl text-secondary-200 max-w-3xl mx-auto leading-relaxed mb-10 reveal-on-scroll"
-                style="transition-delay: 200ms;">
-                {{ __('services.legal.hero_desc') }}
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll"
-                style="transition-delay: 300ms;">
-                <a href="{{ route('quote.request') }}"
-                    class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-none border border-primary-600 transition-all font-semibold tracking-wide uppercase text-sm">
-                    {{ __('services.legal.cta_button') }}
-                </a>
-                <a href="#services"
-                    class="px-8 py-4 bg-transparent hover:bg-white/10 text-white rounded-none border border-white transition-all font-semibold tracking-wide uppercase text-sm">
-                    {{ __('services.legal.services_title') }}
-                </a>
+    <section class="relative min-h-[65vh] flex items-center overflow-hidden pt-24 pb-20 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=2012&q=80"
+                alt="Legal Background" class="w-full h-full object-cover opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Breadcrumb -->
+                <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-8">
+                    <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('nav.home') }}</a>
+                    <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
+                    <span class="text-white">{{ __('services.legal.title') }}</span>
+                </nav>
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-8 backdrop-blur-sm reveal-on-scroll">
+                    <i data-lucide="scale" class="w-4 h-4"></i>
+                    <span>{{ __('services.legal.hero_subtitle') }}</span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight tracking-tight reveal-on-scroll" style="transition-delay: 100ms;">
+                    {{ __('services.legal.title') }}
+                </h1>
+
+                <!-- Description -->
+                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-3xl mx-auto mb-12 reveal-on-scroll" style="transition-delay: 200ms;">
+                    {{ __('services.legal.hero_desc') }}
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll" style="transition-delay: 300ms;">
+                    <a href="{{ route('quote.request') }}"
+                        class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-sm transition-all font-semibold tracking-wide shadow-lg shadow-primary-600/25 flex items-center justify-center gap-2">
+                        {{ __('services.legal.cta_button') }}
+                        <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#services"
+                        class="px-8 py-4 bg-transparent hover:bg-white/10 text-white rounded-sm border-2 border-white/30 transition-all font-semibold tracking-wide flex items-center justify-center gap-2">
+                        {{ __('services.legal.services_title') }}
+                    </a>
+                </div>
             </div>
         </div>
-    </header>
+
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+    </section>
 
     <!-- Overview Section -->
     <section class="py-24 bg-white relative">
