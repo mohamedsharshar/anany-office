@@ -100,7 +100,7 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-on-scroll"
                 style="transition-delay: 300ms;">
-                <a href="#contact"
+                <a href="{{ route('quote.request') }}"
                     class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-none border border-primary-600 transition-all font-semibold tracking-wide uppercase text-sm">
                     {{ __('services.corporate.cta_button') }}
                 </a>
@@ -479,7 +479,7 @@
                     class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
                     {{ __('services.corporate.cta_contact') }}
                 </a>
-                <a href="tel:+201000000000"
+                <a href="{{ route('quote.request') }}"
                     class="px-8 py-4 bg-transparent border border-white text-white font-bold rounded-sm hover:bg-white/10 transition-colors uppercase tracking-wide">
                     {{ __('services.corporate.cta_button') }}
                 </a>

@@ -25,4 +25,12 @@ return [
     'submit_btn' => 'إرسال الرسالة',
     'success_message' => 'تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.',
     'location_map' => 'موقعنا على الخريطة',
+    'quote_title' => 'طلب عرض سعر',
+    'quote_hero_desc' => 'احصل على عرض سعر مخصص لاحتياجاتك. يرجى ملء النموذج أدناه.',
+    'quote_success_message' => 'تم إرسال طلب عرض السعر بنجاح.',
+    'company_placeholder' => 'اسم الشركة',
+    'file_upload_label' => 'إرفاق ملف (اختياري)',
+    'file_upload_help' => 'الحد الأقصى 10 ميجابايت. PDF, DOC, صور.',
+    'message_details_placeholder' => 'يرجى وصف تفاصيل طلبك...',
+    'submit_quote_btn' => 'إرسال طلب عرض السعر',
 ];

@@ -25,6 +25,9 @@ Route::get('/faq', [\App\Http\Controllers\Frontend\FaqController::class, 'index'
 
 Route::get('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'submit'])->name('contact.submit');
+Route::post('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'submit'])->name('contact.submit');
+Route::get('/request-quote', [\App\Http\Controllers\Frontend\QuoteRequestController::class, 'create'])->name('quote.request');
+Route::post('/request-quote', [\App\Http\Controllers\Frontend\QuoteRequestController::class, 'store']);
 
 Route::get('/services/iso-training', [\App\Http\Controllers\Frontend\IsoTrainingController::class, 'index'])->name('services.iso');
 Route::get('/services/iso-training/{category}', [\App\Http\Controllers\Frontend\IsoTrainingController::class, 'show'])->name('services.iso.category');

@@ -25,4 +25,12 @@ return [
     'submit_btn' => 'Send Message',
     'success_message' => 'Your message has been sent successfully! We will contact you soon.',
     'location_map' => 'Our Location',
+    'quote_title' => 'Request a Quote',
+    'quote_hero_desc' => 'Get a tailored price offer for your specific needs. Please fill out the form below.',
+    'quote_success_message' => 'Your quote request has been sent successfully.',
+    'company_placeholder' => 'Company Name',
+    'file_upload_label' => 'Attach File (optional)',
+    'file_upload_help' => 'Max 10MB. PDF, DOC, Images.',
+    'message_details_placeholder' => 'Please describe your request details...',
+    'submit_quote_btn' => 'Submit Quote Request',
 ];
