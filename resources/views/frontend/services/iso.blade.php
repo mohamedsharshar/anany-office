@@ -127,7 +127,8 @@
 
                         <h3
                             class="text-xl font-bold text-secondary-900 mb-3 group-hover:text-primary-700 transition-colors">
-                            {{ __('iso.categories.' . $key) }}</h3>
+                            {{ __('iso.categories.' . $key) }}
+                        </h3>
 
                         <div class="flex flex-wrap gap-2 mt-4">
                             @foreach(array_slice($category['standards'], 0, 3) as $standard)
@@ -165,7 +166,7 @@
                     <div class="relative z-10 max-w-3xl mx-auto">
                         <h2 class="text-3xl md:text-5xl font-bold mb-6 font-serif">{{ __('iso.cta_title') }}</h2>
                         <p class="text-primary-100 mb-10 text-lg leading-relaxed">{{ __('iso.cta_desc') }}</p>
-                        <a href="{{ route('contact') }}"
+                        <a href="{{ route('quote.request') }}"
                             class="inline-flex items-center gap-3 bg-white text-primary-900 px-10 py-4 rounded-xl font-bold text-lg hover:bg-primary-50 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
                             {{ __('iso.request_quote') }}
                             <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180"></i>

@@ -149,7 +149,8 @@
                                 <div class="space-y-1">
                                     <h3
                                         class="font-bold text-secondary-900 text-lg group-hover:text-primary-700 transition-colors">
-                                        {{ $standard }}</h3>
+                                        {{ $standard }}
+                                    </h3>
                                     <p class="text-sm text-secondary-500 font-medium">{{ __('iso.standard_cert_desc') }}</p>
                                 </div>
                             </div>
@@ -178,7 +179,7 @@
                                 <h2 class="text-2xl md:text-3xl font-bold font-serif">{{ __('iso.cta_title') }}</h2>
                                 <p class="text-primary-100 text-lg">{{ __('iso.cta_desc') }}</p>
                             </div>
-                            <a href="{{ route('contact') }}"
+                            <a href="{{ route('quote.request') }}"
                                 class="flex-shrink-0 inline-flex items-center gap-3 bg-white text-primary-700 px-8 py-4 rounded-xl font-bold hover:bg-primary-50 hover:text-primary-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
                                 {{ __('iso.request_quote') }}
                                 <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180"></i>

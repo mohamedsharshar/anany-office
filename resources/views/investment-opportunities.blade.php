@@ -138,7 +138,7 @@
                     </div>
 
                     <div class="pt-6">
-                        <a href="#contact"
+                        <a href="{{ route('contact') }}"
                             class="inline-flex items-center gap-2 px-8 py-3 bg-secondary-900 text-white font-bold rounded-sm hover:bg-secondary-800 transition-colors">
                             {{ __('investment.cta_button') }}
                             <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180"></i>
@@ -167,7 +167,8 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.industrial_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.industrial_desc') }}</p>
-                    <a href="#contact" class="text-primary-600 font-bold hover:underline flex items-center gap-1">
+                    <a href="{{ route('contact') }}"
+                        class="text-primary-600 font-bold hover:underline flex items-center gap-1">
                         {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
                     </a>
                 </div>
@@ -181,7 +182,8 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.commercial_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.commercial_desc') }}</p>
-                    <a href="#contact" class="text-primary-600 font-bold hover:underline flex items-center gap-1">
+                    <a href="{{ route('contact') }}"
+                        class="text-primary-600 font-bold hover:underline flex items-center gap-1">
                         {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
                     </a>
                 </div>
@@ -195,7 +197,8 @@
                     </div>
                     <h3 class="text-xl font-bold text-secondary-900 mb-4">{{ __('investment.service_title') }}</h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">{{ __('investment.service_desc') }}</p>
-                    <a href="#contact" class="text-primary-600 font-bold hover:underline flex items-center gap-1">
+                    <a href="{{ route('contact') }}"
+                        class="text-primary-600 font-bold hover:underline flex items-center gap-1">
                         {{ __('home.more_details') }} <i data-lucide="chevron-right" class="w-4 h-4 rtl:rotate-180"></i>
                     </a>
                 </div>
@@ -269,7 +272,7 @@
         <div class="container mx-auto px-6 text-center reveal-on-scroll">
             <h2 class="text-3xl font-bold text-secondary-900 mb-6">{{ __('investment.cta_title') }}</h2>
             <p class="text-secondary-600 text-lg mb-10 max-w-2xl mx-auto">{{ __('investment.cta_desc') }}</p>
-            <a href="{{ route('home') }}#contact"
+            <a href="{{ route('contact') }}"
                 class="inline-block px-10 py-4 bg-primary-600 text-white font-bold rounded-sm hover:bg-primary-700 transition-colors uppercase tracking-wide shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                 {{ __('investment.cta_button') }}
             </a>

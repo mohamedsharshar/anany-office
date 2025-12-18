@@ -475,7 +475,7 @@
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ __('services.corporate.cta_title') }}</h2>
             <p class="text-primary-100 text-lg mb-10 max-w-2xl mx-auto">{{ __('services.corporate.cta_desc') }}</p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('home') }}#contact"
+                <a href="{{ route('contact') }}"
                     class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
                     {{ __('services.corporate.cta_contact') }}
                 </a>

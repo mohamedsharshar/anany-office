@@ -404,7 +404,7 @@
                         </p>
                     </div>
 
-                    <a href="#contact"
+                    <a href="{{ route('contact') }}"
                         class="flex-shrink-0 inline-flex items-center gap-3 px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-all duration-300 transform hover:scale-105 shadow-lg group">
                         <span>{{ __('achievements.book_legal_consultation') }}</span>
                         <i data-lucide="arrow-left"
@@ -422,10 +422,10 @@
         </div>
         <div class="container mx-auto px-6 text-center relative z-10 reveal-on-scroll">
             <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">{{ __('achievements.cta_title') }}</h2>
-            <p class="text-primary-100 text-lg mb-10 max-w-2xl mx-auto">{{ __('achievements.cta_desc') }}</p>
-            <a href="{{ route('home') }}#contact"
-                class="inline-block px-10 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
-                {{ __('achievements.cta_button') }}
+            <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-100 -z-0 -translate-y-1/2"></div>
+            <a href="{{ route('contact') }}"
+                class="px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-colors uppercase tracking-wide">
+                {{ __('home.contact_us') }}
             </a>
         </div>
     </section>
