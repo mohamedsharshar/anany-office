@@ -226,10 +226,10 @@
                             </p>
 
                             <!-- CTA Button -->
-                            <div class="industry-cta flex items-center gap-2 text-primary-300 font-semibold group-hover:text-white text-sm">
+                            <a href="{{ route('quote.request') }}?industry={{ $industry->id }}" class="industry-cta inline-flex items-center gap-2 text-primary-300 font-semibold group-hover:text-white text-sm hover:underline">
                                 <span>{{ __('industries.cta_button') }}</span>
-                                <i data-lucide="arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-                            </div>
+                                <i data-lucide="arrow-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"></i>
+                            </a>
                         </div>
 
                         <!-- Number Badge -->
