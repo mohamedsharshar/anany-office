@@ -198,16 +198,43 @@
                 <p class="text-secondary-600 text-lg">{{ __('services.audit.services_desc') }}</p>
             </div>
 
+            {{-- Dynamic Services from Database --}}
+            @if(isset($services) && $services->count() > 0)
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($services as $index => $service)
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll" style="transition-delay: {{ ($index % 3) * 100 }}ms;">
+                    @if($service->featured_image)
+                    <div class="mb-6 -mx-10 -mt-10">
+                        <img src="{{ asset('storage/' . $service->featured_image) }}" alt="{{ $service->name }}" class="w-full h-48 object-cover rounded-t-sm">
+                    </div>
+                    @endif
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                        <i data-lucide="{{ $service->icon ?: 'briefcase' }}" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                        {{ $service->name }}
+                    </h3>
+                    <p class="text-secondary-600 leading-relaxed mb-6">
+                        {{ $service->description }}
+                    </p>
+                    @if($service->is_featured)
+                    <span class="inline-flex items-center gap-1 px-2 py-1 bg-yellow-100 text-yellow-700 text-xs font-medium rounded-full">
+                        <i data-lucide="star" class="w-3 h-3"></i>
+                        {{ app()->getLocale() == 'ar' ? 'مميز' : 'Featured' }}
+                    </span>
+                    @endif
+                </div>
+                @endforeach
+            </div>
+            @else
+            {{-- Fallback to static services --}}
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service 1 -->
-                <div
-                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="file-check" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.financial_audit') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -216,14 +243,11 @@
                 </div>
 
                 <!-- Service 2 -->
-                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
-                    style="transition-delay: 100ms;">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="shield-check" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.internal_audit') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -232,14 +256,11 @@
                 </div>
 
                 <!-- Service 3 -->
-                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
-                    style="transition-delay: 200ms;">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="calculator" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.zakat_tax') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -248,14 +269,11 @@
                 </div>
 
                 <!-- Service 4 -->
-                <div
-                    class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="search" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.forensic') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -264,14 +282,11 @@
                 </div>
 
                 <!-- Service 5 -->
-                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
-                    style="transition-delay: 100ms;">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="target" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.special_purpose') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -280,14 +295,11 @@
                 </div>
 
                 <!-- Service 6 -->
-                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll"
-                    style="transition-delay: 200ms;">
-                    <div
-                        class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
+                <div class="group bg-white p-10 hover:shadow-xl transition-all duration-300 border-t-4 border-transparent hover:border-primary-600 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-primary-50 text-primary-600 flex items-center justify-center mb-8 rounded-sm group-hover:bg-primary-600 group-hover:text-white transition-colors">
                         <i data-lucide="check-square" class="w-7 h-7"></i>
                     </div>
-                    <h3
-                        class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
+                    <h3 class="text-xl font-bold text-secondary-900 mb-4 group-hover:text-primary-700 transition-colors">
                         {{ __('services.audit.compliance_audit') }}
                     </h3>
                     <p class="text-secondary-600 leading-relaxed mb-6">
@@ -295,6 +307,7 @@
                     </p>
                 </div>
             </div>
+            @endif
         </div>
     </section>
 

@@ -90,14 +90,14 @@
         
         /* Certificate Preview */
         .cert-preview {
-            background: linear-gradient(135deg, #fefefe 0%, #f0f9ff 100%);
+            background: linear-gradient(135deg, #fefefe 0%, #fffbeb 100%);
             position: relative;
         }
         .cert-preview::before {
             content: '';
             position: absolute;
             inset: 4px;
-            border: 1px solid #0ea5e9;
+            border: 1px solid #D4AF37;
             pointer-events: none;
         }
         
@@ -139,7 +139,7 @@
                     </nav>
 
                     <!-- Badge -->
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-400/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm reveal-on-scroll">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-400/20 border border-gold-400/30 text-gold-200 text-sm mb-6 backdrop-blur-sm reveal-on-scroll">
                         <i data-lucide="award" class="w-4 h-4"></i>
                         <span>{{ app()->getLocale() == 'ar' ? 'شهادات معتمدة دولياً' : 'Internationally Accredited' }}</span>
                     </div>
@@ -157,17 +157,17 @@
                     <!-- Stats -->
                     <div class="flex flex-wrap justify-center lg:justify-start gap-8 reveal-on-scroll" style="transition-delay: 300ms;">
                         <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-400">50+</div>
+                            <div class="text-3xl font-bold text-gold-400">50+</div>
                             <div class="text-secondary-400 text-sm">{{ app()->getLocale() == 'ar' ? 'شهادة متاحة' : 'Certificates' }}</div>
                         </div>
                         <div class="w-px bg-white/20 hidden sm:block"></div>
                         <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-400">500+</div>
+                            <div class="text-3xl font-bold text-gold-400">500+</div>
                             <div class="text-secondary-400 text-sm">{{ app()->getLocale() == 'ar' ? 'شركة معتمدة' : 'Certified Companies' }}</div>
                         </div>
                         <div class="w-px bg-white/20 hidden sm:block"></div>
                         <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-400">100%</div>
+                            <div class="text-3xl font-bold text-gold-400">100%</div>
                             <div class="text-secondary-400 text-sm">{{ app()->getLocale() == 'ar' ? 'نسبة النجاح' : 'Success Rate' }}</div>
                         </div>
                     </div>
@@ -176,25 +176,25 @@
                 <!-- Certificate Preview -->
                 <div class="hidden lg:flex justify-center reveal-on-scroll" style="transition-delay: 400ms;">
                     <div class="cert-preview rounded-lg shadow-2xl p-8 w-80 text-center animate-float">
-                        <div class="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-primary-500"></div>
-                        <div class="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-primary-500"></div>
-                        <div class="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-primary-500"></div>
-                        <div class="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-primary-500"></div>
+                        <div class="absolute top-2 left-2 w-6 h-6 border-t-2 border-l-2 border-gold-400"></div>
+                        <div class="absolute top-2 right-2 w-6 h-6 border-t-2 border-r-2 border-gold-400"></div>
+                        <div class="absolute bottom-2 left-2 w-6 h-6 border-b-2 border-l-2 border-gold-400"></div>
+                        <div class="absolute bottom-2 right-2 w-6 h-6 border-b-2 border-r-2 border-gold-400"></div>
                         
                         <div class="flex justify-center mb-4">
-                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
-                                <i data-lucide="award" class="w-6 h-6 text-primary-500"></i>
+                            <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-gold-500"></i>
                             </div>
                         </div>
-                        <p class="font-serif text-xs text-primary-600 uppercase tracking-[0.2em]">Certificate</p>
-                        <h3 class="font-serif text-xl font-bold text-primary-600 mt-1 mb-3">ISO 9001:2015</h3>
-                        <div class="w-1/2 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mb-3"></div>
+                        <p class="font-serif text-xs text-gold-600 uppercase tracking-[0.2em]">Certificate</p>
+                        <h3 class="font-serif text-xl font-bold text-gold-500 mt-1 mb-3">ISO 9001:2015</h3>
+                        <div class="w-1/2 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-3"></div>
                         <p class="font-serif italic text-secondary-600 text-xs mb-4">Quality Management System</p>
                         
                         <!-- Mini Seal -->
                         <div class="flex justify-center">
-                            <div class="w-14 h-14 bg-primary-100 rounded-full border-2 border-primary-400 flex items-center justify-center">
-                                <span class="text-primary-600 font-bold text-xs">ISO</span>
+                            <div class="w-14 h-14 bg-gold-100 rounded-full border-2 border-gold-400 flex items-center justify-center">
+                                <span class="text-gold-600 font-bold text-xs">ISO</span>
                             </div>
                         </div>
                     </div>

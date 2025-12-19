@@ -33,6 +33,11 @@ class KnowledgeCenterController extends Controller
         $types = Article::getTypes();
         $featuredArticles = Article::published()->featured()->latest()->take(3)->get();
 
+        // Return partial view for AJAX requests
+        if ($request->ajax() || $request->has('ajax')) {
+            return view('partials.articles-grid', compact('articles'));
+        }
+
         return view('knowledge-center', compact('articles', 'types', 'featuredArticles'));
     }
 

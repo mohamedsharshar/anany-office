@@ -53,5 +53,6 @@ return [
     'continue' => 'Continue',
     'admin_role_required' => 'You do not have system administrator privileges.',
     'account_type_mismatch' => 'Account type error. Please contact technical support.',
+    'account_deactivated' => 'Your account has been deactivated. Please contact the administrator.',
     'login_required' => 'You must be logged in to access this page.',
 ];

@@ -114,7 +114,7 @@
 
                 <!-- Users Management -->
                 <li>
-                    <a href="{{ route('admin.users') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.users') ? 'bg-blue-50 text-blue-700' : '' }}">
+                    <a href="{{ route('admin.users.index') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.users.*') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="users" class="w-5 h-5"></i>
                         <span class="mr-3">{{ __('admin.user_management') }}</span>
                     </a>
@@ -122,7 +122,7 @@
 
                 <!-- Services -->
                 <li>
-                    <a href="{{ route('admin.services') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.services') ? 'bg-blue-50 text-blue-700' : '' }}">
+                    <a href="{{ route('admin.services.index') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.services.*') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="briefcase" class="w-5 h-5"></i>
                         <span class="mr-3">{{ __('admin.services') }}</span>
                     </a>

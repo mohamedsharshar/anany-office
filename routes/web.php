@@ -37,29 +37,12 @@ Route::get('/services/iso-training/{category}', [\App\Http\Controllers\Frontend\
 
 // Service Pages
 Route::prefix('services')->name('services.')->group(function () {
-    Route::get('/audit', function () {
-        return view('services.audit');
-    })->name('audit');
-
-    Route::get('/tax', function () {
-        return view('services.tax');
-    })->name('tax');
-
-    Route::get('/corporate', function () {
-        return view('services.corporate');
-    })->name('corporate');
-
-    Route::get('/advisory', function () {
-        return view('services.advisory');
-    })->name('advisory');
-
-    Route::get('/legal', function () {
-        return view('services.legal');
-    })->name('legal');
-
-    Route::get('/advanced', function () {
-        return view('services.advanced');
-    })->name('advanced');
+    Route::get('/audit', [\App\Http\Controllers\Frontend\ServiceController::class, 'audit'])->name('audit');
+    Route::get('/tax', [\App\Http\Controllers\Frontend\ServiceController::class, 'tax'])->name('tax');
+    Route::get('/corporate', [\App\Http\Controllers\Frontend\ServiceController::class, 'corporate'])->name('corporate');
+    Route::get('/advisory', [\App\Http\Controllers\Frontend\ServiceController::class, 'advisory'])->name('advisory');
+    Route::get('/legal', [\App\Http\Controllers\Frontend\ServiceController::class, 'legal'])->name('legal');
+    Route::get('/advanced', [\App\Http\Controllers\Frontend\ServiceController::class, 'advanced'])->name('advanced');
 });
 
 // Admin Panel Routes
@@ -68,13 +51,15 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
         return view('admin.dashboard');
     })->name('dashboard');
 
-    Route::get('/users', function () {
-        return view('admin.users');
-    })->name('users');
+    // Users Management
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+    Route::post('/users/{user}/toggle-active', [\App\Http\Controllers\Admin\UserController::class, 'toggleActive'])->name('users.toggle-active');
 
-    Route::get('/services', function () {
-        return view('admin.services');
-    })->name('services');
+    // Services Management
+    Route::resource('services', \App\Http\Controllers\Admin\ServiceController::class);
+    Route::post('/services/{service}/toggle-active', [\App\Http\Controllers\Admin\ServiceController::class, 'toggleActive'])->name('services.toggle-active');
+    Route::post('/services/{service}/toggle-featured', [\App\Http\Controllers\Admin\ServiceController::class, 'toggleFeatured'])->name('services.toggle-featured');
+    Route::post('/services/update-order', [\App\Http\Controllers\Admin\ServiceController::class, 'updateOrder'])->name('services.update-order');
 
     Route::get('/messages', function () {
         return view('admin.messages');

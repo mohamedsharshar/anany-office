@@ -54,6 +54,14 @@ class LoginRequest extends FormRequest
         $user = Auth::user();
         $userType = $this->input('user_type');
 
+        // Check if user is active
+        if (!$user->is_active) {
+            Auth::logout();
+            throw ValidationException::withMessages([
+                'email' => __('auth.account_deactivated'),
+            ]);
+        }
+
         if ($userType === 'admin' && !$user->hasRole('admin')) {
             Auth::logout();
             throw ValidationException::withMessages([
@@ -67,6 +75,9 @@ class LoginRequest extends FormRequest
                 'user_type' => __('auth.account_type_mismatch'),
             ]);
         }
+
+        // Update last login
+        $user->update(['last_login' => now()]);
 
         RateLimiter::clear($this->throttleKey());
     }
