@@ -10,13 +10,34 @@ class ContactSubmission extends Model
         'name',
         'email',
         'phone',
-        'phone',
         'subject',
         'message',
         'service_interested_in',
         'ip_address',
         'is_read',
-        'responded_at',
-        'response_message'
     ];
+
+    protected $casts = [
+        'is_read' => 'boolean',
+    ];
+
+    public function scopeUnread($query)
+    {
+        return $query->where('is_read', false);
+    }
+
+    public function scopeRead($query)
+    {
+        return $query->where('is_read', true);
+    }
+
+    public function getTypeAttribute()
+    {
+        return 'contact';
+    }
+
+    public function getTypeLabelAttribute()
+    {
+        return app()->getLocale() == 'ar' ? 'رسالة تواصل' : 'Contact Message';
+    }
 }

@@ -19,5 +19,30 @@ class QuoteRequest extends Model
         'file_path',
         'status',
         'ip_address',
+        'is_read',
     ];
+
+    protected $casts = [
+        'is_read' => 'boolean',
+    ];
+
+    public function scopeUnread($query)
+    {
+        return $query->where('is_read', false);
+    }
+
+    public function scopeRead($query)
+    {
+        return $query->where('is_read', true);
+    }
+
+    public function getTypeAttribute()
+    {
+        return 'quote';
+    }
+
+    public function getTypeLabelAttribute()
+    {
+        return app()->getLocale() == 'ar' ? 'طلب عرض سعر' : 'Quote Request';
+    }
 }

@@ -44,17 +44,27 @@
             </div>
 
             <!-- Messages Card -->
-            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+            @php
+                $totalMessages = \App\Models\ContactSubmission::count() + \App\Models\QuoteRequest::count() + \App\Models\InvestmentRequest::count();
+                $unreadMessages = \App\Models\ContactSubmission::unread()->count() + \App\Models\QuoteRequest::unread()->count() + \App\Models\InvestmentRequest::unread()->count();
+            @endphp
+            <a href="{{ route('admin.messages.index') }}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow block">
                 <div class="flex items-center justify-between">
                     <div>
                         <p class="text-gray-500 text-sm mb-1">{{ __('admin.messages') }}</p>
-                        <p class="text-3xl font-bold text-gray-800">0</p>
+                        <p class="text-3xl font-bold text-gray-800">{{ $totalMessages }}</p>
+                        @if($unreadMessages > 0)
+                        <p class="text-sm text-red-500 mt-1">{{ $unreadMessages }} {{ __('admin.unread') }}</p>
+                        @endif
                     </div>
-                    <div class="bg-yellow-100 p-3 rounded-full">
+                    <div class="bg-yellow-100 p-3 rounded-full relative">
                         <i data-lucide="mail" class="w-8 h-8 text-yellow-600"></i>
+                        @if($unreadMessages > 0)
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">{{ $unreadMessages }}</span>
+                        @endif
                     </div>
                 </div>
-            </div>
+            </a>
 
             <!-- Sessions Card -->
             <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">

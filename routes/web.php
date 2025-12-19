@@ -61,9 +61,15 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::post('/services/{service}/toggle-featured', [\App\Http\Controllers\Admin\ServiceController::class, 'toggleFeatured'])->name('services.toggle-featured');
     Route::post('/services/update-order', [\App\Http\Controllers\Admin\ServiceController::class, 'updateOrder'])->name('services.update-order');
 
-    Route::get('/messages', function () {
-        return view('admin.messages');
-    })->name('messages');
+    // Messages Management
+    Route::get('/messages', [\App\Http\Controllers\Admin\MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/{type}/{id}', [\App\Http\Controllers\Admin\MessageController::class, 'show'])->name('messages.show');
+    Route::post('/messages/{type}/{id}/toggle-read', [\App\Http\Controllers\Admin\MessageController::class, 'toggleRead'])->name('messages.toggle-read');
+    Route::delete('/messages/{type}/{id}', [\App\Http\Controllers\Admin\MessageController::class, 'destroy'])->name('messages.destroy');
+    Route::post('/messages/mark-all-read', [\App\Http\Controllers\Admin\MessageController::class, 'markAllRead'])->name('messages.mark-all-read');
+    Route::delete('/messages/delete-all', [\App\Http\Controllers\Admin\MessageController::class, 'deleteAll'])->name('messages.delete-all');
+    Route::get('/messages/unread-count', [\App\Http\Controllers\Admin\MessageController::class, 'getUnreadCount'])->name('messages.unread-count');
+    Route::get('/messages/latest', [\App\Http\Controllers\Admin\MessageController::class, 'getLatestMessages'])->name('messages.latest');
 
     Route::get('/settings', function () {
         return view('admin.settings');

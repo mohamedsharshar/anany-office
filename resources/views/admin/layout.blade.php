@@ -55,9 +55,91 @@
                     </a>
                 </div>
 
-                <!-- Right: User Dropdown -->
-                <div class="flex items-center">
-                    <div class="flex items-center mr-3" x-data="{ dropdownOpen: false }">
+                <!-- Right: Notifications + User Dropdown -->
+                <div class="flex items-center gap-4">
+                    <!-- Notifications Dropdown -->
+                    <div class="relative" x-data="{ notifOpen: false, messages: [], unreadCount: 0 }" x-init="
+                        fetch('{{ route('admin.messages.latest') }}')
+                            .then(r => r.json())
+                            .then(data => { messages = data.messages; unreadCount = data.count; });
+                        setInterval(() => {
+                            fetch('{{ route('admin.messages.latest') }}')
+                                .then(r => r.json())
+                                .then(data => { messages = data.messages; unreadCount = data.count; });
+                        }, 30000);
+                    ">
+                        <button @click="notifOpen = !notifOpen" type="button" class="relative p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                            <i data-lucide="bell" class="w-6 h-6"></i>
+                            <span x-show="unreadCount > 0" x-text="unreadCount" x-cloak class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold"></span>
+                        </button>
+                        
+                        <!-- Notifications Panel -->
+                        <div x-show="notifOpen" @click.away="notifOpen = false" x-cloak
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 transform scale-95"
+                            x-transition:enter-end="opacity-100 transform scale-100"
+                            x-transition:leave="transition ease-in duration-150"
+                            x-transition:leave-start="opacity-100 transform scale-100"
+                            x-transition:leave-end="opacity-0 transform scale-95"
+                            class="absolute {{ app()->getLocale() == 'ar' ? 'left-0' : 'right-0' }} top-12 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden z-[100]">
+                            <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 flex items-center justify-between">
+                                <h3 class="font-semibold text-white">{{ __('admin.notifications') }}</h3>
+                                <button @click="
+                                    fetch('{{ route('admin.messages.mark-all-read') }}', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
+                                    }).then(() => { messages = []; unreadCount = 0; });
+                                " x-show="unreadCount > 0" class="text-xs text-blue-100 hover:text-white">
+                                    {{ __('admin.mark_all_read') }}
+                                </button>
+                            </div>
+                            <div class="max-h-80 overflow-y-auto">
+                                <template x-if="messages.length === 0">
+                                    <div class="p-6 text-center text-gray-500">
+                                        <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                                        </svg>
+                                        <p class="text-sm">{{ __('admin.no_new_messages') }}</p>
+                                    </div>
+                                </template>
+                                <template x-for="msg in messages" :key="msg.message_type + '-' + msg.id">
+                                    <a :href="`{{ url('admin/messages') }}/${msg.message_type}/${msg.id}`" 
+                                        class="block px-4 py-3 hover:bg-blue-50 border-b border-gray-100 transition-colors">
+                                        <div class="flex items-start gap-3">
+                                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
+                                                :class="{
+                                                    'bg-purple-100 text-purple-600': msg.message_type === 'contact',
+                                                    'bg-green-100 text-green-600': msg.message_type === 'quote',
+                                                    'bg-amber-100 text-amber-600': msg.message_type === 'investment'
+                                                }">
+                                                <span x-text="msg.name.charAt(0).toUpperCase()"></span>
+                                            </div>
+                                            <div class="flex-1 min-w-0">
+                                                <p class="font-semibold text-gray-900 text-sm truncate" x-text="msg.name"></p>
+                                                <p class="text-xs text-gray-500 truncate" x-text="msg.email"></p>
+                                                <div class="flex items-center gap-2 mt-1">
+                                                    <span class="text-xs px-2 py-0.5 rounded-full font-medium"
+                                                        :class="{
+                                                            'bg-purple-100 text-purple-700': msg.message_type === 'contact',
+                                                            'bg-green-100 text-green-700': msg.message_type === 'quote',
+                                                            'bg-amber-100 text-amber-700': msg.message_type === 'investment'
+                                                        }"
+                                                        x-text="msg.message_type === 'contact' ? '{{ __('admin.contact') }}' : (msg.message_type === 'quote' ? '{{ __('admin.quote') }}' : '{{ __('admin.investment') }}')">
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </template>
+                            </div>
+                            <a href="{{ route('admin.messages.index') }}" class="block px-4 py-3 text-center text-sm font-medium text-blue-600 hover:bg-blue-50 border-t border-gray-200 transition-colors">
+                                {{ __('admin.view_all_messages') }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- User Dropdown -->
+                    <div class="relative" x-data="{ dropdownOpen: false }">
                         <button @click="dropdownOpen = !dropdownOpen" type="button" class="flex text-sm bg-gray-200 rounded-full focus:ring-4 focus:ring-gray-300">
                             <span class="sr-only">{{ __('admin.open_user_menu') }}</span>
                             <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
@@ -65,7 +147,11 @@
                             </div>
                         </button>
                         <!-- Dropdown menu -->
-                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-cloak class="absolute left-0 top-14 z-50 my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow">
+                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-cloak 
+                            x-transition:enter="transition ease-out duration-200"
+                            x-transition:enter-start="opacity-0 transform scale-95"
+                            x-transition:enter-end="opacity-100 transform scale-100"
+                            class="absolute {{ app()->getLocale() == 'ar' ? 'left-0' : 'right-0' }} top-12 z-[100] w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-xl shadow-lg border border-gray-200">
                             <div class="px-4 py-3">
                                 <p class="text-sm text-gray-900">{{ Auth::user()->name }}</p>
                                 <p class="text-sm font-medium text-gray-900 truncate">{{ Auth::user()->email }}</p>
@@ -138,7 +224,7 @@
 
                 <!-- Messages -->
                 <li>
-                    <a href="{{ route('admin.messages') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.messages') ? 'bg-blue-50 text-blue-700' : '' }}">
+                    <a href="{{ route('admin.messages.index') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.messages.*') ? 'bg-blue-50 text-blue-700' : '' }}">
                         <i data-lucide="mail" class="w-5 h-5"></i>
                         <span class="mr-3">{{ __('admin.messages') }}</span>
                     </a>
