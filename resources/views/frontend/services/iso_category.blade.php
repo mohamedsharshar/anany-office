@@ -53,7 +53,56 @@
         .bg-guilloche { background-image: url('https://www.transparenttextures.com/patterns/bank-note.png'); }
         .border-gradient { background: linear-gradient(45deg, #AA8C2C 0%, #F0DEAA 25%, #D4AF37 50%, #F0DEAA 75%, #AA8C2C 100%); }
         
-
+        /* Certificate Protection Styles */
+        .certificate-protected {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            pointer-events: auto;
+        }
+        
+        .certificate-protected * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .certificate-protected img {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
+        }
+        
+        /* Blur effect when window loses focus */
+        .certificate-blur {
+            filter: blur(20px) !important;
+            transition: filter 0.3s ease;
+        }
+        
+        /* Dynamic watermark overlay */
+        .watermark-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+            opacity: 0.15;
+        }
+        
+        .watermark-text {
+            position: absolute;
+            font-size: 14px;
+            font-weight: bold;
+            color: #D4AF37;
+            white-space: nowrap;
+            transform: rotate(-30deg);
+        }
         
         @media (max-width: 1200px) {
             .certificate-container { width: 100%; height: auto; min-height: 600px; }
@@ -222,8 +271,10 @@
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
 
-                    <!-- Full Certificate - A4 Landscape -->
-                    <div class="certificate-container bg-white shadow-2xl relative text-secondary-900 overflow-hidden" dir="ltr">
+                    <!-- Full Certificate - A4 Landscape (Protected) -->
+                    <div class="certificate-container certificate-protected bg-white shadow-2xl relative text-secondary-900 overflow-hidden" dir="ltr" id="certificateContent" oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
+                        <!-- Dynamic Watermark Overlay -->
+                        <div class="watermark-overlay" id="watermarkOverlay"></div>
                         <!-- Background Pattern/Watermark -->
                         <div class="absolute inset-0 bg-guilloche opacity-20 pointer-events-none"></div>
                         
@@ -396,6 +447,138 @@
                 closeCertificateModal();
             }
         });
+
+        // ============================================
+        // CERTIFICATE PROTECTION SYSTEM
+        // ============================================
+        
+        // Generate dynamic watermark
+        function generateWatermark() {
+            const overlay = document.getElementById('watermarkOverlay');
+            if (!overlay) return;
+            
+            overlay.innerHTML = '';
+            const timestamp = new Date().toLocaleString();
+            const userInfo = 'Protected Certificate - ' + timestamp;
+            
+            // Create grid of watermarks
+            for (let i = 0; i < 8; i++) {
+                for (let j = 0; j < 6; j++) {
+                    const watermark = document.createElement('div');
+                    watermark.className = 'watermark-text';
+                    watermark.textContent = userInfo;
+                    watermark.style.left = (i * 200 - 50) + 'px';
+                    watermark.style.top = (j * 100 + 20) + 'px';
+                    overlay.appendChild(watermark);
+                }
+            }
+        }
+
+        // Prevent keyboard shortcuts for screenshots
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('certificateModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                // Block Print Screen
+                if (e.key === 'PrintScreen') {
+                    e.preventDefault();
+                    alert('{{ app()->getLocale() == "ar" ? "عذراً، لا يمكن التقاط صورة للشهادة" : "Sorry, screenshots are not allowed" }}');
+                    return false;
+                }
+                // Block Ctrl+P (Print)
+                if (e.ctrlKey && e.key === 'p') {
+                    e.preventDefault();
+                    alert('{{ app()->getLocale() == "ar" ? "عذراً، لا يمكن طباعة الشهادة" : "Sorry, printing is not allowed" }}');
+                    return false;
+                }
+                // Block Ctrl+S (Save)
+                if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    return false;
+                }
+                // Block Ctrl+Shift+S (Save As)
+                if (e.ctrlKey && e.shiftKey && e.key === 's') {
+                    e.preventDefault();
+                    return false;
+                }
+                // Block Ctrl+C (Copy)
+                if (e.ctrlKey && e.key === 'c') {
+                    e.preventDefault();
+                    return false;
+                }
+                // Block Windows + Shift + S (Windows Snipping Tool)
+                if (e.metaKey && e.shiftKey && e.key === 's') {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+
+        // Blur certificate when window loses focus (to prevent external screenshot tools)
+        let blurTimeout;
+        window.addEventListener('blur', function() {
+            const cert = document.getElementById('certificateContent');
+            if (cert) {
+                cert.classList.add('certificate-blur');
+            }
+        });
+
+        window.addEventListener('focus', function() {
+            const cert = document.getElementById('certificateContent');
+            if (cert) {
+                // Small delay before removing blur
+                clearTimeout(blurTimeout);
+                blurTimeout = setTimeout(() => {
+                    cert.classList.remove('certificate-blur');
+                }, 500);
+            }
+        });
+
+        // Prevent right-click context menu on certificate
+        document.addEventListener('contextmenu', function(e) {
+            const modal = document.getElementById('certificateModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                if (e.target.closest('.certificate-container')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+
+        // Detect DevTools opening (basic detection)
+        let devToolsOpen = false;
+        const threshold = 160;
+        
+        setInterval(function() {
+            const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+            const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+            
+            if (widthThreshold || heightThreshold) {
+                if (!devToolsOpen) {
+                    devToolsOpen = true;
+                    const cert = document.getElementById('certificateContent');
+                    if (cert) {
+                        cert.classList.add('certificate-blur');
+                    }
+                }
+            } else {
+                if (devToolsOpen) {
+                    devToolsOpen = false;
+                    const cert = document.getElementById('certificateContent');
+                    if (cert) {
+                        cert.classList.remove('certificate-blur');
+                    }
+                }
+            }
+        }, 500);
+
+        // Update watermark when modal opens
+        const originalOpenModal = openCertificateModal;
+        openCertificateModal = function(standard, category) {
+            originalOpenModal(standard, category);
+            generateWatermark();
+            // Regenerate watermark every 30 seconds
+            setInterval(generateWatermark, 30000);
+        };
     </script>
 </body>
 </html>

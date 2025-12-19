@@ -14,10 +14,11 @@
 @endsection
 
 @section('content')
+<div x-data="usersPage()">
     <!-- Filters -->
     <div class="bg-white rounded-lg shadow-md p-4 mb-6">
-        <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-col md:flex-row gap-4">
-            <div class="flex-1">
+        <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-col md:flex-row gap-4 items-center">
+            <div class="flex-1 w-full">
                 <input type="text" name="search" value="{{ request('search') }}" 
                     placeholder="{{ __('admin.search_users') }}" 
                     class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -40,12 +41,14 @@
                 </select>
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors">
+                <button type="submit" class="p-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors flex items-center justify-center">
                     <i data-lucide="search" class="w-4 h-4"></i>
                 </button>
-                <a href="{{ route('admin.users.index') }}" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors">
+                @if(request('search') || request('role') || request('status'))
+                <a href="{{ route('admin.users.index') }}" class="p-2.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors flex items-center justify-center">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </a>
+                @endif
             </div>
         </form>
     </div>
@@ -163,14 +166,12 @@
                                     <i data-lucide="edit" class="w-4 h-4"></i>
                                 </a>
                                 @if($user->id !== auth()->id())
-                                <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline" 
-                                    onsubmit="return confirm('{{ __('admin.confirm_delete_user') }}')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900 p-1" title="{{ __('admin.delete') }}">
-                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                    </button>
-                                </form>
+                                <button type="button" 
+                                    @click="openDeleteModal({{ $user->id }}, '{{ $user->name }}')"
+                                    class="text-red-600 hover:text-red-900 p-1" 
+                                    title="{{ __('admin.delete') }}">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
                                 @endif
                             </div>
                         </td>
@@ -195,39 +196,114 @@
         @endif
     </div>
 
-    @push('scripts')
-    <script>
-        function toggleUserActive(userId) {
-            fetch(`{{ url('admin/users') }}/${userId}/toggle-active`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    const btn = document.getElementById(`status-btn-${userId}`);
-                    const text = document.getElementById(`status-text-${userId}`);
-                    
-                    if (data.is_active) {
-                        btn.classList.remove('bg-red-100', 'text-red-800', 'hover:bg-red-200');
-                        btn.classList.add('bg-green-100', 'text-green-800', 'hover:bg-green-200');
-                        text.textContent = '{{ __('admin.active') }}';
-                    } else {
-                        btn.classList.remove('bg-green-100', 'text-green-800', 'hover:bg-green-200');
-                        btn.classList.add('bg-red-100', 'text-red-800', 'hover:bg-red-200');
-                        text.textContent = '{{ __('admin.inactive') }}';
-                    }
-                } else {
-                    alert(data.message);
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-            });
+    <!-- Delete Confirmation Modal -->
+    <div x-show="showDeleteModal" x-cloak 
+        class="fixed inset-0 z-[200] overflow-y-auto"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+            <div class="fixed inset-0 bg-gray-900/60 transition-opacity" @click="showDeleteModal = false"></div>
+            
+            <div x-show="showDeleteModal"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-90"
+                x-transition:enter-end="opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-90"
+                class="relative inline-block w-full max-w-md p-6 my-8 text-{{ app()->getLocale() == 'ar' ? 'right' : 'left' }} align-middle bg-white rounded-2xl shadow-2xl transform">
+                
+                <!-- Icon -->
+                <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-red-100">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                
+                <!-- Title -->
+                <h3 class="text-xl font-bold text-gray-900 text-center mb-2">{{ __('admin.delete_user') }}</h3>
+                
+                <!-- Message -->
+                <p class="text-gray-600 text-center mb-2">{{ __('admin.confirm_delete_user') }}</p>
+                <p class="text-gray-800 font-semibold text-center mb-6" x-text="deleteUserName"></p>
+                
+                <!-- Buttons -->
+                <div class="flex items-center justify-center gap-3">
+                    <button @click="showDeleteModal = false" 
+                        class="px-5 py-2.5 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl font-medium transition-colors">
+                        {{ __('admin.cancel') }}
+                    </button>
+                    <form :action="`{{ url('admin/users') }}/${deleteUserId}`" method="POST" class="inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" 
+                            class="px-5 py-2.5 text-white bg-red-600 hover:bg-red-700 rounded-xl font-medium transition-colors">
+                            {{ __('admin.delete') }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+    function usersPage() {
+        return {
+            showDeleteModal: false,
+            deleteUserId: null,
+            deleteUserName: '',
+            
+            openDeleteModal(userId, userName) {
+                this.deleteUserId = userId;
+                this.deleteUserName = userName;
+                this.showDeleteModal = true;
+            }
         }
-    </script>
-    @endpush
+    }
+
+    function toggleUserActive(userId) {
+        fetch(`{{ url('admin/users') }}/${userId}/toggle-active`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const btn = document.getElementById(`status-btn-${userId}`);
+                const text = document.getElementById(`status-text-${userId}`);
+                
+                if (data.is_active) {
+                    btn.classList.remove('bg-red-100', 'text-red-800', 'hover:bg-red-200');
+                    btn.classList.add('bg-green-100', 'text-green-800', 'hover:bg-green-200');
+                    text.textContent = '{{ __('admin.active') }}';
+                } else {
+                    btn.classList.remove('bg-green-100', 'text-green-800', 'hover:bg-green-200');
+                    btn.classList.add('bg-red-100', 'text-red-800', 'hover:bg-red-200');
+                    text.textContent = '{{ __('admin.inactive') }}';
+                }
+                
+                if (window.adminApp) {
+                    window.adminApp.showToast(data.message, 'success');
+                }
+            } else {
+                if (window.adminApp) {
+                    window.adminApp.showToast(data.message, 'error');
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    }
+</script>
+@endpush
 @endsection

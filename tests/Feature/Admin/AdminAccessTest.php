@@ -1,0 +1,127 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use Tests\TestCase;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Spatie\Permission\Models\Role;
+
+class AdminAccessTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        
+        // Create admin role
+        Role::create(['name' => 'admin']);
+    }
+
+    public function test_guest_cannot_access_admin_dashboard(): void
+    {
+        $response = $this->get('/admin/dashboard');
+        
+        $response->assertRedirect('/login');
+    }
+
+    public function test_regular_user_cannot_access_admin_dashboard(): void
+    {
+        $user = User::factory()->create();
+        
+        $response = $this->actingAs($user)->get('/admin/dashboard');
+        
+        $response->assertStatus(403);
+    }
+
+    public function test_admin_can_access_dashboard(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/dashboard');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_users_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/users');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_services_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/services');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_industries_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/industries');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_achievements_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/achievements');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_knowledge_center_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/knowledge-center');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_faqs_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/faqs');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_messages_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/messages');
+        
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_can_access_settings_page(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+        
+        $response = $this->actingAs($admin)->get('/admin/settings');
+        
+        $response->assertStatus(200);
+    }
+}

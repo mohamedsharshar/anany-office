@@ -1,0 +1,62 @@
+@props([
+    'title' => null,
+    'description' => null,
+    'keywords' => null,
+    'image' => null,
+    'type' => 'website',
+    'url' => null,
+    'canonical' => null,
+    'noindex' => false,
+])
+
+@php
+    $siteName = app()->getLocale() == 'ar' ? 'مكتب عناني للمراجعة والاستشارات' : 'Anany Audit & Assurance Firm';
+    $defaultDescription = app()->getLocale() == 'ar' 
+        ? 'مكتب عناني للمراجعة والاستشارات - خدمات المراجعة والتدقيق والضرائب والاستشارات المالية والقانونية وفقاً للمعايير الدولية'
+        : 'Anany Audit & Assurance Firm - Professional audit, tax, financial advisory, and legal consulting services according to international standards';
+    
+    $pageTitle = $title ? $title . ' | ' . $siteName : $siteName;
+    $pageDescription = $description ?? $defaultDescription;
+    $pageUrl = $url ?? request()->url();
+    $pageCanonical = $canonical ?? $pageUrl;
+    $pageImage = $image ?? asset('images/og-image.jpg');
+    $pageKeywords = $keywords ?? (app()->getLocale() == 'ar' 
+        ? 'مراجعة, تدقيق, ضرائب, استشارات مالية, محاسبة, شركات, مصر, القاهرة'
+        : 'audit, assurance, tax, financial advisory, accounting, corporate, Egypt, Cairo');
+@endphp
+
+{{-- Basic Meta Tags --}}
+<meta name="description" content="{{ $pageDescription }}">
+<meta name="keywords" content="{{ $pageKeywords }}">
+<meta name="author" content="{{ $siteName }}">
+<meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow' }}">
+
+{{-- Canonical URL --}}
+<link rel="canonical" href="{{ $pageCanonical }}">
+
+{{-- Open Graph Meta Tags --}}
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $pageDescription }}">
+<meta property="og:type" content="{{ $type }}">
+<meta property="og:url" content="{{ $pageUrl }}">
+<meta property="og:image" content="{{ $pageImage }}">
+<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:locale" content="{{ app()->getLocale() == 'ar' ? 'ar_EG' : 'en_US' }}">
+<meta property="og:locale:alternate" content="{{ app()->getLocale() == 'ar' ? 'en_US' : 'ar_EG' }}">
+
+{{-- Twitter Card Meta Tags --}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $pageTitle }}">
+<meta name="twitter:description" content="{{ $pageDescription }}">
+<meta name="twitter:image" content="{{ $pageImage }}">
+
+{{-- Additional SEO Tags --}}
+<meta name="geo.region" content="EG-C">
+<meta name="geo.placename" content="Cairo">
+<meta name="geo.position" content="30.0444;31.2357">
+<meta name="ICBM" content="30.0444, 31.2357">
+
+{{-- Language Alternates --}}
+<link rel="alternate" hreflang="ar" href="{{ url('/ar' . request()->getPathInfo()) }}">
+<link rel="alternate" hreflang="en" href="{{ url('/en' . request()->getPathInfo()) }}">
+<link rel="alternate" hreflang="x-default" href="{{ url(request()->getPathInfo()) }}">

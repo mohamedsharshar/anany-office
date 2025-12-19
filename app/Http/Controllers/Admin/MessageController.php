@@ -15,6 +15,7 @@ class MessageController extends Controller
         $type = $request->get('type', 'all');
         $status = $request->get('status', 'all');
         $search = $request->get('search');
+        $perPage = 15;
 
         // Get all messages
         $contacts = ContactSubmission::query();
@@ -83,6 +84,17 @@ class MessageController extends Controller
 
         // Sort by created_at desc
         $messages = $messages->sortByDesc('created_at')->values();
+
+        // Manual pagination for collection
+        $page = $request->get('page', 1);
+        $total = $messages->count();
+        $messages = new \Illuminate\Pagination\LengthAwarePaginator(
+            $messages->forPage($page, $perPage),
+            $total,
+            $perPage,
+            $page,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
 
         // Stats
         $stats = [

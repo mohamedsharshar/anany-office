@@ -1,2 +1,27 @@
+# Robots.txt for Anany Audit & Assurance Firm
+# https://anany-office.com
+
 User-agent: *
-Disallow:
+Allow: /
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /email/
+Disallow: /storage/
+
+# Allow CSS and JS
+Allow: /build/
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap location
+Sitemap: https://anany-office.com/sitemap.xml
+
+# Crawl delay (optional - be nice to servers)
+Crawl-delay: 10

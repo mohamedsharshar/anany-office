@@ -80,28 +80,6 @@
             </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                <i data-lucide="zap" class="w-5 h-5 {{ app()->getLocale() == 'ar' ? 'ml-2' : 'mr-2' }} text-blue-600"></i>
-                {{ __('admin.quick_actions') }}
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <a href="{{ route('register') }}" class="flex items-center p-4 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
-                    <i data-lucide="user-plus" class="w-6 h-6 {{ app()->getLocale() == 'ar' ? 'ml-3' : 'mr-3' }} text-blue-600"></i>
-                    <span class="text-gray-700 font-medium">{{ __('admin.add_new_user') }}</span>
-                </a>
-                <a href="#" class="flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
-                    <i data-lucide="file-text" class="w-6 h-6 {{ app()->getLocale() == 'ar' ? 'ml-3' : 'mr-3' }} text-green-600"></i>
-                    <span class="text-gray-700 font-medium">{{ __('admin.create_report') }}</span>
-                </a>
-                <a href="{{ route('profile.edit') }}" class="flex items-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors">
-                    <i data-lucide="settings" class="w-6 h-6 {{ app()->getLocale() == 'ar' ? 'ml-3' : 'mr-3' }} text-purple-600"></i>
-                    <span class="text-gray-700 font-medium">{{ __('admin.system_settings') }}</span>
-                </a>
-            </div>
-        </div>
-
         <!-- Recent Activity -->
         <div class="bg-white rounded-lg shadow-md p-6">
             <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">

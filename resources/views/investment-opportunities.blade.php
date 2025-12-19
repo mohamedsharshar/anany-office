@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('investment.title') }} - {{ __('app.name') }}</title>
+    <title>{{ __('investment.title') }} - {{ __('nav.app_name') }}</title>
+
+    {{-- SEO Meta Tags --}}
+    <x-seo-meta :title="__('investment.title')" :description="__('investment.hero_description')"
+        :url="route('investments')" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>

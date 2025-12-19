@@ -1,7 +1,11 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+
+// Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('home');
 
@@ -71,9 +75,23 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/messages/unread-count', [\App\Http\Controllers\Admin\MessageController::class, 'getUnreadCount'])->name('messages.unread-count');
     Route::get('/messages/latest', [\App\Http\Controllers\Admin\MessageController::class, 'getLatestMessages'])->name('messages.latest');
 
-    Route::get('/settings', function () {
-        return view('admin.settings');
-    })->name('settings');
+    // Settings
+    Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings');
+    Route::post('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+
+    // Reports
+    Route::get('/reports', function () {
+        return view('admin.reports.index');
+    })->name('reports.index');
+
+    // Industries Management
+    Route::resource('industries', \App\Http\Controllers\Admin\IndustryController::class);
+    Route::post('/industries/{industry}/toggle-active', [\App\Http\Controllers\Admin\IndustryController::class, 'toggleActive'])->name('industries.toggle-active');
+
+    // Achievements Management
+    Route::resource('achievements', \App\Http\Controllers\Admin\AchievementController::class);
+    Route::post('/achievements/{achievement}/toggle-publish', [\App\Http\Controllers\Admin\AchievementController::class, 'togglePublish'])->name('achievements.toggle-publish');
+    Route::post('/achievements/{achievement}/toggle-featured', [\App\Http\Controllers\Admin\AchievementController::class, 'toggleFeatured'])->name('achievements.toggle-featured');
 
     // Knowledge Center Management
     Route::resource('knowledge-center', \App\Http\Controllers\Admin\KnowledgeCenterController::class)->parameters([
@@ -82,6 +100,10 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::post('/knowledge-center/{article}/toggle-publish', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'togglePublish'])->name('knowledge-center.toggle-publish');
     Route::post('/knowledge-center/{article}/toggle-featured', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'toggleFeatured'])->name('knowledge-center.toggle-featured');
     Route::post('/knowledge-center/{article}/delete-file', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'deleteFile'])->name('knowledge-center.delete-file');
+
+    // FAQs Management
+    Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class);
+    Route::post('/faqs/{faq}/toggle-active', [\App\Http\Controllers\Admin\FaqController::class, 'toggleActive'])->name('faqs.toggle-active');
 });
 
 // Redirect old dashboard route to new admin dashboard

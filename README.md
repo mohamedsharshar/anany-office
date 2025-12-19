@@ -1,59 +1,177 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# مكتب عناني للتدقيق والمراجعة | Anany Audit & Assurance Office
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <strong>مؤسسة مهنية متكاملة للتدقيق والاستشارات المالية</strong>
 </p>
 
-## About Laravel
+<p align="center">
+  <a href="#الخدمات">الخدمات</a> •
+  <a href="#التقنيات">التقنيات</a> •
+  <a href="#التثبيت">التثبيت</a> •
+  <a href="#api">API</a>
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## نبذة عن المشروع
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+موقع إلكتروني متكامل لمكتب عناني للتدقيق والمراجعة، يقدم خدمات التدقيق، الضرائب، الاستشارات المالية، الامتثال، الحوكمة، التحكيم، ونظم الجودة وفقًا للمعايير الدولية للمراجعة (ISA) والمعايير المصرية.
 
-## Learning Laravel
+## الخدمات
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### الخدمات الرئيسية
+- **التدقيق والمراجعة** - مراجعة القوائم المالية، المراجعة الداخلية، فحص الضوابط
+- **الضرائب** - الإقرارات الضريبية، الفحص الضريبي، لجان الطعن، الفاتورة الإلكترونية
+- **تأسيس الشركات** - التأسيس، الدمج والاستحواذ، إعادة الهيكلة
+- **الاستشارات المالية** - دراسات الجدوى، التقييم المالي، التحليل المالي
+- **التحكيم والخدمات القانونية** - التحكيم التجاري، تسوية المنازعات
+- **الخدمات المتقدمة** - الحوكمة، إدارة المخاطر، التسعير التحويلي، IFRS
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### القطاعات المخدومة
+الصناعة • التجارة • الصحة • التعليم • التكنولوجيا • المقاولات • اللوجستيات • الشركات الناشئة
 
-## Laravel Sponsors
+## التقنيات
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Backend | Frontend | Database |
+|---------|----------|----------|
+| Laravel 12 | Alpine.js | SQLite/MySQL |
+| PHP 8.2+ | Tailwind CSS 3 | Meilisearch |
+| Sanctum | Vite 7 | Redis (optional) |
 
-### Premium Partners
+### الحزم الرئيسية
+- `spatie/laravel-permission` - إدارة الصلاحيات والأدوار
+- `spatie/laravel-translatable` - دعم تعدد اللغات (عربي/إنجليزي)
+- `laravel/scout` + `meilisearch` - البحث المتقدم
+- `intervention/image` - معالجة الصور
+- `laravel/socialite` - تسجيل الدخول الاجتماعي
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## التثبيت
 
-## Contributing
+### المتطلبات
+- PHP >= 8.2
+- Composer
+- Node.js >= 18
+- SQLite أو MySQL
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### خطوات التثبيت
 
-## Code of Conduct
+```bash
+# استنساخ المشروع
+git clone <repository-url>
+cd anany-office
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# تثبيت التبعيات
+composer install
+npm install
 
-## Security Vulnerabilities
+# إعداد البيئة
+cp .env.example .env
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# إعداد قاعدة البيانات
+php artisan migrate --seed
 
-## License
+# بناء الأصول
+npm run build
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# تشغيل السيرفر
+php artisan serve
+```
+
+### التشغيل للتطوير
+
+```bash
+composer dev
+```
+يشغل: السيرفر + Queue + Logs + Vite في نفس الوقت
+
+## API
+
+### Frontend API (بدون مصادقة)
+
+| Endpoint | الوصف |
+|----------|-------|
+| `GET /api/frontend/home` | جميع بيانات الصفحة الرئيسية |
+| `GET /api/frontend/home/hero` | قسم Hero |
+| `GET /api/frontend/home/about` | معلومات المكتب |
+| `GET /api/frontend/home/services` | الخدمات المميزة |
+| `GET /api/frontend/home/industries` | القطاعات |
+| `GET /api/frontend/home/achievements` | الإنجازات |
+| `GET /api/frontend/home/statistics` | الإحصائيات |
+
+### Admin API (تتطلب مصادقة Sanctum)
+
+```
+POST   /api/admin/login
+POST   /api/admin/logout
+GET    /api/admin/user
+
+# CRUD Resources
+/api/admin/services
+/api/admin/industries
+/api/admin/achievements
+/api/admin/articles
+/api/admin/faqs
+/api/admin/investment-opportunities
+/api/admin/team-members
+/api/admin/iso-standards
+/api/admin/settings
+```
+
+📖 للتفاصيل الكاملة راجع [API_DOCS.md](API_DOCS.md)
+
+## هيكل المشروع
+
+```
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Admin/          # لوحة التحكم
+│   │   ├── Api/            # API Controllers
+│   │   └── Frontend/       # الواجهة الأمامية
+│   ├── Models/             # النماذج (Service, Article, FAQ, etc.)
+│   ├── Services/           # Business Logic
+│   └── Repositories/       # Data Access Layer
+├── resources/
+│   └── views/              # Blade Templates
+├── routes/
+│   ├── web.php             # Web Routes
+│   └── api.php             # API Routes
+└── lang/                   # ملفات الترجمة (ar/en)
+```
+
+## الميزات
+
+- ✅ دعم اللغة العربية والإنجليزية (RTL/LTR)
+- ✅ لوحة تحكم إدارية كاملة
+- ✅ نظام صلاحيات متقدم
+- ✅ RESTful API
+- ✅ بحث متقدم مع Meilisearch
+- ✅ نظام رسائل وتواصل
+- ✅ إدارة المحتوى (مقالات، أسئلة شائعة، إنجازات)
+- ✅ نظام طلب عروض الأسعار
+- ✅ فرص استثمارية
+- ✅ مركز معرفي
+- ✅ تدريب ISO
+
+## الأوامر المفيدة
+
+```bash
+# تشغيل الاختبارات
+composer test
+
+# تنسيق الكود
+./vendor/bin/pint
+
+# مسح الكاش
+php artisan optimize:clear
+```
+
+## الترخيص
+
+هذا المشروع خاص بمكتب عناني للتدقيق والمراجعة.
+
+---
+
+<p align="center">
+  <sub>Built with ❤️ using Laravel</sub>
+</p>

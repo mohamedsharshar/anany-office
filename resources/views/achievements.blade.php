@@ -4,7 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('achievements.title') }} - {{ __('app.name') }}</title>
+    <title>{{ __('achievements.title') }} - {{ __('nav.app_name') }}</title>
+
+    {{-- SEO Meta Tags --}}
+    <x-seo-meta :title="__('achievements.title')" :description="__('achievements.hero_subtitle')"
+        :url="route('achievements')" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -82,7 +86,8 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white"
+        style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
                 alt="Achievements Background" class="w-full h-full object-cover opacity-15">
@@ -90,8 +95,12 @@
         </div>
 
         <!-- Decorative Elements -->
-        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+        <div
+            class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl">
+        </div>
+        <div
+            class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl">
+        </div>
 
         <div class="container mx-auto px-4 md:px-6 relative z-10 py-16">
             <div class="max-w-3xl mx-auto text-center">
@@ -103,18 +112,21 @@
                 </nav>
 
                 <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
                     <i data-lucide="trophy" class="w-4 h-4"></i>
                     <span>{{ __('achievements.success_stories') }}</span>
                 </div>
 
                 <!-- Title -->
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight reveal-on-scroll">
+                <h1
+                    class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight tracking-tight reveal-on-scroll">
                     {{ __('achievements.title') }}
                 </h1>
 
                 <!-- Description -->
-                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-2xl mx-auto reveal-on-scroll" style="transition-delay: 100ms;">
+                <p class="text-lg md:text-xl text-secondary-300 leading-relaxed max-w-2xl mx-auto reveal-on-scroll"
+                    style="transition-delay: 100ms;">
                     {{ __('achievements.hero_desc') }}
                 </p>
             </div>
@@ -123,7 +135,9 @@
         <!-- Wave Divider -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z"
+                    fill="#ffffff"></path>
             </svg>
         </div>
     </section>
@@ -134,22 +148,26 @@
             <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
                 <div class="text-center">
                     <div class="text-3xl md:text-4xl font-bold text-primary-600">+500</div>
-                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_projects') }}</div>
+                    <div class="text-secondary-600 text-sm uppercase tracking-wide">
+                        {{ __('achievements.stat_projects') }}</div>
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>
                 <div class="text-center">
                     <div class="text-3xl md:text-4xl font-bold text-primary-600">50M</div>
-                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_value') }}</div>
+                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_value') }}
+                    </div>
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>
                 <div class="text-center">
                     <div class="text-3xl md:text-4xl font-bold text-primary-600">98%</div>
-                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_clients') }}</div>
+                    <div class="text-secondary-600 text-sm uppercase tracking-wide">
+                        {{ __('achievements.stat_clients') }}</div>
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>
                 <div class="text-center">
                     <div class="text-3xl md:text-4xl font-bold text-primary-600">+20</div>
-                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_years') }}</div>
+                    <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_years') }}
+                    </div>
                 </div>
             </div>
         </div>
@@ -439,22 +457,29 @@
 
     <!-- Footer CTA -->
     <section id="contact" class="py-20 bg-primary-900 relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
-        
+        <div
+            class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10">
+        </div>
+
         <!-- Decorative Elements -->
-        <div class="absolute top-10 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-64 h-64 bg-primary-500/20 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-10' : 'left-10' }} w-48 h-48 bg-primary-400/20 rounded-full blur-3xl"></div>
-        
+        <div
+            class="absolute top-10 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-64 h-64 bg-primary-500/20 rounded-full blur-3xl">
+        </div>
+        <div
+            class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-10' : 'left-10' }} w-48 h-48 bg-primary-400/20 rounded-full blur-3xl">
+        </div>
+
         <div class="container mx-auto px-6 relative z-10 reveal-on-scroll">
             <div class="max-w-3xl mx-auto text-center">
                 <!-- Icon -->
-                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8 backdrop-blur-sm border border-white/20">
+                <div
+                    class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-8 backdrop-blur-sm border border-white/20">
                     <i data-lucide="rocket" class="w-10 h-10 text-primary-300"></i>
                 </div>
-                
+
                 <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">{{ __('achievements.cta_title') }}</h2>
                 <p class="text-primary-200 text-lg mb-10 max-w-xl mx-auto">{{ __('achievements.cta_desc') }}</p>
-                
+
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <a href="{{ route('contact') }}"
                         class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary-900 font-bold rounded-sm hover:bg-primary-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">

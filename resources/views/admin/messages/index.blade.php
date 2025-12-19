@@ -9,7 +9,7 @@
             <p class="text-gray-500 text-sm mt-1">{{ __('admin.manage_messages_desc') }}</p>
         </div>
         <div class="flex items-center gap-2">
-            <button onclick="markAllAsRead()" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2 transition-colors">
+            <button onclick="markAllAsRead(this)" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center gap-2 transition-colors">
                 <i data-lucide="check-check" class="w-4 h-4"></i>
                 {{ __('admin.mark_all_read') }}
             </button>
@@ -193,7 +193,7 @@
                     <div class="flex-shrink-0 flex flex-col items-end gap-2">
                         <span class="text-xs text-gray-400">{{ $message->created_at->diffForHumans() }}</span>
                         <div class="flex items-center gap-1">
-                            <button onclick="toggleRead('{{ $message->message_type }}', {{ $message->id }})" 
+                            <button onclick="toggleRead('{{ $message->message_type }}', {{ $message->id }}, this)" 
                                 class="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                                 title="{{ $message->is_read ? __('admin.mark_unread') : __('admin.mark_read') }}">
                                 <i data-lucide="{{ $message->is_read ? 'mail' : 'mail-open' }}" class="w-5 h-5"></i>
@@ -231,6 +231,12 @@
         @endif
     </div>
 
+    @if($messages->hasPages())
+    <div class="mt-6">
+        {{ $messages->withQueryString()->links() }}
+    </div>
+    @endif
+
     @push('scripts')
     <script>
         // Helper to show toast
@@ -240,8 +246,7 @@
             }
         }
         
-        async function toggleRead(type, id) {
-            const btn = event.currentTarget;
+        async function toggleRead(type, id, btn) {
             btn.disabled = true;
             
             try {
@@ -273,14 +278,12 @@
                     showToast(data.message);
                 }
             } catch (e) {
-                console.error(e);
-                showToast('{{ __("admin.error") }}', 'error');
+                console.error('Toggle read error:', e);
             }
             btn.disabled = false;
         }
 
-        async function markAllAsRead() {
-            const btn = event.currentTarget;
+        async function markAllAsRead(btn) {
             const originalHTML = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>';
@@ -313,8 +316,7 @@
                     showToast('{{ __("admin.all_marked_read") }}');
                 }
             } catch (e) {
-                console.error(e);
-                showToast('{{ __("admin.error") }}', 'error');
+                console.error('Mark all read error:', e);
             }
             btn.disabled = false;
             btn.innerHTML = originalHTML;

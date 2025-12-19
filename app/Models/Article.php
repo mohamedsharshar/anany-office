@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory; // Added
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Article extends Model
 {
+    use HasFactory; // Added
     protected $fillable = [
         'title_ar',
         'title_en',
@@ -42,7 +44,7 @@ class Article extends Model
     protected static function boot()
     {
         parent::boot();
-        
+
         static::creating(function ($article) {
             if (empty($article->slug)) {
                 $article->slug = Str::slug($article->title_en ?: $article->title_ar) . '-' . uniqid();

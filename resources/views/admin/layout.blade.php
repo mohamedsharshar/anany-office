@@ -188,8 +188,12 @@
                         ['route' => 'admin.dashboard', 'icon' => 'layout-dashboard', 'label' => __('admin.dashboard'), 'match' => 'admin.dashboard'],
                         ['route' => 'admin.users.index', 'icon' => 'users', 'label' => __('admin.user_management'), 'match' => 'admin.users.*'],
                         ['route' => 'admin.services.index', 'icon' => 'briefcase', 'label' => __('admin.services'), 'match' => 'admin.services.*'],
+                        ['route' => 'admin.industries.index', 'icon' => 'building-2', 'label' => __('admin.industries'), 'match' => 'admin.industries.*'],
+                        ['route' => 'admin.achievements.index', 'icon' => 'trophy', 'label' => __('admin.achievements'), 'match' => 'admin.achievements.*'],
                         ['route' => 'admin.knowledge-center.index', 'icon' => 'book-open', 'label' => __('admin.knowledge_center'), 'match' => 'admin.knowledge-center.*'],
+                        ['route' => 'admin.faqs.index', 'icon' => 'help-circle', 'label' => __('admin.faqs'), 'match' => 'admin.faqs.*'],
                         ['route' => 'admin.messages.index', 'icon' => 'mail', 'label' => __('admin.messages'), 'match' => 'admin.messages.*'],
+                        ['route' => 'admin.reports.index', 'icon' => 'file-bar-chart', 'label' => __('admin.reports'), 'match' => 'admin.reports.*'],
                         ['route' => 'admin.settings', 'icon' => 'settings', 'label' => __('admin.settings'), 'match' => 'admin.settings'],
                     ];
                 @endphp
@@ -300,12 +304,10 @@
                     window.adminApp = this;
                     
                     // Initial fetch
-                    this.fetchNotifications();
+                    this.fetchUnreadCount();
                     
-                    // Refresh every 60 seconds
-                    setInterval(() => {
-                        if (!this.notifOpen) this.fetchNotifications();
-                    }, 60000);
+                    // Real-time polling - check every 10 seconds for new messages
+                    this.startPolling();
                     
                     // Initialize icons
                     this.$nextTick(() => {
@@ -313,8 +315,35 @@
                     });
                 },
                 
+                startPolling() {
+                    // Poll for unread count every 10 seconds
+                    setInterval(() => {
+                        this.fetchUnreadCount();
+                    }, 10000);
+                },
+                
+                async fetchUnreadCount() {
+                    try {
+                        const res = await fetch('{{ route('admin.messages.unread-count') }}', {
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        const data = await res.json();
+                        const newCount = data.count || 0;
+                        
+                        // Show notification if count increased
+                        if (newCount > this.unreadCount && this.unreadCount > 0) {
+                            this.showToast('{{ __("admin.new_message_received") }}', 'success');
+                        }
+                        
+                        this.unreadCount = newCount;
+                    } catch (e) {
+                        console.error('Unread count fetch error:', e);
+                    }
+                },
+                
                 async fetchNotifications() {
                     if (this.loading) return;
+                    this.loading = true;
                     try {
                         const res = await fetch('{{ route('admin.messages.latest') }}', {
                             headers: { 'Accept': 'application/json' }
@@ -325,6 +354,7 @@
                     } catch (e) {
                         console.error('Notification fetch error:', e);
                     }
+                    this.loading = false;
                 },
                 
                 async markAllRead() {

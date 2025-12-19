@@ -6,13 +6,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('contact.title') }} - {{ __('nav.app_name') }}</title>
 
+    {{-- SEO Meta Tags --}}
+    <x-seo-meta :title="__('contact.title')" :description="__('contact.hero_subtitle')" :url="route('contact')" />
+
+    {{-- Structured Data (ContactPage) --}}
+    <x-structured-data :data="[
+        '@type' => 'ContactPage',
+        'mainEntity' => [
+            '@type' => 'Organization',
+            'name' => app()->getLocale() == 'ar' ? 'مكتب عناني' : 'Anani Office',
+            'telephone' => ['+20 100 609 6603', '+20 110 398 0004'],
+            'email' => 'info@anany-office.com',
+            'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'telephone' => '+20 100 609 6603',
+                'contactType' => 'customer service',
+                'areaServed' => 'EG',
+                'availableLanguage' => ['Arabic', 'English']
+            ]
+        ]
+    ]" />
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -43,11 +66,28 @@
     </script>
 
     <style>
-        html { scroll-behavior: smooth; }
-        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
-        .reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
-        .form-input:focus { box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); }
-        .hero-gradient { background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%); }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);
+        }
     </style>
 </head>
 
@@ -64,8 +104,12 @@
         </div>
 
         <!-- Decorative Elements -->
-        <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
+        <div
+            class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl">
+        </div>
+        <div
+            class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl">
+        </div>
 
         <div class="container mx-auto px-4 md:px-6 relative z-10 py-16">
             <div class="max-w-3xl mx-auto text-center">
@@ -77,7 +121,8 @@
                 </nav>
 
                 <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
                     <i data-lucide="headphones" class="w-4 h-4"></i>
                     <span>{{ app()->getLocale() == 'ar' ? 'نحن هنا لمساعدتك' : 'We are here to help' }}</span>
                 </div>
@@ -97,7 +142,9 @@
         <!-- Wave Divider -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#f8fafc"></path>
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z"
+                    fill="#f8fafc"></path>
             </svg>
         </div>
     </section>
@@ -106,26 +153,29 @@
     <section class="py-16 md:py-20 bg-secondary-50">
         <div class="container mx-auto px-4 md:px-6">
             <div class="grid lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-                
+
                 <!-- Contact Info Sidebar -->
                 <div class="lg:col-span-1 space-y-6 reveal-on-scroll">
                     <!-- Contact Cards -->
                     <div class="bg-white rounded-sm shadow-lg p-6 border-t-4 border-primary-600">
                         <h3 class="text-xl font-bold text-secondary-900 mb-6">{{ __('contact.get_in_touch') }}</h3>
-                        
+
                         <div class="space-y-6">
                             <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div
+                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="map-pin" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.address_label') }}</h4>
-                                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('contact.address') }}</p>
+                                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('contact.address') }}
+                                    </p>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div
+                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="phone" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
@@ -136,7 +186,8 @@
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div
+                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="mail" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
@@ -146,11 +197,13 @@
                             </div>
 
                             <div class="flex items-start gap-4">
-                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div
+                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="clock" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.working_hours_label') }}</h4>
+                                    <h4 class="font-bold text-secondary-900 mb-1">
+                                        {{ __('contact.working_hours_label') }}</h4>
                                     <p class="text-secondary-600 text-sm">{{ __('contact.working_hours') }}</p>
                                 </div>
                             </div>
@@ -159,18 +212,23 @@
 
                     <!-- Social Media -->
                     <div class="bg-secondary-900 rounded-sm shadow-lg p-6 text-white">
-                        <h3 class="text-lg font-bold mb-4">{{ app()->getLocale() == 'ar' ? 'تابعنا على' : 'Follow Us' }}</h3>
+                        <h3 class="text-lg font-bold mb-4">{{ app()->getLocale() == 'ar' ? 'تابعنا على' : 'Follow Us' }}
+                        </h3>
                         <div class="flex gap-3">
-                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#"
+                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="facebook" class="w-5 h-5"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#"
+                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="linkedin" class="w-5 h-5"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#"
+                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="twitter" class="w-5 h-5"></i>
                             </a>
-                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#"
+                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="instagram" class="w-5 h-5"></i>
                             </a>
                         </div>
@@ -183,7 +241,8 @@
                         <!-- Form Header -->
                         <div class="bg-gradient-to-r from-primary-600 to-primary-700 p-6 md:p-8">
                             <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 bg-white/20 backdrop-blur rounded-sm flex items-center justify-center">
+                                <div
+                                    class="w-14 h-14 bg-white/20 backdrop-blur rounded-sm flex items-center justify-center">
                                     <i data-lucide="mail" class="w-7 h-7 text-white"></i>
                                 </div>
                                 <div>
@@ -198,10 +257,12 @@
                             <div id="js-messages" class="hidden mb-6 rounded-sm p-4"></div>
 
                             @if(session('success'))
-                                <div class="bg-green-50 border border-green-200 text-green-700 px-5 py-4 rounded-sm mb-6 flex items-start gap-3">
+                                <div
+                                    class="bg-green-50 border border-green-200 text-green-700 px-5 py-4 rounded-sm mb-6 flex items-start gap-3">
                                     <i data-lucide="check-circle" class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5"></i>
                                     <div>
-                                        <strong class="font-bold block">{{ app()->getLocale() == 'ar' ? 'تم بنجاح!' : 'Success!' }}</strong>
+                                        <strong
+                                            class="font-bold block">{{ app()->getLocale() == 'ar' ? 'تم بنجاح!' : 'Success!' }}</strong>
                                         <span>{{ __('contact.success_message') }}</span>
                                     </div>
                                 </div>
@@ -217,14 +278,18 @@
                                 </div>
                             @endif
 
-                            <form id="contact-form" action="{{ route('contact.submit') }}" method="POST" class="space-y-6" data-auth="{{ auth()->check() ? 'true' : 'false' }}">
+                            <form id="contact-form" action="{{ route('contact.submit') }}" method="POST"
+                                class="space-y-6" data-auth="{{ auth()->check() ? 'true' : 'false' }}">
                                 @csrf
-                                
+
                                 <div class="grid md:grid-cols-2 gap-6">
                                     <div class="space-y-2">
-                                        <label class="block text-sm font-medium text-secondary-700">{{ __('contact.name_placeholder') }} <span class="text-red-500">*</span></label>
+                                        <label
+                                            class="block text-sm font-medium text-secondary-700">{{ __('contact.name_placeholder') }}
+                                            <span class="text-red-500">*</span></label>
                                         <div class="relative">
-                                            <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
+                                            <div
+                                                class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="user" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
                                             <input type="text" name="name" id="contact-name" value="{{ old('name') }}"
@@ -233,9 +298,12 @@
                                         </div>
                                     </div>
                                     <div class="space-y-2">
-                                        <label class="block text-sm font-medium text-secondary-700">{{ __('contact.phone_placeholder') }} <span class="text-red-500">*</span></label>
+                                        <label
+                                            class="block text-sm font-medium text-secondary-700">{{ __('contact.phone_placeholder') }}
+                                            <span class="text-red-500">*</span></label>
                                         <div class="relative">
-                                            <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
+                                            <div
+                                                class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="phone" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
                                             <input type="tel" name="phone" id="contact-phone" value="{{ old('phone') }}"
@@ -246,9 +314,12 @@
                                 </div>
 
                                 <div class="space-y-2">
-                                    <label class="block text-sm font-medium text-secondary-700">{{ __('contact.email_placeholder') }} <span class="text-red-500">*</span></label>
+                                    <label
+                                        class="block text-sm font-medium text-secondary-700">{{ __('contact.email_placeholder') }}
+                                        <span class="text-red-500">*</span></label>
                                     <div class="relative">
-                                        <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
+                                        <div
+                                            class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                             <i data-lucide="mail" class="w-5 h-5 text-secondary-400"></i>
                                         </div>
                                         <input type="email" name="email" id="contact-email" value="{{ old('email') }}"
@@ -259,9 +330,11 @@
 
                                 <div class="grid md:grid-cols-2 gap-6">
                                     <div class="space-y-2">
-                                        <label class="block text-sm font-medium text-secondary-700">{{ __('home.contact_form_service') }}</label>
+                                        <label
+                                            class="block text-sm font-medium text-secondary-700">{{ __('home.contact_form_service') }}</label>
                                         <div class="relative">
-                                            <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
+                                            <div
+                                                class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="briefcase" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
                                             <select name="service_interested_in"
@@ -272,15 +345,18 @@
                                                 <option value="legal" {{ old('service_interested_in') == 'legal' ? 'selected' : '' }}>{{ __('home.contact_service_legal') }}</option>
                                                 <option value="consulting" {{ old('service_interested_in') == 'consulting' ? 'selected' : '' }}>{{ __('nav.advisory') }}</option>
                                             </select>
-                                            <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'left-0 pl-4' : 'right-0 pr-4' }} flex items-center pointer-events-none">
+                                            <div
+                                                class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'left-0 pl-4' : 'right-0 pr-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="chevron-down" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="space-y-2">
-                                        <label class="block text-sm font-medium text-secondary-700">{{ __('contact.subject_placeholder') }}</label>
+                                        <label
+                                            class="block text-sm font-medium text-secondary-700">{{ __('contact.subject_placeholder') }}</label>
                                         <div class="relative">
-                                            <div class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
+                                            <div
+                                                class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
                                                 <i data-lucide="file-text" class="w-5 h-5 text-secondary-400"></i>
                                             </div>
                                             <input type="text" name="subject" value="{{ old('subject') }}"
@@ -291,7 +367,9 @@
                                 </div>
 
                                 <div class="space-y-2">
-                                    <label class="block text-sm font-medium text-secondary-700">{{ __('contact.message_placeholder') }} <span class="text-red-500">*</span></label>
+                                    <label
+                                        class="block text-sm font-medium text-secondary-700">{{ __('contact.message_placeholder') }}
+                                        <span class="text-red-500">*</span></label>
                                     <textarea rows="5" name="message" id="contact-message"
                                         class="form-input w-full px-4 py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all resize-none"
                                         placeholder="{{ __('contact.message_placeholder') }}">{{ old('message') }}</textarea>
@@ -374,7 +452,7 @@
         }
 
         // Form submission
-        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+        document.getElementById('contact-form').addEventListener('submit', async function (e) {
             e.preventDefault();
 
             const form = this;

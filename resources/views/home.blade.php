@@ -5,6 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('nav.app_name') }} - {{ __('home.hero_title_1') }}</title>
+    
+    {{-- SEO Meta Tags --}}
+    <x-seo-meta 
+        :title="__('home.hero_title_1')"
+        :description="__('home.hero_description')"
+    />
+    
+    {{-- Structured Data --}}
+    <x-structured-data />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
