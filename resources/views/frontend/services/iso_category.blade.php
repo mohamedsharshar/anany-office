@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('iso.categories.' . $slug) }} - {{ __('nav.app_name') }}</title>
+    <title>{{ __('iso.categories.' . $slug) }} - {{ __('app.name') }}</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -12,9 +12,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -26,37 +24,12 @@
                     fontFamily: {
                         sans: ['Cairo', 'sans-serif'],
                         serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Pinyon Script"', 'cursive'],
                     },
                     colors: {
-                        primary: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            800: '#075985',
-                            900: '#0c4a6e',
-                            950: '#082f49',
-                        },
-                        secondary: {
-                            50: '#f8fafc',
-                            100: '#f1f5f9',
-                            200: '#e2e8f0',
-                            300: '#cbd5e1',
-                            400: '#94a3b8',
-                            500: '#64748b',
-                            600: '#475569',
-                            700: '#334155',
-                            800: '#1e293b',
-                            900: '#0f172a',
-                            950: '#020617',
-                        }
-                    },
-                    backgroundImage: {
-                        'iso-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        primary: { 50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc', 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1', 800: '#075985', 900: '#0c4a6e', 950: '#082f49' },
+                        secondary: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        gold: { 100: '#F9F1D8', 200: '#F0DEAA', 300: '#E6CB7D', 400: '#D4AF37', 500: '#AA8C2C', 600: '#806921' }
                     }
                 }
             }
@@ -64,15 +37,26 @@
     </script>
 
     <style>
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease-out;
-        }
-
-        .reveal-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .reveal-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        
+        .certificate-card { background: linear-gradient(135deg, #fefefe 0%, #f0f9ff 100%); position: relative; overflow: hidden; }
+        .certificate-card::before { content: ''; position: absolute; inset: 8px; border: 2px solid #0ea5e9; pointer-events: none; }
+        .certificate-card::after { content: ''; position: absolute; inset: 12px; border: 1px dashed #0284c7; pointer-events: none; }
+        .certificate-pattern { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230ea5e9' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+        
+        /* Full Certificate Modal Styles */
+        .full-certificate { width: 100%; max-width: 1100px; min-height: 650px; position: relative; background: white; }
+        .full-certificate::before { content: ''; position: absolute; inset: 12px; border: 4px solid #0ea5e9; pointer-events: none; z-index: 1; }
+        .full-certificate::after { content: ''; position: absolute; inset: 20px; border: 2px dashed #0284c7; pointer-events: none; z-index: 1; }
+        
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; background: white; }
+            .no-print { display: none; }
+            .full-certificate { box-shadow: none; margin: 0; page-break-after: always; }
         }
     </style>
 </head>
@@ -82,138 +66,318 @@
     <x-navbar />
 
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
+    <section class="relative min-h-[50vh] flex items-center overflow-hidden pt-24 pb-16 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
-                alt="ISO Category Background" class="w-full h-full object-cover opacity-15">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="ISO Category Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
-
-        <!-- Decorative Elements -->
         <div class="absolute top-20 {{ app()->getLocale() == 'ar' ? 'left-10' : 'right-10' }} w-72 h-72 bg-primary-500/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-10 {{ app()->getLocale() == 'ar' ? 'right-20' : 'left-20' }} w-96 h-96 bg-primary-400/10 rounded-full blur-3xl"></div>
 
         <div class="container mx-auto px-4 md:px-6 relative z-10">
             <div class="max-w-4xl mx-auto text-center">
-                <!-- Breadcrumb -->
-                <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-8">
+                <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-6">
                     <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('nav.home') }}</a>
                     <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
                     <a href="{{ route('services.iso') }}" class="hover:text-white transition-colors">{{ __('iso.title') }}</a>
                     <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
                     <span class="text-white">{{ __('iso.categories.' . $slug) }}</span>
                 </nav>
-
-                <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-8 backdrop-blur-sm reveal-on-scroll">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm reveal-on-scroll">
                     <i data-lucide="{{ $data['icon'] }}" class="w-4 h-4"></i>
-                    <span>{{ __('iso.title') }}</span>
+                    <span>{{ app()->getLocale() == 'ar' ? 'شهادات معتمدة' : 'Certified Standards' }}</span>
                 </div>
-
-                <!-- Title -->
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-8 leading-tight tracking-tight reveal-on-scroll" style="transition-delay: 100ms;">
-                    {{ __('iso.categories.' . $slug) }}
-                </h1>
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 leading-tight tracking-tight reveal-on-scroll" style="transition-delay: 100ms;">{{ __('iso.categories.' . $slug) }}</h1>
+                <p class="text-lg text-secondary-300 max-w-2xl mx-auto reveal-on-scroll" style="transition-delay: 200ms;">{{ app()->getLocale() == 'ar' ? 'احصل على شهادات الأيزو المعتمدة دولياً مع برامج تدريبية متخصصة' : 'Get internationally accredited ISO certificates with specialized training programs' }}</p>
             </div>
         </div>
-
-        <!-- Wave Divider -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-12 md:h-16" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#ffffff"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C57.1,118.92,156.63,69.08,321.39,56.44Z" fill="#f8fafc"></path>
             </svg>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <div class="py-24 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="max-w-5xl mx-auto">
-                <!-- Standards Grid -->
-                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-secondary-100 reveal-on-scroll">
-                    <div class="flex items-center gap-4 mb-10 border-b border-secondary-100 pb-6">
-                        <div class="w-1.5 h-10 bg-primary-600 rounded-full"></div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-secondary-900">
-                            {{ __('iso.available_standards') }}
-                        </h2>
-                    </div>
+    <!-- Certificates Section -->
+    <section class="py-16 bg-secondary-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-12 reveal-on-scroll">
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 mb-2">{{ __('iso.available_standards') }}</h2>
+                <p class="text-secondary-600">{{ app()->getLocale() == 'ar' ? 'اختر الشهادة المناسبة لمؤسستك' : 'Choose the right certificate for your organization' }}</p>
+                <div class="w-24 h-1 bg-primary-500 mx-auto mt-4 rounded-full"></div>
+            </div>
 
-                    <div class="grid md:grid-cols-2 gap-6">
-                        @foreach($data['standards'] as $standard)
-                            <div
-                                class="flex items-start gap-4 p-6 rounded-2xl bg-secondary-50 hover:bg-white border border-transparent hover:border-primary-100 hover:shadow-lg transition-all duration-300 group">
-                                <div
-                                    class="bg-white text-primary-600 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
-                                    <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($data['standards'] as $index => $standard)
+                <div class="reveal-on-scroll" style="transition-delay: {{ $index * 100 }}ms;">
+                    <div class="certificate-wrapper group">
+                        <div class="certificate-card certificate-pattern rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 p-6 md:p-8 text-center relative">
+                            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-primary-500"></div>
+                            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-primary-500"></div>
+                            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-primary-500"></div>
+                            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-primary-500"></div>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-center mb-3">
+                                    <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                        <i data-lucide="award" class="w-6 h-6 text-primary-500"></i>
+                                    </div>
                                 </div>
-                                <div class="space-y-1">
-                                    <h3
-                                        class="font-bold text-secondary-900 text-lg group-hover:text-primary-700 transition-colors">
-                                        {{ $standard }}
-                                    </h3>
-                                    <p class="text-sm text-secondary-500 font-medium">{{ __('iso.standard_cert_desc') }}</p>
+                                <p class="font-serif text-xs text-primary-600 uppercase tracking-[0.2em]">Certificate</p>
+                                <h3 class="font-serif text-2xl font-bold text-primary-600 mt-1">{{ $standard }}</h3>
+                            </div>
+                            
+                            <div class="w-1/2 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto my-4"></div>
+                            
+                            <div class="space-y-3 mb-4">
+                                <p class="font-serif italic text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? 'شهادة معتمدة دولياً' : 'Internationally Accredited' }}</p>
+                                <div class="bg-primary-50 border border-primary-200 py-2 px-4 rounded inline-block">
+                                    <p class="text-xs text-primary-600 font-medium">{{ __('iso.categories.' . $slug) }}</p>
                                 </div>
                             </div>
-                        @endforeach
+                            
+                            <div class="flex justify-center mb-4">
+                                <div class="relative w-16 h-16">
+                                    <svg class="absolute w-full h-full text-primary-400 animate-spin-slow" viewBox="0 0 100 100" fill="currentColor">
+                                        <path d="M50 0 L53 10 L63 5 L61 16 L72 15 L66 25 L78 28 L69 36 L80 42 L69 48 L78 56 L66 59 L72 69 L61 68 L63 79 L53 74 L50 84 L47 74 L37 79 L39 68 L28 69 L34 59 L22 56 L31 48 L20 42 L31 36 L22 28 L34 25 L28 15 L39 16 L37 5 L47 10 Z"></path>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-11 h-11 bg-white rounded-full border-2 border-primary-500 flex flex-col items-center justify-center shadow-inner">
+                                            <span class="text-[0.4rem] font-bold uppercase text-primary-600">ISO</span>
+                                            <i data-lucide="check" class="w-3 h-3 text-primary-500"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-primary-200 space-y-2">
+                                <button onclick="openCertificateModal('{{ $standard }}', '{{ __('iso.categories.' . $slug) }}')" class="w-full inline-flex items-center justify-center gap-2 bg-secondary-100 hover:bg-secondary-200 text-secondary-700 px-4 py-2 rounded-lg font-medium text-sm transition-all">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                    {{ app()->getLocale() == 'ar' ? 'عرض الشهادة' : 'View Certificate' }}
+                                </button>
+                                <a href="{{ route('quote.request') }}?service={{ $standard }}" class="w-full inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium text-sm transition-all hover:shadow-lg">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    {{ __('iso.request_quote') }}
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
 
-                <!-- CTA Section -->
-                <div class="mt-16 reveal-on-scroll">
-                    <div
-                        class="relative bg-gradient-to-br from-primary-900 to-primary-800 rounded-3xl p-10 md:p-16 text-center text-white overflow-hidden shadow-2xl">
-                        <!-- Abstract Background -->
-                        <div class="absolute inset-0">
-                            <svg class="absolute w-full h-full opacity-10" viewBox="0 0 100 100"
-                                preserveAspectRatio="none">
-                                <path d="M0 0 L100 100 M100 0 L0 100" stroke="white" stroke-width="0.5" />
-                            </svg>
-                        </div>
-                        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16">
-                        </div>
-                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -ml-16 -mb-16">
-                        </div>
+    <!-- Benefits Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12 reveal-on-scroll">
+                    <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 mb-2">{{ app()->getLocale() == 'ar' ? 'لماذا تحصل على شهادة الأيزو؟' : 'Why Get ISO Certified?' }}</h2>
+                    <div class="w-24 h-1 bg-primary-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-secondary-50 rounded-xl p-6 text-center reveal-on-scroll hover:shadow-lg transition-all">
+                        <div class="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="globe" class="w-7 h-7 text-primary-600"></i></div>
+                        <h3 class="font-bold text-secondary-900 mb-2">{{ app()->getLocale() == 'ar' ? 'اعتراف دولي' : 'Global Recognition' }}</h3>
+                        <p class="text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? 'شهادات معترف بها في جميع أنحاء العالم' : 'Certificates recognized worldwide' }}</p>
+                    </div>
+                    <div class="bg-secondary-50 rounded-xl p-6 text-center reveal-on-scroll hover:shadow-lg transition-all" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="trending-up" class="w-7 h-7 text-primary-600"></i></div>
+                        <h3 class="font-bold text-secondary-900 mb-2">{{ app()->getLocale() == 'ar' ? 'تحسين الأداء' : 'Improved Performance' }}</h3>
+                        <p class="text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? 'رفع كفاءة العمليات والإنتاجية' : 'Enhanced operations and productivity' }}</p>
+                    </div>
+                    <div class="bg-secondary-50 rounded-xl p-6 text-center reveal-on-scroll hover:shadow-lg transition-all" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="shield-check" class="w-7 h-7 text-primary-600"></i></div>
+                        <h3 class="font-bold text-secondary-900 mb-2">{{ app()->getLocale() == 'ar' ? 'ثقة العملاء' : 'Customer Trust' }}</h3>
+                        <p class="text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? 'بناء الثقة مع العملاء والشركاء' : 'Build trust with clients and partners' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
-                            <div class="text-start space-y-3">
-                                <h2 class="text-2xl md:text-3xl font-bold font-serif">{{ __('iso.cta_title') }}</h2>
-                                <p class="text-primary-100 text-lg">{{ __('iso.cta_desc') }}</p>
+    <!-- CTA Section -->
+    <section class="py-16 bg-secondary-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center reveal-on-scroll">
+                <div class="w-16 h-16 bg-primary-500/20 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="rocket" class="w-8 h-8 text-primary-400"></i></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">{{ __('iso.cta_title') }}</h2>
+                <p class="text-secondary-300 mb-8">{{ __('iso.cta_desc') }}</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{{ route('quote.request') }}" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-lg hover:shadow-xl"><i data-lucide="file-text" class="w-5 h-5"></i>{{ __('iso.request_quote') }}</a>
+                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded-lg font-bold transition-all"><i data-lucide="phone" class="w-5 h-5"></i>{{ app()->getLocale() == 'ar' ? 'تواصل معنا' : 'Contact Us' }}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Certificate Modal -->
+    <div id="certificateModal" class="fixed inset-0 z-[100] hidden" aria-modal="true">
+        <div class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm transition-opacity" id="modalBackdrop" onclick="closeCertificateModal()"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-start justify-center p-4 pt-10 pb-20">
+                <div class="relative bg-gray-100 rounded-lg shadow-2xl max-w-6xl w-full p-4 md:p-6 transform transition-all" id="modalContent">
+                    <!-- Close Button -->
+                    <button onclick="closeCertificateModal()" class="absolute -top-3 -right-3 z-30 w-10 h-10 bg-red-500 hover:bg-red-600 rounded-full shadow-lg flex items-center justify-center text-white transition-all no-print">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    
+                    <!-- Print Button -->
+                    <button onclick="window.print()" class="absolute -top-3 -left-3 z-30 flex items-center gap-2 bg-secondary-900 text-white px-4 py-2 rounded-full font-medium text-sm hover:bg-secondary-800 transition-all shadow-lg no-print">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>{{ app()->getLocale() == 'ar' ? 'طباعة' : 'Print' }}</span>
+                    </button>
+
+                    <!-- Full Certificate -->
+                    <div class="full-certificate certificate-pattern mx-auto shadow-2xl overflow-visible rounded-sm" dir="ltr">
+                    <!-- Background Watermark -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+                        <svg width="400" height="400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99z"/></svg>
+                    </div>
+                    
+                    <!-- Corner Ornaments -->
+                    <div class="absolute top-4 left-4 w-12 h-12 border-t-4 border-l-4 border-primary-600 z-20"></div>
+                    <div class="absolute top-4 right-4 w-12 h-12 border-t-4 border-r-4 border-primary-600 z-20"></div>
+                    <div class="absolute bottom-4 left-4 w-12 h-12 border-b-4 border-l-4 border-primary-600 z-20"></div>
+                    <div class="absolute bottom-4 right-4 w-12 h-12 border-b-4 border-r-4 border-primary-600 z-20"></div>
+
+                    <!-- Content -->
+                    <div class="relative flex flex-col items-center justify-between p-6 md:p-10 text-center z-10">
+                        <!-- Header -->
+                        <div class="w-full mb-6">
+                            <div class="flex justify-between items-start w-full mb-4">
+                                <div class="text-primary-500"><i data-lucide="award" class="w-12 h-12"></i></div>
+                                <div class="text-xs font-sans text-gray-400 tracking-widest text-right">
+                                    CERTIFICATE NO.<br><span class="text-secondary-900 font-bold text-sm" id="certNumber">ISO-0000-2025</span>
+                                </div>
                             </div>
-                            <a href="{{ route('quote.request') }}"
-                                class="flex-shrink-0 inline-flex items-center gap-3 bg-white text-primary-700 px-8 py-4 rounded-xl font-bold hover:bg-primary-50 hover:text-primary-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
-                                {{ __('iso.request_quote') }}
-                                <i data-lucide="arrow-right" class="w-5 h-5 rtl:rotate-180"></i>
-                            </a>
+                            <h1 class="font-serif text-4xl md:text-5xl font-bold text-primary-600 uppercase tracking-widest mb-2">Certificate</h1>
+                            <p class="font-sans text-sm text-gray-500 tracking-[0.3em] uppercase">Of Registration</p>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="w-full space-y-5 mb-8">
+                            <p class="font-serif italic text-xl text-gray-600">This is to certify that the Management System of</p>
+                            <div class="relative py-3">
+                                <h2 class="font-serif text-3xl md:text-4xl font-bold text-secondary-900 px-8">{{ app()->getLocale() == 'ar' ? 'اسم الشركة' : 'Your Company Name' }}</h2>
+                                <div class="w-1/2 h-0.5 bg-gradient-to-r from-transparent via-primary-400 to-transparent mx-auto mt-3"></div>
+                            </div>
+                            <p class="font-sans text-sm text-gray-500 uppercase tracking-wider">Has been assessed and found to conform to the requirements of</p>
+                            <div class="bg-primary-100/50 border border-primary-200 py-4 px-10 rounded-lg inline-block mx-auto">
+                                <h3 class="font-sans text-2xl md:text-3xl font-bold text-primary-600" id="certStandard">ISO 9001:2015</h3>
+                                <p class="text-sm font-serif italic text-primary-600" id="certCategory">Quality Management System</p>
+                            </div>
+                            <div class="max-w-2xl mx-auto mt-4">
+                                <p class="text-xs text-gray-400 uppercase mb-2">Scope of Certification</p>
+                                <p class="font-serif text-base leading-relaxed text-gray-700">Provision of professional services including consulting, training, and implementation support for management systems.</p>
+                            </div>
+                        </div>
+
+                        <!-- Footer / Signatures -->
+                        <div class="w-full grid grid-cols-3 items-end gap-6 pt-6 border-t border-primary-200">
+                            <!-- Dates -->
+                            <div class="text-left space-y-2">
+                                <div class="flex flex-col text-sm border-b border-gray-200 pb-2">
+                                    <span class="text-gray-500 font-sans text-xs">Date of Issue:</span>
+                                    <span class="font-bold text-secondary-900">{{ date('d M, Y') }}</span>
+                                </div>
+                                <div class="flex flex-col text-sm border-b border-gray-200 pb-2">
+                                    <span class="text-gray-500 font-sans text-xs">Date of Expiry:</span>
+                                    <span class="font-bold text-secondary-900">{{ date('d M, Y', strtotime('+3 years')) }}</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Seal -->
+                            <div class="flex justify-center">
+                                <div class="relative w-28 h-28 flex items-center justify-center">
+                                    <svg class="absolute w-full h-full text-primary-400 animate-spin-slow" viewBox="0 0 100 100" fill="currentColor">
+                                        <path d="M50 0 L53 10 L63 5 L61 16 L72 15 L66 25 L78 28 L69 36 L80 42 L69 48 L78 56 L66 59 L72 69 L61 68 L63 79 L53 74 L50 84 L47 74 L37 79 L39 68 L28 69 L34 59 L22 56 L31 48 L20 42 L31 36 L22 28 L34 25 L28 15 L39 16 L37 5 L47 10 Z"></path>
+                                    </svg>
+                                    <div class="absolute w-20 h-20 bg-white rounded-full border-2 border-primary-500 flex flex-col items-center justify-center shadow-inner z-10">
+                                        <div class="text-[0.6rem] font-bold uppercase tracking-widest text-primary-600 mb-0.5">Certified</div>
+                                        <div class="font-serif font-bold text-2xl text-secondary-900">ISO</div>
+                                        <div class="text-[0.5rem] text-primary-600">Premium Quality</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Signature -->
+                            <div class="text-right">
+                                <div class="relative inline-block text-center min-w-[150px]">
+                                    <div class="font-script text-3xl text-blue-900 mb-[-8px] transform -rotate-6">Anany Office</div>
+                                    <div class="h-px bg-secondary-900 mt-3 mb-1"></div>
+                                    <p class="font-sans text-xs font-bold uppercase">Director General</p>
+                                    <p class="font-sans text-[10px] text-gray-500">Certification Authority</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom Note -->
+                        <div class="w-full mt-6 pt-4 border-t border-gray-200">
+                            <p class="text-[10px] text-gray-400 font-sans">This certificate remains the property of the issuing body and must be returned upon request. Verify at: www.anany-office.com/verify</p>
                         </div>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Footer Component -->
     <x-footer />
 
-    <!-- Scripts -->
     <script>
-        // Initialize Icons
         lucide.createIcons();
-
-        // Reveal on Scroll
+        
+        // Reveal on scroll
         function reveal() {
             var reveals = document.querySelectorAll(".reveal-on-scroll");
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-                if (elementTop < windowHeight - elementVisible) {
+                if (elementTop < windowHeight - 100) {
                     reveals[i].classList.add("visible");
                 }
             }
         }
         window.addEventListener("scroll", reveal);
-        reveal(); // Trigger once on load
+        reveal();
+
+        // Certificate Modal Functions
+        function openCertificateModal(standard, category) {
+            const modal = document.getElementById('certificateModal');
+            const certStandard = document.getElementById('certStandard');
+            const certCategory = document.getElementById('certCategory');
+            const certNumber = document.getElementById('certNumber');
+            
+            // Update certificate content
+            certStandard.textContent = standard;
+            certCategory.textContent = category;
+            certNumber.textContent = 'ISO-' + Math.floor(1000 + Math.random() * 9000) + '-2025';
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Reinitialize icons
+            lucide.createIcons();
+        }
+
+        function closeCertificateModal() {
+            const modal = document.getElementById('certificateModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCertificateModal();
+            }
+        });
     </script>
 </body>
-
 </html>

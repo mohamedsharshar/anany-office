@@ -21,6 +21,8 @@ Route::get('/industries', [\App\Http\Controllers\Frontend\IndustryController::cl
 Route::get('/achievements', [\App\Http\Controllers\Frontend\AchievementController::class, 'index'])->name('achievements');
 Route::get('/investments', [\App\Http\Controllers\Frontend\InvestmentController::class, 'index'])->name('investments');
 Route::get('/knowledge-center', [\App\Http\Controllers\Frontend\KnowledgeCenterController::class, 'index'])->name('knowledge-center');
+Route::get('/knowledge-center/{slug}', [\App\Http\Controllers\Frontend\KnowledgeCenterController::class, 'show'])->name('knowledge-center.show');
+Route::get('/knowledge-center/{slug}/download', [\App\Http\Controllers\Frontend\KnowledgeCenterController::class, 'download'])->name('knowledge-center.download');
 Route::get('/faq', [\App\Http\Controllers\Frontend\FaqController::class, 'index'])->name('faq');
 
 Route::get('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact');
@@ -81,6 +83,14 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/settings', function () {
         return view('admin.settings');
     })->name('settings');
+
+    // Knowledge Center Management
+    Route::resource('knowledge-center', \App\Http\Controllers\Admin\KnowledgeCenterController::class)->parameters([
+        'knowledge-center' => 'article'
+    ]);
+    Route::post('/knowledge-center/{article}/toggle-publish', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'togglePublish'])->name('knowledge-center.toggle-publish');
+    Route::post('/knowledge-center/{article}/toggle-featured', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'toggleFeatured'])->name('knowledge-center.toggle-featured');
+    Route::post('/knowledge-center/{article}/delete-file', [\App\Http\Controllers\Admin\KnowledgeCenterController::class, 'deleteFile'])->name('knowledge-center.delete-file');
 });
 
 // Redirect old dashboard route to new admin dashboard

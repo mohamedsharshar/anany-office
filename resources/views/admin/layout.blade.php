@@ -128,6 +128,14 @@
                     </a>
                 </li>
 
+                <!-- Knowledge Center -->
+                <li>
+                    <a href="{{ route('admin.knowledge-center.index') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.knowledge-center.*') ? 'bg-blue-50 text-blue-700' : '' }}">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                        <span class="mr-3">المركز المعرفي</span>
+                    </a>
+                </li>
+
                 <!-- Messages -->
                 <li>
                     <a href="{{ route('admin.messages') }}" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 {{ request()->routeIs('admin.messages') ? 'bg-blue-50 text-blue-700' : '' }}">
