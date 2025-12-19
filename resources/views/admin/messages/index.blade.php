@@ -1,5 +1,7 @@
 @extends('admin.layout')
 
+@section('title', __('admin.messages'))
+
 @section('header')
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
@@ -202,7 +204,9 @@
                                 <i data-lucide="eye" class="w-5 h-5"></i>
                             </a>
                             <form action="{{ route('admin.messages.destroy', ['type' => $message->message_type, 'id' => $message->id]) }}" method="POST" class="inline"
-                                onsubmit="return confirm('{{ __('admin.confirm_delete_message') }}')">
+                                data-confirm="{{ __('admin.confirm_delete_message') }}"
+                                data-confirm-title="{{ __('admin.delete_message') }}"
+                                data-confirm-btn="{{ __('admin.delete') }}">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
@@ -229,36 +233,92 @@
 
     @push('scripts')
     <script>
-        function toggleRead(type, id) {
-            fetch(`{{ url('admin/messages') }}/${type}/${id}/toggle-read`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
+        // Helper to show toast
+        function showToast(message, type = 'success') {
+            if (window.adminApp) {
+                window.adminApp.showToast(message, type);
+            }
+        }
+        
+        async function toggleRead(type, id) {
+            const btn = event.currentTarget;
+            btn.disabled = true;
+            
+            try {
+                const res = await fetch(`{{ url('admin/messages') }}/${type}/${id}/toggle-read`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                });
+                const data = await res.json();
+                
                 if (data.success) {
-                    location.reload();
+                    const row = btn.closest('.p-5');
+                    const icon = btn.querySelector('i');
+                    
+                    if (data.is_read) {
+                        row.classList.remove('bg-gradient-to-r', 'from-blue-50', 'to-indigo-50', 'border-r-4', 'border-blue-500', 'hover:from-blue-100', 'hover:to-indigo-100');
+                        row.classList.add('hover:bg-gray-50');
+                        icon.setAttribute('data-lucide', 'mail');
+                        row.querySelectorAll('.animate-pulse').forEach(el => el.remove());
+                        row.querySelectorAll('.bg-red-500.text-white').forEach(el => el.remove());
+                    } else {
+                        row.classList.add('bg-gradient-to-r', 'from-blue-50', 'to-indigo-50', 'border-r-4', 'border-blue-500', 'hover:from-blue-100', 'hover:to-indigo-100');
+                        row.classList.remove('hover:bg-gray-50');
+                        icon.setAttribute('data-lucide', 'mail-open');
+                    }
+                    lucide.createIcons();
+                    showToast(data.message);
                 }
-            });
+            } catch (e) {
+                console.error(e);
+                showToast('{{ __("admin.error") }}', 'error');
+            }
+            btn.disabled = false;
         }
 
-        function markAllAsRead() {
-            fetch('{{ route('admin.messages.mark-all-read') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
+        async function markAllAsRead() {
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>';
+            
+            try {
+                const res = await fetch('{{ route('admin.messages.mark-all-read') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                });
+                const data = await res.json();
+                
                 if (data.success) {
-                    location.reload();
+                    document.querySelectorAll('.p-5.bg-gradient-to-r').forEach(row => {
+                        row.classList.remove('bg-gradient-to-r', 'from-blue-50', 'to-indigo-50', 'border-r-4', 'border-blue-500', 'hover:from-blue-100', 'hover:to-indigo-100');
+                        row.classList.add('hover:bg-gray-50');
+                        row.querySelectorAll('.animate-pulse').forEach(el => el.remove());
+                        row.querySelectorAll('.bg-red-500.text-white').forEach(el => el.remove());
+                    });
+                    document.querySelectorAll('[data-lucide="mail-open"]').forEach(icon => {
+                        icon.setAttribute('data-lucide', 'mail');
+                    });
+                    lucide.createIcons();
+                    
+                    const unreadStat = document.querySelector('.text-red-600.text-3xl');
+                    if (unreadStat) unreadStat.textContent = '0';
+                    
+                    showToast('{{ __("admin.all_marked_read") }}');
                 }
-            });
+            } catch (e) {
+                console.error(e);
+                showToast('{{ __("admin.error") }}', 'error');
+            }
+            btn.disabled = false;
+            btn.innerHTML = originalHTML;
+            lucide.createIcons();
         }
     </script>
     @endpush
