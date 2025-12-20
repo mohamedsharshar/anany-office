@@ -32,8 +32,8 @@
     <!-- Google Fonts with display swap -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Lucide Icons - defer loading -->
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
         tailwind.config = {
