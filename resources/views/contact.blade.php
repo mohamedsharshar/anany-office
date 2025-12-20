@@ -15,11 +15,11 @@
         'mainEntity' => [
             '@type' => 'Organization',
             'name' => app()->getLocale() == 'ar' ? 'مكتب عناني' : 'Anani Office',
-            'telephone' => ['+20 100 609 6603', '+20 110 398 0004'],
-            'email' => 'info@anany-office.com',
+            'telephone' => ['+20 2 38958522', '+20 11 25350555', '+20 10 99664443'],
+            'email' => 'anany_a@ananygroup.org',
             'contactPoint' => [
                 '@type' => 'ContactPoint',
-                'telephone' => '+20 100 609 6603',
+                'telephone' => '+20 2 38958522',
                 'contactType' => 'customer service',
                 'areaServed' => 'EG',
                 'availableLanguage' => ['Arabic', 'English']
@@ -156,54 +156,97 @@
 
                 <!-- Contact Info Sidebar -->
                 <div class="lg:col-span-1 space-y-6 reveal-on-scroll">
-                    <!-- Contact Cards -->
+                    <!-- Addresses Card -->
                     <div class="bg-white rounded-sm shadow-lg p-6 border-t-4 border-primary-600">
                         <h3 class="text-xl font-bold text-secondary-900 mb-6">{{ __('contact.get_in_touch') }}</h3>
 
-                        <div class="space-y-6">
+                        <div class="space-y-5">
+                            <!-- Addresses -->
                             <div class="flex items-start gap-4">
-                                <div
-                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="map-pin" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.address_label') }}</h4>
-                                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('contact.address') }}
-                                    </p>
+                                    <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.addresses_label') }}</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div>
+                                            <span class="text-primary-600 font-medium">{{ __('contact.main_office_label') }}:</span>
+                                            <p class="text-secondary-600">{{ __('contact.main_office_address') }}</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-primary-600 font-medium">{{ __('contact.mohandessin_branch_label') }}:</span>
+                                            <p class="text-secondary-600">{{ __('contact.mohandessin_branch_address') }}</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-primary-600 font-medium">{{ __('contact.mansoura_branch_label') }}:</span>
+                                            <p class="text-secondary-600">{{ __('contact.mansoura_branch_address') }}</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
+                            <!-- Phone Numbers -->
                             <div class="flex items-start gap-4">
-                                <div
-                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="phone" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.phone_label') }}</h4>
-                                    <p class="text-secondary-600 text-sm" dir="ltr">{{ __('contact.phone_1') }}</p>
-                                    <p class="text-secondary-600 text-sm" dir="ltr">{{ __('contact.phone_2') }}</p>
+                                    <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.phone_label') }}</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div>
+                                            <span class="text-primary-600 font-medium">{{ __('contact.main_phones_label') }}:</span>
+                                            <div class="text-secondary-600" dir="ltr">
+                                                <p>{{ __('contact.phone_main_1') }}</p>
+                                                <p>{{ __('contact.phone_main_2') }}</p>
+                                                <p>{{ __('contact.phone_main_3') }}</p>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span class="text-primary-600 font-medium">{{ __('contact.branch_phones_label') }}:</span>
+                                            <div class="text-secondary-600" dir="ltr">
+                                                <p>{{ __('contact.phone_mohandessin') }} <span class="text-secondary-400">{{ __('contact.phone_mohandessin_label') }}</span></p>
+                                                <p>{{ __('contact.phone_mansoura') }} <span class="text-secondary-400">{{ __('contact.phone_mansoura_label') }}</span></p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
+                            <!-- Mobile Phones -->
                             <div class="flex items-start gap-4">
-                                <div
-                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="smartphone" class="w-6 h-6 text-primary-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.mobile_phones_label') }}</h4>
+                                    <div class="text-secondary-600 text-sm" dir="ltr">
+                                        <p>{{ __('contact.mobile_1') }}</p>
+                                        <p>{{ __('contact.mobile_2') }}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email & Website -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="mail" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.email_label') }}</h4>
-                                    <p class="text-secondary-600 text-sm">{{ __('contact.email') }}</p>
+                                    <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.email_website_label') }}</h4>
+                                    <div class="text-sm space-y-1">
+                                        <p><a href="mailto:{{ __('contact.email') }}" class="text-primary-600 hover:text-primary-700 transition-colors">{{ __('contact.email') }}</a></p>
+                                        <p><a href="https://{{ __('contact.website') }}" target="_blank" class="text-secondary-600 hover:text-primary-600 transition-colors">{{ __('contact.website') }}</a></p>
+                                    </div>
                                 </div>
                             </div>
 
+                            <!-- Working Hours -->
                             <div class="flex items-start gap-4">
-                                <div
-                                    class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
+                                <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
                                     <i data-lucide="clock" class="w-6 h-6 text-primary-600"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900 mb-1">
-                                        {{ __('contact.working_hours_label') }}</h4>
+                                    <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.working_hours_label') }}</h4>
                                     <p class="text-secondary-600 text-sm">{{ __('contact.working_hours') }}</p>
                                 </div>
                             </div>
@@ -212,23 +255,18 @@
 
                     <!-- Social Media -->
                     <div class="bg-secondary-900 rounded-sm shadow-lg p-6 text-white">
-                        <h3 class="text-lg font-bold mb-4">{{ app()->getLocale() == 'ar' ? 'تابعنا على' : 'Follow Us' }}
-                        </h3>
+                        <h3 class="text-lg font-bold mb-4">{{ app()->getLocale() == 'ar' ? 'تابعنا على' : 'Follow Us' }}</h3>
                         <div class="flex gap-3">
-                            <a href="#"
-                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="facebook" class="w-5 h-5"></i>
                             </a>
-                            <a href="#"
-                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="linkedin" class="w-5 h-5"></i>
                             </a>
-                            <a href="#"
-                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="twitter" class="w-5 h-5"></i>
                             </a>
-                            <a href="#"
-                                class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
                                 <i data-lucide="instagram" class="w-5 h-5"></i>
                             </a>
                         </div>
@@ -394,7 +432,7 @@
             <div class="bg-secondary-50 p-4 rounded-sm shadow-lg reveal-on-scroll">
                 <div class="rounded-sm overflow-hidden h-[400px]">
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110461.34685141016!2d31.25848419688536!3d30.089868777088926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145815f9b4b0e3f7%3A0x6b1428c830953!2sHeliopolis%2C%20Cairo%20Governorate!5e0!3m2!1sen!2seg!4v1700661138407!5m2!1sen!2seg"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55251.37669486128!2d30.9636!3d30.0131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14585a9b0a0a0a0a%3A0x0!2sZayed%20Dunes%2C%20Sheikh%20Zayed%20City!5e0!3m2!1sen!2seg!4v1700661138407!5m2!1sen!2seg"
                         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>

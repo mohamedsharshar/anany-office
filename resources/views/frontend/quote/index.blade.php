@@ -141,7 +141,7 @@
                                     </div>
                                     <div>
                                         <h4 class="font-semibold text-secondary-900">{{ app()->getLocale() == 'ar' ? 'خبرة واسعة' : 'Extensive Experience' }}</h4>
-                                        <p class="text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? '+15 سنة في السوق' : '15+ years in the market' }}</p>
+                                        <p class="text-secondary-600 text-sm">{{ app()->getLocale() == 'ar' ? '+48 سنة في السوق' : '48+ years in the market' }}</p>
                                     </div>
                                 </li>
                                 <li class="flex items-start gap-3">
@@ -393,7 +393,7 @@
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>
                 <div class="text-center">
-                    <div class="text-3xl md:text-4xl font-bold text-primary-600">15+</div>
+                    <div class="text-3xl md:text-4xl font-bold text-primary-600">48+</div>
                     <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ app()->getLocale() == 'ar' ? 'سنة خبرة' : 'Years Experience' }}</div>
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>

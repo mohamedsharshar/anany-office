@@ -176,7 +176,7 @@
 
                     <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">20+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">48+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.tax.experience_years') }}
                             </div>
@@ -198,6 +198,86 @@
                     <div
                         class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tax Risk Management & Legal Support Section -->
+    <section class="py-24 bg-white border-t border-secondary-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.tax_legal_support_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Legal Consulting -->
+                <div class="bg-secondary-50 rounded-lg p-8 reveal-on-scroll">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="scale" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary-900">{{ __('about.legal_consulting_title') }}</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.legal_specialized') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.legal_lawsuits') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.legal_arbitration') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.legal_technical') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.legal_formation') }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tax Services -->
+                <div class="bg-secondary-50 rounded-lg p-8 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="receipt" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-secondary-900">{{ __('about.tax_services_title') }}</h3>
+                    </div>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.tax_supervision') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.tax_representation') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.tax_disputes') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.tax_review') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700">{{ __('about.tax_lawsuits') }}</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>

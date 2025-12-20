@@ -168,7 +168,7 @@
 
                         <div
                             class="absolute bottom-8 left-8 bg-white p-6 rounded-sm shadow-xl z-20 hidden md:block border-l-4 border-primary-600">
-                            <p class="text-4xl font-bold text-primary-700 mb-1">+25</p>
+                            <p class="text-4xl font-bold text-primary-700 mb-1">+48</p>
                             <p class="text-sm font-bold text-secondary-600 uppercase tracking-wide">
                                 {{ __('home.stats_experience') }}
                             </p>
@@ -238,6 +238,208 @@
                     <p class="text-secondary-600 leading-relaxed text-lg">
                         {{ __('about.mission_desc') }}
                     </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Experience & Wide Coverage Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.deep_experience_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Founding -->
+                <div class="flex items-start gap-5 reveal-on-scroll">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                        <i data-lucide="calendar" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.deep_experience_founding') }}</h3>
+                        <p class="text-secondary-600 leading-relaxed">{{ __('about.deep_experience_founding_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Professional Expertise -->
+                <div class="flex items-start gap-5 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                        <i data-lucide="briefcase" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.deep_experience_expertise') }}</h3>
+                        <p class="text-secondary-600 leading-relaxed">{{ __('about.deep_experience_expertise_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Team Size -->
+                <div class="flex items-start gap-5 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.deep_experience_team') }}</h3>
+                        <p class="text-secondary-600 leading-relaxed">{{ __('about.deep_experience_team_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Coverage in Egypt -->
+                <div class="flex items-start gap-5 reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                        <i data-lucide="map-pin" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.deep_experience_coverage') }}</h3>
+                        <p class="text-secondary-600 leading-relaxed">{{ __('about.deep_experience_coverage_desc') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Structure & Specialized Competencies Section -->
+    <section class="py-24 bg-secondary-50">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.team_structure_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div>
+
+            <!-- Team Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <!-- Partners -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">4</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_partners') }}</div>
+                </div>
+
+                <!-- Managers -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 50ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">7</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_managers') }}</div>
+                </div>
+
+                <!-- Auditors -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">80</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_auditors') }}</div>
+                </div>
+
+                <!-- Tax Experts -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 150ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">7</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_tax_experts') }}</div>
+                </div>
+
+                <!-- Legal Consultant -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">1</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_legal_consultant') }}</div>
+                </div>
+
+                <!-- Insurance Consultant -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 250ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">1</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_insurance_consultant') }}</div>
+                </div>
+
+                <!-- Lawyers -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">2</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_lawyers') }}</div>
+                </div>
+
+                <!-- Admin & Support -->
+                <div class="bg-white p-6 rounded-lg shadow-sm text-center hover:shadow-lg transition-shadow reveal-on-scroll" style="transition-delay: 350ms;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">5</div>
+                    <div class="text-secondary-700 font-medium">{{ __('about.team_admin_support') }}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Commitment: Quality, Efficiency & Independence Section -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                alt="Background" class="w-full h-full object-cover">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.commitment_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto mb-8"></div>
+                <p class="text-lg text-secondary-700 max-w-3xl mx-auto">
+                    <span class="font-bold text-primary-600">{{ __('about.commitment_subtitle') }}</span>
+                    {{ __('about.commitment_desc') }}
+                </p>
+            </div>
+
+            <!-- Commitment Grid -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Confidentiality -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-secondary-100 hover:shadow-xl transition-shadow reveal-on-scroll">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                            <i data-lucide="lock" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.commitment_confidentiality') }}</h3>
+                            <p class="text-secondary-600 leading-relaxed">{{ __('about.commitment_confidentiality_desc') }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Independence -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-secondary-100 hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                            <i data-lucide="scale" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.commitment_independence') }}</h3>
+                            <p class="text-secondary-600 leading-relaxed">{{ __('about.commitment_independence_desc') }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Efficiency -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-secondary-100 hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                            <i data-lucide="settings" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.commitment_efficiency') }}</h3>
+                            <p class="text-secondary-600 leading-relaxed">{{ __('about.commitment_efficiency_desc') }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Commitment -->
+                <div class="bg-white p-8 rounded-lg shadow-lg border border-secondary-100 hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="flex items-start gap-5">
+                        <div class="flex-shrink-0 w-14 h-14 bg-primary-50 rounded-lg flex items-center justify-center text-primary-600">
+                            <i data-lucide="handshake" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-secondary-900 mb-2">{{ __('about.commitment_professional') }}</h3>
+                            <p class="text-secondary-600 leading-relaxed">{{ __('about.commitment_professional_desc') }}</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -362,7 +564,7 @@
                     </div>
                     <div
                         class="bg-secondary-50 p-8 rounded-sm text-center border border-secondary-100 hover:border-primary-200 hover:bg-white hover:shadow-lg transition-all duration-300">
-                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">25+</h4>
+                        <h4 class="text-4xl md:text-5xl font-bold text-primary-600 mb-2">48+</h4>
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
                             {{ __('about.stat_years') }}
                         </p>
@@ -380,6 +582,75 @@
                         <p class="text-secondary-500 font-bold uppercase tracking-wider text-sm">
                             {{ __('about.stat_commitment') }}
                         </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-24 bg-secondary-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.why_choose_us_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div>
+
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <!-- Experience -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-start gap-5 reveal-on-scroll">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-secondary-900 mb-1">{{ __('about.why_experience_title') }}</h3>
+                        <p class="text-secondary-600">{{ __('about.why_experience_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Team -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-start gap-5 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-secondary-900 mb-1">{{ __('about.why_team_title') }}</h3>
+                        <p class="text-secondary-600">{{ __('about.why_team_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Standards -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-start gap-5 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="check-circle" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-secondary-900 mb-1">{{ __('about.why_standards_title') }}</h3>
+                        <p class="text-secondary-600">{{ __('about.why_standards_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Coverage -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-start gap-5 reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="globe" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-secondary-900 mb-1">{{ __('about.why_coverage_title') }}</h3>
+                        <p class="text-secondary-600">{{ __('about.why_coverage_desc') }}</p>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="bg-white p-6 rounded-lg shadow-sm flex items-start gap-5 reveal-on-scroll" style="transition-delay: 400ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="wrench" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-secondary-900 mb-1">{{ __('about.why_tools_title') }}</h3>
+                        <p class="text-secondary-600">{{ __('about.why_tools_desc') }}</p>
                     </div>
                 </div>
             </div>

@@ -2,17 +2,50 @@
 
 return [
     'title' => 'تواصل معنا',
-    'hero_title' => 'نحن هنا لخدمتك',
-    'hero_desc' => 'هل لديك استفسار أو تحتاج إلى استشارة مهنية؟ فريقنا من الخبراء جاهز لمساعدتك في تحقيق أهدافك.',
+    'hero_title' => 'تواصل معنا',
+    'hero_desc' => 'نتطلع إلى شراكة مثمرة تدعم نمو أعمالكم.',
     'get_in_touch' => 'ابقى على تواصل',
     'office_info' => 'معلومات المكتب',
+    
+    // العناوين
+    'addresses_label' => 'العناوين',
     'address_label' => 'العنوان',
-    'address' => 'برج جراند بلازا - 48 شارع الميرغني - هليوبوليس - القاهرة',
-    'phone_label' => 'أرقام الهاتف',
-    'phone_1' => '+20 100 609 6603',
-    'phone_2' => '+20 110 398 0004',
+    'main_office_label' => 'المقر الرئيسي (زايد ديونز)',
+    'main_office_address' => 'مدينة الشيخ زايد.',
+    'mohandessin_branch_label' => 'فرع المهندسين',
+    'mohandessin_branch_address' => '11 أ شارع الحجاز - تقاطع سوريا.',
+    'mansoura_branch_label' => 'فرع المنصورة',
+    'mansoura_branch_address' => 'السكة الجديدة - برج الدكروري.',
+    
+    // أرقام الهواتف
+    'phone_label' => 'أرقام الهواتف',
+    'main_phones_label' => 'المقر الرئيسي (زايد ديونز)',
+    'phone_main_1' => '+20 2 38958522',
+    'phone_main_2' => '+20 2 38658006',
+    'phone_main_3' => '+20 2 38658005',
+    'branch_phones_label' => 'هواتف الفروع',
+    'phone_mohandessin' => '+20 2 37616151',
+    'phone_mohandessin_label' => '(المهندسين)',
+    'phone_mansoura' => '+20 50 2236901',
+    'phone_mansoura_label' => '(المنصورة)',
+    
+    // الهواتف المحمولة
+    'mobile_phones_label' => 'الهواتف المحمولة',
+    'mobile_1' => '+20 11 25350555',
+    'mobile_2' => '+20 10 99664443',
+    
+    // البريد الإلكتروني والموقع
+    'email_website_label' => 'البريد الإلكتروني وموقع الويب',
     'email_label' => 'البريد الإلكتروني',
-    'email' => 'info@anany-office.com',
+    'email' => 'anany_a@ananygroup.org',
+    'website_label' => 'الموقع الإلكتروني',
+    'website' => 'www.ananygroup.org',
+    
+    // للتوافق مع الكود القديم
+    'phone_1' => '+20 2 38958522',
+    'phone_2' => '+20 11 25350555',
+    'address' => 'مدينة الشيخ زايد - زايد ديونز',
+    
     'working_hours_label' => 'ساعات العمل',
     'working_hours' => 'الأحد - الخميس: 9:00 صباحاً - 5:00 مساءً',
     'form_title' => 'أرسل لنا رسالة',

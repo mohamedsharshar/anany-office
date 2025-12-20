@@ -8,7 +8,7 @@
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('industries.title_main')" :description="__('industries.hero_subtitle')"
-        :url="route('industries.index')" />
+        :url="route('industries')" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -179,7 +179,7 @@
                     </div>
                     <div class="w-px bg-white/20 hidden sm:block"></div>
                     <div class="text-center">
-                        <div class="text-3xl md:text-4xl font-bold text-white">15+</div>
+                        <div class="text-3xl md:text-4xl font-bold text-white">48+</div>
                         <div class="text-secondary-400 text-sm mt-1 uppercase tracking-wide">
                             {{ app()->getLocale() == 'ar' ? 'سنة خبرة' : 'Years Experience' }}</div>
                     </div>
@@ -347,7 +347,7 @@
                     <!-- Floating Card -->
                     <div
                         class="absolute -bottom-6 {{ app()->getLocale() == 'ar' ? '-right-6 md:right-auto md:-left-6' : '-left-6 md:left-auto md:-right-6' }} bg-white p-6 shadow-xl max-w-[200px]">
-                        <div class="text-4xl font-bold text-primary-600 mb-1">15+</div>
+                        <div class="text-4xl font-bold text-primary-600 mb-1">48+</div>
                         <div class="text-secondary-600 text-sm">
                             {{ app()->getLocale() == 'ar' ? 'سنة من الخبرة في السوق' : 'Years of Market Experience' }}
                         </div>

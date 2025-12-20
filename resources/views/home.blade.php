@@ -148,7 +148,7 @@
                     <!-- Stats -->
                     <div class="flex flex-wrap justify-center lg:justify-start gap-8 pt-8 border-t border-white/10 reveal-on-scroll" style="transition-delay: 400ms;">
                         <div class="text-center">
-                            <div class="text-3xl md:text-4xl font-bold text-white">25+</div>
+                            <div class="text-3xl md:text-4xl font-bold text-white">48+</div>
                             <div class="text-secondary-400 text-sm uppercase tracking-wide">{{ app()->getLocale() == 'ar' ? 'سنة خبرة' : 'Years Experience' }}</div>
                         </div>
                         <div class="w-px bg-white/20 hidden sm:block"></div>
@@ -250,6 +250,62 @@
                     <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
                         alt="About Us" class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Commitment Section -->
+    <section class="py-20 bg-secondary-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-12 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.commitment_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto mb-6"></div>
+                <p class="text-lg text-secondary-600 max-w-3xl mx-auto">
+                    <span class="font-bold text-primary-600">{{ __('about.commitment_subtitle') }}</span>
+                    {{ __('about.commitment_desc') }}
+                </p>
+            </div>
+
+            <!-- Commitment Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Confidentiality -->
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow reveal-on-scroll">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-secondary-900 mb-2">{{ __('about.commitment_confidentiality') }}</h3>
+                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('about.commitment_confidentiality_desc') }}</p>
+                </div>
+
+                <!-- Independence -->
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4">
+                        <i data-lucide="scale" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-secondary-900 mb-2">{{ __('about.commitment_independence') }}</h3>
+                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('about.commitment_independence_desc') }}</p>
+                </div>
+
+                <!-- Efficiency -->
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4">
+                        <i data-lucide="settings" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-secondary-900 mb-2">{{ __('about.commitment_efficiency') }}</h3>
+                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('about.commitment_efficiency_desc') }}</p>
+                </div>
+
+                <!-- Professional Commitment -->
+                <div class="bg-white p-6 rounded-lg shadow-md text-center hover:shadow-xl transition-shadow reveal-on-scroll" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center text-primary-600 mx-auto mb-4">
+                        <i data-lucide="handshake" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-secondary-900 mb-2">{{ __('about.commitment_professional') }}</h3>
+                    <p class="text-secondary-600 text-sm leading-relaxed">{{ __('about.commitment_professional_desc') }}</p>
                 </div>
             </div>
         </div>
@@ -404,32 +460,38 @@
                         </div>
 
                         <div class="space-y-6">
+                            <!-- Phone Numbers -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center text-primary-600 flex-shrink-0">
                                     <i data-lucide="phone" class="w-6 h-6"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900">{{ __('contact.phone_label') }}</h4>
-                                    <p class="text-secondary-600" dir="ltr">{{ __('contact.phone_1') }}</p>
-                                    <p class="text-secondary-600" dir="ltr">{{ __('contact.phone_2') }}</p>
+                                    <div class="text-secondary-600 text-sm" dir="ltr">
+                                        <p>{{ __('contact.phone_main_1') }}</p>
+                                        <p>{{ __('contact.mobile_1') }}</p>
+                                    </div>
                                 </div>
                             </div>
+                            <!-- Email & Website -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center text-primary-600 flex-shrink-0">
                                     <i data-lucide="mail" class="w-6 h-6"></i>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900">{{ __('contact.email_label') }}</h4>
-                                    <p class="text-secondary-600">{{ __('contact.email') }}</p>
+                                    <p class="text-secondary-600"><a href="mailto:{{ __('contact.email') }}" class="hover:text-primary-600 transition-colors">{{ __('contact.email') }}</a></p>
+                                    <p class="text-secondary-500 text-sm"><a href="https://{{ __('contact.website') }}" target="_blank" class="hover:text-primary-600 transition-colors">{{ __('contact.website') }}</a></p>
                                 </div>
                             </div>
+                            <!-- Main Office Address -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center text-primary-600 flex-shrink-0">
                                     <i data-lucide="map-pin" class="w-6 h-6"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-secondary-900">{{ __('contact.address_label') }}</h4>
-                                    <p class="text-secondary-600">{{ __('contact.address') }}</p>
+                                    <h4 class="font-bold text-secondary-900">{{ __('contact.main_office_label') }}</h4>
+                                    <p class="text-secondary-600 text-sm">{{ __('contact.main_office_address') }}</p>
                                 </div>
                             </div>
                         </div>

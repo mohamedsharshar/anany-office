@@ -69,7 +69,7 @@ return [
         'cta_contact' => 'Contact Us',
         'why_us_desc' => 'We combine deep experience with modern technologies to deliver exceptional audit services',
         'certified_experts' => 'Certified Experts Team',
-        'certified_experts_desc' => 'CPAs, CIAs, ACCAs with over 25 years of experience',
+        'certified_experts_desc' => 'CPAs, CIAs, ACCAs with over 48 years of experience',
         'standards_commitment' => 'Commitment to International Standards',
         'standards_commitment_desc' => 'Strict application of ISA, IFRS, and global best practices',
         'confidentiality' => 'Complete Confidentiality & Independence',
@@ -122,7 +122,7 @@ return [
         'cta_button' => 'Free Consultation',
         'cta_contact' => 'Contact Us',
         'why_us_title' => 'Why Choose Anany Office for Tax Services?',
-        'experience_years' => '25+ Years Experience',
+        'experience_years' => '48+ Years Experience',
         'experience_years_desc' => 'Long history of dealing with Egyptian Tax Authority',
         'success_rate' => 'High Success Rate',
         'success_rate_desc' => 'Proven record of successful settlements and accepted appeals',
@@ -206,7 +206,7 @@ return [
 
         // Tax Advantages
         'advantages_title' => 'Our Tax Advantages',
-        'advantage1' => 'Over 20 years experience in tax examinations and settlements',
+        'advantage1' => 'Over 48 years experience in tax examinations and settlements',
         'advantage2' => 'Team of expert accountants and legal professionals specialized in taxation',
         'advantage3' => 'Previous tax files reflecting deep understanding of Egyptian tax system',
         'advantage4' => 'Documented representation before tax appeal committees',

@@ -165,7 +165,7 @@
                 </div>
                 <div class="w-px h-12 bg-secondary-200 hidden md:block"></div>
                 <div class="text-center">
-                    <div class="text-3xl md:text-4xl font-bold text-primary-600">+20</div>
+                    <div class="text-3xl md:text-4xl font-bold text-primary-600">+48</div>
                     <div class="text-secondary-600 text-sm uppercase tracking-wide">{{ __('achievements.stat_years') }}
                     </div>
                 </div>

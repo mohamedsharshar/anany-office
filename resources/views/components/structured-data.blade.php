@@ -17,13 +17,13 @@
         'url' => url('/'),
         'logo' => asset('images/logo.png'),
         'image' => asset('images/og-image.jpg'),
-        'telephone' => ['+20 100 609 6603', '+20 110 398 0004'],
-        'email' => 'info@anany-office.com',
+        'telephone' => ['+20 2 38958522', '+20 11 25350555', '+20 10 99664443'],
+        'email' => 'anany_a@ananygroup.org',
         'address' => [
             '@type' => 'PostalAddress',
-            'streetAddress' => 'Grand Plaza Tower - 48 El Marghany St',
-            'addressLocality' => 'Heliopolis',
-            'addressRegion' => 'Cairo',
+            'streetAddress' => 'Zayed Dunes',
+            'addressLocality' => 'Sheikh Zayed City',
+            'addressRegion' => 'Giza',
             'addressCountry' => 'EG',
         ],
         'geo' => [

@@ -2,17 +2,50 @@
 
 return [
     'title' => 'Contact Us',
-    'hero_title' => 'We Are Here to Help',
-    'hero_desc' => 'Do you have an inquiry or need professional advice? Our team of experts is ready to assist you in achieving your goals.',
+    'hero_title' => 'Contact Us',
+    'hero_desc' => 'We look forward to a fruitful partnership that supports your business growth.',
     'get_in_touch' => 'Get in Touch',
     'office_info' => 'Office Information',
+    
+    // Addresses
+    'addresses_label' => 'Addresses',
     'address_label' => 'Address',
-    'address' => 'Grand Plaza Tower - 48 El Marghany St - Heliopolis - Cairo',
+    'main_office_label' => 'Main Office (Zayed Dunes)',
+    'main_office_address' => 'Sheikh Zayed City.',
+    'mohandessin_branch_label' => 'Mohandessin Branch',
+    'mohandessin_branch_address' => '11A Hegaz St - Syria Intersection.',
+    'mansoura_branch_label' => 'Mansoura Branch',
+    'mansoura_branch_address' => 'El Sekka El Gedida - Dakroury Tower.',
+    
+    // Phone Numbers
     'phone_label' => 'Phone Numbers',
-    'phone_1' => '+20 100 609 6603',
-    'phone_2' => '+20 110 398 0004',
+    'main_phones_label' => 'Main Office (Zayed Dunes)',
+    'phone_main_1' => '+20 2 38958522',
+    'phone_main_2' => '+20 2 38658006',
+    'phone_main_3' => '+20 2 38658005',
+    'branch_phones_label' => 'Branch Phones',
+    'phone_mohandessin' => '+20 2 37616151',
+    'phone_mohandessin_label' => '(Mohandessin)',
+    'phone_mansoura' => '+20 50 2236901',
+    'phone_mansoura_label' => '(Mansoura)',
+    
+    // Mobile Phones
+    'mobile_phones_label' => 'Mobile Phones',
+    'mobile_1' => '+20 11 25350555',
+    'mobile_2' => '+20 10 99664443',
+    
+    // Email & Website
+    'email_website_label' => 'Email & Website',
     'email_label' => 'Email Address',
-    'email' => 'info@anany-office.com',
+    'email' => 'anany_a@ananygroup.org',
+    'website_label' => 'Website',
+    'website' => 'www.ananygroup.org',
+    
+    // For backward compatibility
+    'phone_1' => '+20 2 38958522',
+    'phone_2' => '+20 11 25350555',
+    'address' => 'Sheikh Zayed City - Zayed Dunes',
+    
     'working_hours_label' => 'Working Hours',
     'working_hours' => 'Sunday - Thursday: 9:00 AM - 5:00 PM',
     'form_title' => 'Send Us a Message',

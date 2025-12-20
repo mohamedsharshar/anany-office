@@ -204,6 +204,95 @@
         </div>
     </section>
 
+    <!-- Specialized Services Section -->
+    <section class="py-24 bg-white border-t border-secondary-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    {{ __('about.specialized_services_title') }}
+                </h2>
+                <div class="w-24 h-1 bg-primary-600 mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Capital Market & Corporate Services -->
+                <div class="bg-secondary-50 rounded-lg p-8 reveal-on-scroll">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-secondary-900">{{ __('about.capital_market_title') }}</h3>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.capital_market_registration') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.capital_market_transfer_pricing') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.capital_market_governance') }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Specialized Accounting Services -->
+                <div class="bg-secondary-50 rounded-lg p-8 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-secondary-900">{{ __('about.accounting_services_title') }}</h3>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.accounting_ecl') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.accounting_investments') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.accounting_actuarial') }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- HR & Expatriate Services -->
+                <div class="bg-secondary-50 rounded-lg p-8 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-primary-600 rounded-lg flex items-center justify-center text-white">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-secondary-900">{{ __('about.hr_services_title') }}</h3>
+                    </div>
+                    
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.hr_qualification') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.hr_permits') }}</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary-600 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-secondary-700 text-sm">{{ __('about.hr_patents') }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Services Grid -->
     <section id="services" class="py-24 bg-secondary-50">
         <div class="container mx-auto px-6">

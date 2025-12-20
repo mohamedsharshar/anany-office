@@ -9,7 +9,7 @@
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('knowledge.title')" :description="__('knowledge.hero_desc')"
-        :url="route('knowledge-center.index')" />
+        :url="route('knowledge-center')" />
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>

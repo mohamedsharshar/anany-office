@@ -177,7 +177,7 @@
 
                     <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">25+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">48+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.audit.stats.years') }}
                             </div>
@@ -198,6 +198,76 @@
                     </div>
                     <div
                         class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Audit Standards Section -->
+    <section class="py-24 bg-primary-600 text-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 reveal-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                    {{ __('about.financial_audit_title') }}
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Left Side - Methodology -->
+                <div class="bg-white rounded-lg p-8 text-secondary-900 reveal-on-scroll">
+                    <div class="border-r-4 border-primary-600 pr-4 mb-6">
+                        <h3 class="text-xl font-bold text-secondary-900">{{ __('about.financial_audit_methodology_title') }}</h3>
+                    </div>
+                    
+                    <p class="text-secondary-700 mb-6">
+                        <span class="font-bold text-primary-600">{{ __('about.financial_audit_objective') }}</span>
+                        {{ __('about.financial_audit_objective_desc') }}
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center text-primary-600">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-secondary-700 text-sm">{{ __('about.financial_audit_point_1') }}</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center text-primary-600">
+                                <i data-lucide="shield" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-secondary-700 text-sm">{{ __('about.financial_audit_point_2') }}</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center text-primary-600">
+                                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-secondary-700 text-sm">{{ __('about.financial_audit_point_3') }}</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-primary-50 rounded-full flex items-center justify-center text-primary-600">
+                                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-secondary-700 text-sm">{{ __('about.financial_audit_point_4') }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Tools -->
+                <div class="bg-white rounded-lg p-8 text-secondary-900 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="border-r-4 border-primary-600 pr-4 mb-6">
+                        <h3 class="text-xl font-bold text-secondary-900">{{ __('about.financial_audit_tools_title') }}</h3>
+                    </div>
+                    
+                    <p class="text-secondary-700 mb-6">{{ __('about.financial_audit_tools_desc') }}</p>
+
+                    <div class="flex flex-wrap gap-4">
+                        <div class="px-8 py-4 bg-primary-600 text-white font-bold rounded-lg text-lg">
+                            Caseware
+                        </div>
+                        <div class="px-8 py-4 bg-primary-600 text-white font-bold rounded-lg text-lg">
+                            One Audit
+                        </div>
                     </div>
                 </div>
             </div>
