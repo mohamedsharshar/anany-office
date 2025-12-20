@@ -52,7 +52,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::2Cf3O5v8y43pnEi0',
+            '_route' => 'api.admin.generated::MBQUYzbP3lqBWWJN',
           ),
           1 => NULL,
           2 => 
@@ -71,7 +71,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::AKmUxTH1GQzfc8Sm',
+            '_route' => 'api.admin.generated::HCiJqHfMPQ4Quj8p',
           ),
           1 => NULL,
           2 => 
@@ -415,7 +415,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::VfWNHTMCWFUVTSfi',
+            '_route' => 'api.admin.generated::I4NZ3lf3ozXw8GqH',
           ),
           1 => NULL,
           2 => 
@@ -455,7 +455,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::VfBoTCEdLnvmEB4P',
+            '_route' => 'api.admin.generated::jz2uQhoLbQiYSkcT',
           ),
           1 => NULL,
           2 => 
@@ -472,7 +472,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::gwmSarku9Q3sSU4o',
+            '_route' => 'api.admin.generated::deCYlt9m8nIQOD3p',
           ),
           1 => NULL,
           2 => 
@@ -491,7 +491,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::fNHRx0vOD1Tt9Vwc',
+            '_route' => 'api.admin.generated::hHHWfRaGECTpVlJ0',
           ),
           1 => NULL,
           2 => 
@@ -531,7 +531,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::7JWfXVAGaXiLmNwr',
+            '_route' => 'api.frontend.generated::rqHXiP8PHErChzSk',
           ),
           1 => NULL,
           2 => 
@@ -551,7 +551,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::HEGBxzaZvkkbMI7W',
+            '_route' => 'api.frontend.generated::Qddw6eGuitsJvoBu',
           ),
           1 => NULL,
           2 => 
@@ -571,7 +571,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::KIcNwf99hrcOhuDr',
+            '_route' => 'api.frontend.generated::u3TT1bArYRudOll5',
           ),
           1 => NULL,
           2 => 
@@ -591,7 +591,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::C2XzNRLzNkhWl085',
+            '_route' => 'api.frontend.generated::egpIXO0qeJYy0Wp9',
           ),
           1 => NULL,
           2 => 
@@ -611,7 +611,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::ETN8YJ9BpCrG2giU',
+            '_route' => 'api.frontend.generated::qfDPLrVLMWu4ZumX',
           ),
           1 => NULL,
           2 => 
@@ -631,7 +631,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::QFOnjfRNwJmhBHkI',
+            '_route' => 'api.frontend.generated::3uTKhmRkoqoeGzK0',
           ),
           1 => NULL,
           2 => 
@@ -651,7 +651,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::NIP2WnawVuynx4RA',
+            '_route' => 'api.frontend.generated::xLKzJzHEaEqkfDVM',
           ),
           1 => NULL,
           2 => 
@@ -671,7 +671,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.frontend.generated::bUUXgrldhsOUuOkx',
+            '_route' => 'api.frontend.generated::xMnQ0BRN1dc81MZS',
           ),
           1 => NULL,
           2 => 
@@ -691,7 +691,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::57f9WcRN48vFZCch',
+            '_route' => 'generated::CUhFvPkLhbBQ1WOq',
           ),
           1 => NULL,
           2 => 
@@ -943,7 +943,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::S1zv883xKsLny9To',
+            '_route' => 'generated::ZJu67F4bvTcVJen7',
           ),
           1 => NULL,
           2 => 
@@ -1701,7 +1701,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::d8hGacDKpgwqmjeL',
+            '_route' => 'generated::4X47Ro0VyovxpKZW',
           ),
           1 => NULL,
           2 => 
@@ -1737,7 +1737,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::AlgnL9YsSfkQx01K',
+            '_route' => 'generated::fmPifkcUjjBTEb8L',
           ),
           1 => NULL,
           2 => 
@@ -1867,7 +1867,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'generated::nF99iiGpszBrsSiO',
+            '_route' => 'generated::bfLholFYnrOssXe0',
           ),
           1 => NULL,
           2 => 
@@ -2489,7 +2489,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::r9uoSA878EFdhQpT',
+            '_route' => 'api.admin.generated::a3oZnrATAuVqYSsr',
           ),
           1 => 
           array (
@@ -2512,7 +2512,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::t0h5i6MBB7DseTIE',
+            '_route' => 'api.admin.generated::6CZ3yUMpS63iA3XQ',
           ),
           1 => 
           array (
@@ -2534,7 +2534,7 @@ app('router')->setCompiledRoutes(
         array (
           0 => 
           array (
-            '_route' => 'api.admin.generated::m2lDxPSwLjw1fCwQ',
+            '_route' => 'api.admin.generated::C4Uw62X1Nc7H3lmb',
           ),
           1 => 
           array (
@@ -3661,7 +3661,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::2Cf3O5v8y43pnEi0' => 
+    'api.admin.generated::MBQUYzbP3lqBWWJN' => 
     array (
       'methods' => 
       array (
@@ -3677,7 +3677,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\AdminAuthController@logout',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\AdminAuthController@logout',
-        'as' => 'api.admin.generated::2Cf3O5v8y43pnEi0',
+        'as' => 'api.admin.generated::MBQUYzbP3lqBWWJN',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -3698,7 +3698,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::AKmUxTH1GQzfc8Sm' => 
+    'api.admin.generated::HCiJqHfMPQ4Quj8p' => 
     array (
       'methods' => 
       array (
@@ -3715,7 +3715,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\AdminAuthController@user',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\AdminAuthController@user',
-        'as' => 'api.admin.generated::AKmUxTH1GQzfc8Sm',
+        'as' => 'api.admin.generated::HCiJqHfMPQ4Quj8p',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5428,7 +5428,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::VfWNHTMCWFUVTSfi' => 
+    'api.admin.generated::I4NZ3lf3ozXw8GqH' => 
     array (
       'methods' => 
       array (
@@ -5445,7 +5445,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@index',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@index',
-        'as' => 'api.admin.generated::VfWNHTMCWFUVTSfi',
+        'as' => 'api.admin.generated::I4NZ3lf3ozXw8GqH',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5466,7 +5466,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::r9uoSA878EFdhQpT' => 
+    'api.admin.generated::a3oZnrATAuVqYSsr' => 
     array (
       'methods' => 
       array (
@@ -5483,7 +5483,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@show',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@show',
-        'as' => 'api.admin.generated::r9uoSA878EFdhQpT',
+        'as' => 'api.admin.generated::a3oZnrATAuVqYSsr',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5504,7 +5504,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::t0h5i6MBB7DseTIE' => 
+    'api.admin.generated::6CZ3yUMpS63iA3XQ' => 
     array (
       'methods' => 
       array (
@@ -5520,7 +5520,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@markRead',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@markRead',
-        'as' => 'api.admin.generated::t0h5i6MBB7DseTIE',
+        'as' => 'api.admin.generated::6CZ3yUMpS63iA3XQ',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5541,7 +5541,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::m2lDxPSwLjw1fCwQ' => 
+    'api.admin.generated::C4Uw62X1Nc7H3lmb' => 
     array (
       'methods' => 
       array (
@@ -5557,7 +5557,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@respond',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\ContactSubmissionController@respond',
-        'as' => 'api.admin.generated::m2lDxPSwLjw1fCwQ',
+        'as' => 'api.admin.generated::C4Uw62X1Nc7H3lmb',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5653,7 +5653,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::VfBoTCEdLnvmEB4P' => 
+    'api.admin.generated::jz2uQhoLbQiYSkcT' => 
     array (
       'methods' => 
       array (
@@ -5670,7 +5670,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\SettingController@index',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\SettingController@index',
-        'as' => 'api.admin.generated::VfBoTCEdLnvmEB4P',
+        'as' => 'api.admin.generated::jz2uQhoLbQiYSkcT',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5691,7 +5691,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::gwmSarku9Q3sSU4o' => 
+    'api.admin.generated::deCYlt9m8nIQOD3p' => 
     array (
       'methods' => 
       array (
@@ -5707,7 +5707,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\SettingController@update',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\SettingController@update',
-        'as' => 'api.admin.generated::gwmSarku9Q3sSU4o',
+        'as' => 'api.admin.generated::deCYlt9m8nIQOD3p',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5728,7 +5728,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.admin.generated::fNHRx0vOD1Tt9Vwc' => 
+    'api.admin.generated::hHHWfRaGECTpVlJ0' => 
     array (
       'methods' => 
       array (
@@ -5745,7 +5745,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Admin\\AnalyticsController@dashboard',
         'controller' => 'App\\Http\\Controllers\\Api\\Admin\\AnalyticsController@dashboard',
-        'as' => 'api.admin.generated::fNHRx0vOD1Tt9Vwc',
+        'as' => 'api.admin.generated::hHHWfRaGECTpVlJ0',
         'namespace' => NULL,
         'prefix' => 'api/admin',
         'where' => 
@@ -5803,7 +5803,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::7JWfXVAGaXiLmNwr' => 
+    'api.frontend.generated::rqHXiP8PHErChzSk' => 
     array (
       'methods' => 
       array (
@@ -5819,7 +5819,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@hero',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@hero',
-        'as' => 'api.frontend.generated::7JWfXVAGaXiLmNwr',
+        'as' => 'api.frontend.generated::rqHXiP8PHErChzSk',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -5840,7 +5840,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::HEGBxzaZvkkbMI7W' => 
+    'api.frontend.generated::Qddw6eGuitsJvoBu' => 
     array (
       'methods' => 
       array (
@@ -5856,7 +5856,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@about',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@about',
-        'as' => 'api.frontend.generated::HEGBxzaZvkkbMI7W',
+        'as' => 'api.frontend.generated::Qddw6eGuitsJvoBu',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -5877,7 +5877,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::KIcNwf99hrcOhuDr' => 
+    'api.frontend.generated::u3TT1bArYRudOll5' => 
     array (
       'methods' => 
       array (
@@ -5893,7 +5893,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@services',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@services',
-        'as' => 'api.frontend.generated::KIcNwf99hrcOhuDr',
+        'as' => 'api.frontend.generated::u3TT1bArYRudOll5',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -5914,7 +5914,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::C2XzNRLzNkhWl085' => 
+    'api.frontend.generated::egpIXO0qeJYy0Wp9' => 
     array (
       'methods' => 
       array (
@@ -5930,7 +5930,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@industries',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@industries',
-        'as' => 'api.frontend.generated::C2XzNRLzNkhWl085',
+        'as' => 'api.frontend.generated::egpIXO0qeJYy0Wp9',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -5951,7 +5951,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::ETN8YJ9BpCrG2giU' => 
+    'api.frontend.generated::qfDPLrVLMWu4ZumX' => 
     array (
       'methods' => 
       array (
@@ -5967,7 +5967,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@achievements',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@achievements',
-        'as' => 'api.frontend.generated::ETN8YJ9BpCrG2giU',
+        'as' => 'api.frontend.generated::qfDPLrVLMWu4ZumX',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -5988,7 +5988,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::QFOnjfRNwJmhBHkI' => 
+    'api.frontend.generated::3uTKhmRkoqoeGzK0' => 
     array (
       'methods' => 
       array (
@@ -6004,7 +6004,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@investmentOpportunities',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@investmentOpportunities',
-        'as' => 'api.frontend.generated::QFOnjfRNwJmhBHkI',
+        'as' => 'api.frontend.generated::3uTKhmRkoqoeGzK0',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -6025,7 +6025,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::NIP2WnawVuynx4RA' => 
+    'api.frontend.generated::xLKzJzHEaEqkfDVM' => 
     array (
       'methods' => 
       array (
@@ -6041,7 +6041,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@statistics',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@statistics',
-        'as' => 'api.frontend.generated::NIP2WnawVuynx4RA',
+        'as' => 'api.frontend.generated::xLKzJzHEaEqkfDVM',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -6062,7 +6062,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'api.frontend.generated::bUUXgrldhsOUuOkx' => 
+    'api.frontend.generated::xMnQ0BRN1dc81MZS' => 
     array (
       'methods' => 
       array (
@@ -6078,7 +6078,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@whyChooseUs',
         'controller' => 'App\\Http\\Controllers\\Api\\Frontend\\HomeController@whyChooseUs',
-        'as' => 'api.frontend.generated::bUUXgrldhsOUuOkx',
+        'as' => 'api.frontend.generated::xMnQ0BRN1dc81MZS',
         'namespace' => NULL,
         'prefix' => 'api/frontend',
         'where' => 
@@ -6099,7 +6099,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::57f9WcRN48vFZCch' => 
+    'generated::CUhFvPkLhbBQ1WOq' => 
     array (
       'methods' => 
       array (
@@ -6127,8 +6127,8 @@ app('router')->setCompiledRoutes(
                     return response(\\Illuminate\\Support\\Facades\\View::file(\'C:\\\\laragon\\\\www\\\\عناني\\\\anany-office\\\\vendor\\\\laravel\\\\framework\\\\src\\\\Illuminate\\\\Foundation\\\\Configuration\'.\'/../resources/health-up.blade.php\', [
                         \'exception\' => $exception,
                     ]), status: $exception ? 500 : 200);
-                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"000000000000095c0000000000000000";}}',
-        'as' => 'generated::57f9WcRN48vFZCch',
+                }";s:5:"scope";s:54:"Illuminate\\Foundation\\Configuration\\ApplicationBuilder";s:4:"this";N;s:4:"self";s:32:"00000000000005420000000000000000";}}',
+        'as' => 'generated::CUhFvPkLhbBQ1WOq',
       ),
       'fallback' => false,
       'defaults' => 
@@ -6234,7 +6234,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:42:"function () {
     return \\view(\'about\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009a40000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000008320000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
@@ -6275,7 +6275,7 @@ app('router')->setCompiledRoutes(
         \\session([\'locale\' => $locale]);
     }
     return \\redirect()->back();
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009a60000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000008340000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
@@ -6702,7 +6702,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::S1zv883xKsLny9To' => 
+    'generated::ZJu67F4bvTcVJen7' => 
     array (
       'methods' => 
       array (
@@ -6722,7 +6722,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::S1zv883xKsLny9To',
+        'as' => 'generated::ZJu67F4bvTcVJen7',
       ),
       'fallback' => false,
       'defaults' => 
@@ -7053,7 +7053,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:60:"function () {
         return \\view(\'admin.dashboard\');
-    }";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009bf0000000000000000";}}',
+    }";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000084d0000000000000000";}}',
         'as' => 'admin.dashboard',
         'namespace' => NULL,
         'prefix' => '/admin',
@@ -8201,7 +8201,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:64:"function () {
         return \\view(\'admin.reports.index\');
-    }";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009dd0000000000000000";}}',
+    }";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"000000000000086b0000000000000000";}}',
         'as' => 'admin.reports.index',
         'namespace' => NULL,
         'prefix' => '/admin',
@@ -9626,7 +9626,7 @@ app('router')->setCompiledRoutes(
         ),
         'uses' => 'O:55:"Laravel\\SerializableClosure\\UnsignedSerializableClosure":1:{s:12:"serializable";O:46:"Laravel\\SerializableClosure\\Serializers\\Native":5:{s:3:"use";a:0:{}s:8:"function";s:65:"function () {
     return \\redirect()->route(\'admin.dashboard\');
-}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000009b70000000000000000";}}',
+}";s:5:"scope";s:37:"Illuminate\\Routing\\RouteFileRegistrar";s:4:"this";N;s:4:"self";s:32:"00000000000008450000000000000000";}}',
         'namespace' => NULL,
         'prefix' => '',
         'where' => 
@@ -9798,7 +9798,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::d8hGacDKpgwqmjeL' => 
+    'generated::4X47Ro0VyovxpKZW' => 
     array (
       'methods' => 
       array (
@@ -9819,7 +9819,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::d8hGacDKpgwqmjeL',
+        'as' => 'generated::4X47Ro0VyovxpKZW',
       ),
       'fallback' => false,
       'defaults' => 
@@ -9873,7 +9873,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::AlgnL9YsSfkQx01K' => 
+    'generated::fmPifkcUjjBTEb8L' => 
     array (
       'methods' => 
       array (
@@ -9894,7 +9894,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::AlgnL9YsSfkQx01K',
+        'as' => 'generated::fmPifkcUjjBTEb8L',
       ),
       'fallback' => false,
       'defaults' => 
@@ -10214,7 +10214,7 @@ app('router')->setCompiledRoutes(
       'waitSeconds' => NULL,
       'withTrashed' => false,
     ),
-    'generated::nF99iiGpszBrsSiO' => 
+    'generated::bfLholFYnrOssXe0' => 
     array (
       'methods' => 
       array (
@@ -10235,7 +10235,7 @@ app('router')->setCompiledRoutes(
         'where' => 
         array (
         ),
-        'as' => 'generated::nF99iiGpszBrsSiO',
+        'as' => 'generated::bfLholFYnrOssXe0',
       ),
       'fallback' => false,
       'defaults' => 
@@ -10341,7 +10341,7 @@ app('router')->setCompiledRoutes(
                         $config,
                         $isProduction
                     ))($request, $path);
-                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000009fa0000000000000000";}}',
+                }";s:5:"scope";s:47:"Illuminate\\Filesystem\\FilesystemServiceProvider";s:4:"this";N;s:4:"self";s:32:"00000000000008880000000000000000";}}',
         'as' => 'storage.local',
       ),
       'fallback' => false,
