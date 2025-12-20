@@ -99,7 +99,7 @@
     <!-- Hero Section -->
     <section class="relative min-h-[60vh] flex items-center hero-gradient text-white overflow-hidden pt-24 pb-16">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="{{ app()->getLocale() == 'ar' ? 'خلفية صفحة التواصل' : 'Contact Background' }}" 
                 class="w-full h-full object-cover opacity-15"
                 loading="eager"

@@ -60,7 +60,7 @@
                         }
                     },
                     backgroundImage: {
-                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80')",
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50')",
                     }
                 }
             }
@@ -90,7 +90,7 @@
     <section class="relative min-h-[65vh] flex items-center overflow-hidden pt-24 pb-20 text-white"
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80"
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="Tax Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -192,7 +192,7 @@
                 </div>
                 <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
                     <div class="relative z-10">
-                        <img src="https://images.unsplash.com/photo-1586486855514-8c633cc6fd38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+                        <img src="https://images.unsplash.com/photo-1586486855514-8c633cc6fd38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Tax Strategy"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     </div>
@@ -509,7 +509,7 @@
                         </ul>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Tax Returns"
                             class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
@@ -538,7 +538,7 @@
                         </ul>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Tax Examination"
                             class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
@@ -594,7 +594,7 @@
                 </div>
                 <div class="reveal-on-scroll">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80"
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=50"
                             alt="Why Us"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>

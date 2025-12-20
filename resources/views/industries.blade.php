@@ -129,7 +129,7 @@
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="Industries Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -341,7 +341,7 @@
                 <!-- Image -->
                 <div class="relative fade-up" style="transition-delay: 200ms;">
                     <div class="relative overflow-hidden shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Team Meeting"
                             class="w-full h-[400px] object-cover grayscale hover:grayscale-0 transition-all duration-700">
                     </div>

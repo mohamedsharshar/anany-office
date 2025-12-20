@@ -72,7 +72,7 @@
                         }
                     },
                     backgroundImage: {
-                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80')",
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50')",
                     }
                 }
             }
@@ -102,7 +102,7 @@
     <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white"
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80"
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="About Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -163,7 +163,7 @@
                     <div class="relative">
                         <div class="absolute -top-4 -right-4 w-32 h-32 bg-primary-100 rounded-sm -z-10"></div>
                         <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-secondary-100 rounded-sm -z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="About Anani Office"
                             class="rounded-sm shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
 
@@ -372,7 +372,7 @@
     <section class="py-24 bg-white relative overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0 opacity-10">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="Background" class="w-full h-full object-cover">
         </div>
 

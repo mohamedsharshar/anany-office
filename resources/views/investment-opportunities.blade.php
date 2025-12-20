@@ -61,7 +61,7 @@
                         }
                     },
                     backgroundImage: {
-                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80')",
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=50')",
                     }
                 }
             }
@@ -90,7 +90,7 @@
     <section class="relative min-h-[60vh] flex items-center overflow-hidden pt-24 pb-16 text-white"
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=50"
                 alt="Investment Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -158,7 +158,7 @@
             <div class="flex flex-col lg:flex-row items-center gap-16">
                 <div class="lg:w-1/2 reveal-on-scroll">
                     <div class="relative rounded-sm overflow-hidden shadow-2xl border-b-8 border-primary-600 group">
-                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80"
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=50"
                             alt="{{ __('investment.hospital_name') }}"
                             class="w-full h-[400px] object-cover transform group-hover:scale-110 transition-transform duration-700">
                         <div

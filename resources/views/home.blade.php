@@ -103,7 +103,7 @@
     <header class="relative min-h-screen flex items-center hero-gradient text-white overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="Hero Background" class="w-full h-full object-cover opacity-20">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/90 via-secondary-900/50 to-transparent"></div>
         </div>
@@ -256,7 +256,7 @@
                     </div>
                 </div>
                 <div class="relative reveal-on-scroll" style="transition-delay: 200ms;">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                         alt="About Us" class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block"></div>
                 </div>
@@ -425,7 +425,7 @@
 
     <!-- Investment Opportunities -->
     <section id="opportunities" class="py-24 bg-secondary-900 text-white relative overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=50"
             alt="Chart" class="absolute inset-0 w-full h-full object-cover opacity-10">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
         

@@ -52,7 +52,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50');
             background-size: cover;
             background-position: center;
             opacity: 0.15;

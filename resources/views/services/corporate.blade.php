@@ -61,7 +61,7 @@
                         }
                     },
                     backgroundImage: {
-                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80')",
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50')",
                     }
                 }
             }
@@ -91,7 +91,7 @@
     <section class="relative min-h-[65vh] flex items-center overflow-hidden pt-24 pb-20 text-white"
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80"
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=50"
                 alt="Corporate Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -193,7 +193,7 @@
                 </div>
                 <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
                     <div class="relative z-10">
-                        <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1932&q=80"
+                        <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1932&q=50"
                             alt="Corporate Office"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     </div>
@@ -460,7 +460,7 @@
                         </ul>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1632&q=80"
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="M&A" class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
                 </div>
@@ -488,7 +488,7 @@
                         </div>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Restructuring"
                             class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
@@ -538,7 +538,7 @@
                 </div>
                 <div class="reveal-on-scroll">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                             alt="Why Us"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>

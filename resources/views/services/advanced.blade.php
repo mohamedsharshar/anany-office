@@ -61,7 +61,7 @@
                         }
                     },
                     backgroundImage: {
-                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50')",
                     }
                 }
             }
@@ -91,7 +91,7 @@
     <section class="relative min-h-[65vh] flex items-center overflow-hidden pt-24 pb-20 text-white"
         style="background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 50%, #075985 100%);">
         <div class="absolute inset-0">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=80"
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=50"
                 alt="Advanced Services Background" class="w-full h-full object-cover opacity-15">
             <div class="absolute inset-0 bg-gradient-to-t from-secondary-950/80 to-transparent"></div>
         </div>
@@ -193,7 +193,7 @@
                 </div>
                 <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
                     <div class="relative z-10">
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1744&q=80"
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1744&q=50"
                             alt="Advanced Services"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     </div>
@@ -516,7 +516,7 @@
                 </div>
                 <div class="reveal-on-scroll">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80"
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Standards"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>
