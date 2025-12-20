@@ -1,5 +1,8 @@
 <!-- Professional Responsive Navbar -->
-<nav id="navbar" class="fixed w-full z-50 bg-blue-900 shadow-lg transition-all duration-300"
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg">
+    {{ app()->getLocale() == 'ar' ? 'تخطي إلى المحتوى الرئيسي' : 'Skip to main content' }}
+</a>
+<nav id="navbar" class="fixed w-full z-50 bg-blue-900 shadow-lg transition-all duration-300" role="navigation" aria-label="{{ app()->getLocale() == 'ar' ? 'القائمة الرئيسية' : 'Main navigation' }}"
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
     <div class="w-full px-6 lg:px-10 xl:px-12">
         <div class="flex justify-between items-center h-16 lg:h-20">
@@ -18,11 +21,11 @@
 
                 <!-- Services Dropdown -->
                 <div class="relative group">
-                    <button class="nav-link px-3 py-2 text-white hover:text-blue-200 hover:bg-white/10 rounded-lg font-medium transition-all text-sm flex items-center gap-1">
+                    <button class="nav-link px-3 py-2 text-white hover:text-blue-200 hover:bg-white/10 rounded-lg font-medium transition-all text-sm flex items-center gap-1" aria-haspopup="true" aria-expanded="false">
                         {{ __('nav.services') }}
                         <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
                     </button>
-                    <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute top-full {{ app()->getLocale() == 'ar' ? 'right-0' : 'left-0' }} mt-1 w-64 bg-white rounded-xl shadow-2xl py-2 border border-gray-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                    <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute top-full {{ app()->getLocale() == 'ar' ? 'right-0' : 'left-0' }} mt-1 w-64 bg-white rounded-xl shadow-2xl py-2 border border-gray-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0" role="menu">
                         <a href="{{ route('services.audit') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                             <i data-lucide="file-check" class="w-5 h-5 text-blue-500"></i>
                             <span>{{ __('nav.audit') }}</span>
@@ -153,7 +156,7 @@
             </div>
 
             <!-- Mobile Menu Button -->
-            <button id="menu-btn" class="xl:hidden flex items-center justify-center w-10 h-10 text-white hover:bg-white/10 rounded-lg transition-all" aria-label="Toggle menu">
+            <button id="menu-btn" class="xl:hidden flex items-center justify-center w-10 h-10 text-white hover:bg-white/10 rounded-lg transition-all" aria-label="{{ app()->getLocale() == 'ar' ? 'فتح القائمة' : 'Toggle menu' }}" aria-expanded="false" aria-controls="mobile-menu">
                 <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
             </button>
         </div>
