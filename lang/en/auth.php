@@ -15,6 +15,11 @@ return [
     'no_account' => 'Don\'t have an account?',
     'create_account' => 'Create New Account',
 
+    // Auth Errors
+    'failed' => 'These credentials do not match our records.',
+    'password_incorrect' => 'The provided password is incorrect.',
+    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+
     // Register
     'register_title' => 'Create New Account',
     'register_subtitle' => 'Join us and start your journey to financial success',
