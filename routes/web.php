@@ -2,10 +2,16 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\ZohoController;
 use Illuminate\Support\Facades\Route;
 
 // Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
+// Zoho CRM OAuth
+Route::get('/zoho/connect', [ZohoController::class, 'redirect'])->name('zoho.connect');
+Route::get('/zoho/callback', [ZohoController::class, 'callback'])->name('zoho.callback');
+Route::get('/zoho/status', [ZohoController::class, 'status'])->name('zoho.status');
 
 Route::get('/', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('home');
 

@@ -4,11 +4,19 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactSubmission;
+use App\Services\ZohoCRMService;
 use Illuminate\Http\Request;
 
 
 class ContactController extends Controller
 {
+    protected $zohoService;
+
+    public function __construct(ZohoCRMService $zohoService)
+    {
+        $this->zohoService = $zohoService;
+    }
+
     public function index()
     {
         return view('contact');
@@ -45,6 +53,16 @@ class ContactController extends Controller
             'service_interested_in' => $validated['service_interested_in'] ?? null,
             'ip_address' => $request->ip(),
         ]);
+
+        // Send to Zoho CRM
+        if ($this->zohoService->isConnected()) {
+            $this->zohoService->createContact([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'message' => ($validated['subject'] ?? '') . "\n\n" . $validated['message'],
+            ]);
+        }
 
         if ($request->expectsJson()) {
             return response()->json([

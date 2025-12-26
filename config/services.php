@@ -38,9 +38,10 @@ return [
     'zoho' => [
         'client_id' => env('ZOHO_CLIENT_ID'),
         'client_secret' => env('ZOHO_CLIENT_SECRET'),
-        'refresh_token' => env('ZOHO_REFRESH_TOKEN'),
-        'accounts_url' => env('ZOHO_ACCOUNTS_URL'),
-        'api_base' => env('ZOHO_API_BASE'),
+        'redirect_uri' => env('ZOHO_REDIRECT_URI'),
+        'accounts_url' => env('ZOHO_ACCOUNTS_URL', 'https://accounts.zoho.com'),
+        'api_url' => env('ZOHO_API_URL', 'https://www.zohoapis.com'),
+        'org_id' => env('ZOHO_ORG_ID'),
     ],
 
 

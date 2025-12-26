@@ -4,11 +4,19 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\QuoteRequest;
+use App\Services\ZohoCRMService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class QuoteRequestController extends Controller
 {
+    protected $zohoService;
+
+    public function __construct(ZohoCRMService $zohoService)
+    {
+        $this->zohoService = $zohoService;
+    }
+
     public function create()
     {
         return view('frontend.quote.index');
@@ -44,6 +52,21 @@ class QuoteRequestController extends Controller
             'file_path' => $filePath,
             'ip_address' => $request->ip(),
         ]);
+
+        // Send to Zoho CRM
+        if ($this->zohoService->isConnected()) {
+            $description = "Quote Request\n";
+            $description .= "Company: " . ($validated['company'] ?? 'N/A') . "\n";
+            $description .= "Service: " . ($validated['service_type'] ?? 'N/A') . "\n";
+            $description .= "Message: " . ($validated['message'] ?? 'N/A');
+
+            $this->zohoService->createContact([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'phone' => $validated['phone'],
+                'message' => $description,
+            ]);
+        }
 
         if ($request->expectsJson()) {
             return response()->json([
