@@ -184,6 +184,12 @@
                             {{ $message->service_type ?? $message->service_interested_in }}
                         </p>
                         @endif
+                        @if($message->message_type == 'quote' && $message->file_path)
+                        <p class="text-sm text-green-600 mb-1">
+                            <i data-lucide="paperclip" class="w-4 h-4 inline"></i>
+                            {{ __('admin.has_attachment') }}
+                        </p>
+                        @endif
                         @if($message->message)
                         <p class="text-gray-600 text-sm line-clamp-2">{{ Str::limit($message->message, 150) }}</p>
                         @endif

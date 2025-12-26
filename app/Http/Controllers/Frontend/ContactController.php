@@ -60,7 +60,10 @@ class ContactController extends Controller
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'phone' => $validated['phone'],
-                'message' => ($validated['subject'] ?? '') . "\n\n" . $validated['message'],
+                'subject' => $validated['subject'] ?? null,
+                'message' => $validated['message'],
+                'service_type' => $validated['service_interested_in'] ?? null,
+                'source' => 'Contact Form',
             ]);
         }
 

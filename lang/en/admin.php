@@ -134,6 +134,7 @@ return [
     'message_content' => 'Message Content',
     'attachments' => 'Attachments',
     'click_to_download' => 'Click to download',
+    'has_attachment' => 'Has attachment',
     'additional_info' => 'Additional Information',
     'received_at' => 'Received At',
     'ip_address' => 'IP Address',

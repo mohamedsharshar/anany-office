@@ -140,6 +140,40 @@ class ZohoCRMService
         $firstName = $nameParts[0] ?? '';
         $lastName = $nameParts[1] ?? $nameParts[0] ?? 'Contact';
 
+        // Build description with all details
+        $description = "";
+        
+        // Add source
+        if (!empty($data['source'])) {
+            $description .= "Source: " . $data['source'] . "\n";
+            $description .= "--------------------\n";
+        }
+        
+        // Add company if exists
+        if (!empty($data['company'])) {
+            $description .= "Company: " . $data['company'] . "\n";
+        }
+        
+        // Add service type if exists
+        if (!empty($data['service_type'])) {
+            $description .= "Service: " . $data['service_type'] . "\n";
+        }
+        
+        // Add subject if exists
+        if (!empty($data['subject'])) {
+            $description .= "Subject: " . $data['subject'] . "\n";
+        }
+        
+        // Add message
+        if (!empty($data['message'])) {
+            $description .= "\nMessage:\n" . $data['message'] . "\n";
+        }
+        
+        // Add file URL if exists
+        if (!empty($data['file_url'])) {
+            $description .= "\nAttached File: " . $data['file_url'] . "\n";
+        }
+
         $contactData = [
             'data' => [
                 [
@@ -147,8 +181,8 @@ class ZohoCRMService
                     'Last_Name' => $lastName,
                     'Email' => $data['email'] ?? '',
                     'Phone' => $data['phone'] ?? '',
-                    'Description' => $data['message'] ?? '',
-                    'Lead_Source' => 'Website',
+                    'Description' => $description,
+                    'Lead_Source' => $data['source'] ?? 'Website',
                 ]
             ]
         ];

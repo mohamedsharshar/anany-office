@@ -134,6 +134,7 @@ return [
     'message_content' => 'محتوى الرسالة',
     'attachments' => 'المرفقات',
     'click_to_download' => 'اضغط للتحميل',
+    'has_attachment' => 'يحتوي على مرفق',
     'additional_info' => 'معلومات إضافية',
     'received_at' => 'تاريخ الاستلام',
     'ip_address' => 'عنوان IP',

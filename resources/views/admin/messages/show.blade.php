@@ -120,14 +120,23 @@
                 <i data-lucide="paperclip" class="w-5 h-5 text-blue-600"></i>
                 {{ __('admin.attachments') }}
             </h4>
-            <a href="{{ asset('storage/' . $message->file_path) }}" target="_blank" 
+            <a href="{{ $message->file_path }}" target="_blank" download
                 class="inline-flex items-center gap-3 px-4 py-3 bg-gray-50 hover:bg-gray-100 rounded-xl transition-colors">
                 <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <i data-lucide="file" class="w-5 h-5 text-blue-600"></i>
+                    @php
+                        $extension = pathinfo($message->file_path, PATHINFO_EXTENSION);
+                        $icon = match(strtolower($extension)) {
+                            'pdf' => 'file-text',
+                            'doc', 'docx' => 'file-text',
+                            'jpg', 'jpeg', 'png' => 'image',
+                            default => 'file'
+                        };
+                    @endphp
+                    <i data-lucide="{{ $icon }}" class="w-5 h-5 text-blue-600"></i>
                 </div>
                 <div>
                     <p class="font-medium text-gray-900">{{ basename($message->file_path) }}</p>
-                    <p class="text-sm text-gray-500">{{ __('admin.click_to_download') }}</p>
+                    <p class="text-sm text-gray-500">{{ strtoupper($extension) }} {{ __('admin.click_to_download') }}</p>
                 </div>
                 <i data-lucide="download" class="w-5 h-5 text-gray-400"></i>
             </a>

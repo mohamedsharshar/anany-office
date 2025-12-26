@@ -55,16 +55,15 @@ class QuoteRequestController extends Controller
 
         // Send to Zoho CRM
         if ($this->zohoService->isConnected()) {
-            $description = "Quote Request\n";
-            $description .= "Company: " . ($validated['company'] ?? 'N/A') . "\n";
-            $description .= "Service: " . ($validated['service_type'] ?? 'N/A') . "\n";
-            $description .= "Message: " . ($validated['message'] ?? 'N/A');
-
             $this->zohoService->createContact([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'phone' => $validated['phone'],
-                'message' => $description,
+                'company' => $validated['company'] ?? null,
+                'service_type' => $validated['service_type'] ?? null,
+                'message' => $validated['message'] ?? null,
+                'file_url' => $filePath ? url($filePath) : null,
+                'source' => 'Quote Request',
             ]);
         }
 
