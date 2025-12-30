@@ -99,6 +99,11 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::post('/achievements/{achievement}/toggle-publish', [\App\Http\Controllers\Admin\AchievementController::class, 'togglePublish'])->name('achievements.toggle-publish');
     Route::post('/achievements/{achievement}/toggle-featured', [\App\Http\Controllers\Admin\AchievementController::class, 'toggleFeatured'])->name('achievements.toggle-featured');
 
+    // Admin Profile
+    Route::get('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [\App\Http\Controllers\Admin\ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [\App\Http\Controllers\Admin\ProfileController::class, 'updatePassword'])->name('profile.password');
+
     // Knowledge Center Management
     Route::resource('knowledge-center', \App\Http\Controllers\Admin\KnowledgeCenterController::class)->parameters([
         'knowledge-center' => 'article'

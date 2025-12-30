@@ -155,7 +155,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <a href="{{ route('admin.profile.edit') }}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
                                         <i data-lucide="user" class="w-4 h-4 {{ app()->getLocale() == 'ar' ? 'ml-2' : 'mr-2' }}"></i>
                                         {{ __('admin.profile') }}
                                     </a>
@@ -276,7 +276,7 @@
     </div>
 
     <!-- Alpine.js - load before use -->
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+    <script src="https://unpkg.com/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
 
     <script>
         // Global state for confirmation modal
@@ -293,45 +293,62 @@
                 notifOpen: false,
                 userOpen: false,
                 messages: [],
-                unreadCount: 0,
+                unreadCount: {{ \App\Models\ContactSubmission::unread()->count() + \App\Models\QuoteRequest::unread()->count() + \App\Models\InvestmentRequest::unread()->count() }},
                 loading: false,
                 toast: { show: false, message: '', type: 'success' },
                 confirmModal: window.confirmModalState,
+                pollingInterval: null,
                 
                 init() {
                     // Make this instance globally accessible
                     window.adminApp = this;
                     
-                    // Initial fetch
-                    this.fetchUnreadCount();
-                    
-                    // Real-time polling - check every 10 seconds for new messages
-                    this.startPolling();
-                    
-                    // Initialize icons
+                    // Initialize icons first
                     this.$nextTick(() => {
                         if (typeof lucide !== 'undefined') lucide.createIcons();
                     });
+                    
+                    // Start polling after a short delay to ensure everything is ready
+                    setTimeout(() => {
+                        this.startPolling();
+                    }, 1000);
                 },
                 
                 startPolling() {
-                    // Poll for unread count every 10 seconds
-                    setInterval(() => {
+                    // Clear any existing interval
+                    if (this.pollingInterval) {
+                        clearInterval(this.pollingInterval);
+                    }
+                    
+                    // Poll for unread count every 5 seconds (more responsive)
+                    this.pollingInterval = setInterval(() => {
                         this.fetchUnreadCount();
-                    }, 10000);
+                    }, 5000);
                 },
                 
                 async fetchUnreadCount() {
                     try {
                         const res = await fetch('{{ route('admin.messages.unread-count') }}', {
-                            headers: { 'Accept': 'application/json' }
+                            headers: { 
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            credentials: 'same-origin'
                         });
+                        
+                        if (!res.ok) {
+                            console.error('Unread count fetch failed:', res.status);
+                            return;
+                        }
+                        
                         const data = await res.json();
                         const newCount = data.count || 0;
                         
                         // Show notification if count increased
-                        if (newCount > this.unreadCount && this.unreadCount > 0) {
+                        if (newCount > this.unreadCount) {
                             this.showToast('{{ __("admin.new_message_received") }}', 'success');
+                            // Play notification sound (optional)
+                            // this.playNotificationSound();
                         }
                         
                         this.unreadCount = newCount;
