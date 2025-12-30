@@ -22,8 +22,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+            'no-cache' => \App\Http\Middleware\NoCacheHeaders::class,
         ]);
 
+        // Apply no-cache to all authenticated routes
+        $middleware->appendToGroup('auth', [
+            \App\Http\Middleware\NoCacheHeaders::class,
+        ]);
 
     })
     ->withExceptions(function (Exceptions $exceptions): void {
