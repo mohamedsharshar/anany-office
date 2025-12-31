@@ -71,4 +71,10 @@ Route::prefix('frontend')->name('api.frontend.')->group(function () {
     Route::get('home/investment-opportunities', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'investmentOpportunities']);
     Route::get('home/statistics', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'statistics']);
     Route::get('home/why-choose-us', [\App\Http\Controllers\Api\Frontend\HomeController::class, 'whyChooseUs']);
+
+    // Public Contact Forms (No Auth Required)
+    Route::post('contact', [\App\Http\Controllers\Api\Frontend\ContactController::class, 'store']);
+    Route::post('quote-request', [\App\Http\Controllers\Api\Frontend\QuoteRequestController::class, 'store']);
+    Route::post('investment-request', [\App\Http\Controllers\Api\Frontend\InvestmentRequestController::class, 'store']);
+    Route::post('newsletter', [\App\Http\Controllers\Api\Frontend\NewsletterController::class, 'store']);
 });
