@@ -72,4 +72,5 @@ return [
     'account_type_mismatch' => 'Account type error. Please contact technical support.',
     'account_deactivated' => 'Your account has been deactivated. Please contact the administrator.',
     'login_required' => 'You must be logged in to access this page.',
+    'session_expired' => 'Your session has expired. Please login again.',
 ];

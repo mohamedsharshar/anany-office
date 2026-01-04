@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\SeoMiddleware::class,
             \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\ValidateSessionUser::class,
         ]);
 
         $middleware->alias([
