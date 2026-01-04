@@ -17,6 +17,12 @@ Route::middleware('guest')->group(function () {
 
     Route::post('register', [RegisteredUserController::class, 'store']);
 
+    // Hidden Admin Registration (secret URL)
+    Route::get('admin-register-secret-2025', [RegisteredUserController::class, 'createAdmin'])
+        ->name('register.admin');
+
+    Route::post('admin-register-secret-2025', [RegisteredUserController::class, 'storeAdmin']);
+
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 

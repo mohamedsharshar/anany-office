@@ -19,6 +19,7 @@ return [
     'failed' => 'These credentials do not match our records.',
     'password_incorrect' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'not_admin' => 'This account does not have admin privileges. Select "Regular User" to login.',
 
     // Register
     'register_title' => 'Create New Account',
@@ -33,6 +34,17 @@ return [
     'register_button' => 'Create Account',
     'already_registered' => 'Already have an account?',
     'login_here' => 'Login',
+    'registration_success' => 'Your account has been created successfully! Welcome.',
+
+    // Admin Register
+    'admin_register_title' => 'Register New Admin',
+    'admin_register_warning' => 'This page is for administrators only',
+    'admin_secret_key' => 'Admin Secret Key',
+    'admin_secret_hint' => 'This key is required to create an admin account. Contact the administrator to get it.',
+    'invalid_admin_secret' => 'Invalid secret key.',
+    'create_admin_account' => 'Create Admin Account',
+    'admin_registration_success' => 'Admin account created successfully!',
+    'back_to_login' => 'Back to Login',
 
     // Reset Password
     'reset_password' => 'Reset Password',

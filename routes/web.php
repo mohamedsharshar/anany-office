@@ -117,9 +117,17 @@ Route::middleware(['auth', 'verified', 'role:admin', 'no-cache'])->prefix('admin
     Route::post('/faqs/{faq}/toggle-active', [\App\Http\Controllers\Admin\FaqController::class, 'toggleActive'])->name('faqs.toggle-active');
 });
 
-// Redirect old dashboard route to new admin dashboard
+// User Dashboard - redirect based on role
 Route::get('/dashboard', function () {
-    return redirect()->route('admin.dashboard');
+    $user = auth()->user();
+    
+    // If user has admin role, redirect to admin dashboard
+    if ($user->hasRole('admin')) {
+        return redirect()->route('admin.dashboard');
+    }
+    
+    // For regular users, show user dashboard or redirect to home
+    return redirect()->route('home')->with('info', 'مرحباً بك! يمكنك تصفح خدماتنا.');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'no-cache'])->group(function () {

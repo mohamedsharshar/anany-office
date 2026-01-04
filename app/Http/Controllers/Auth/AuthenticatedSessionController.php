@@ -28,12 +28,26 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Redirect based on user type
         $user = Auth::user();
-        if ($user->hasRole('admin')) {
-            return redirect()->intended(route('dashboard', absolute: false));
+        $selectedType = $request->input('user_type', 'user');
+
+        // If user selected admin but doesn't have admin role
+        if ($selectedType === 'admin' && !$user->hasRole('admin')) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            
+            return redirect()->route('login')
+                ->withErrors(['user_type' => __('auth.not_admin')])
+                ->withInput(['email' => $request->email, 'user_type' => 'admin']);
         }
 
+        // Redirect based on selected user type
+        if ($selectedType === 'admin' && $user->hasRole('admin')) {
+            return redirect()->intended(route('admin.dashboard', absolute: false));
+        }
+
+        // Regular user - redirect to home
         return redirect()->intended(route('home', absolute: false));
     }
 

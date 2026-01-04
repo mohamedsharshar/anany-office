@@ -19,6 +19,7 @@ return [
     'failed' => 'بيانات الاعتماد هذه غير متطابقة مع سجلاتنا.',
     'password_incorrect' => 'كلمة المرور المقدمة غير صحيحة.',
     'throttle' => 'عدد كبير جداً من محاولات تسجيل الدخول. يرجى المحاولة مرة أخرى بعد :seconds ثانية.',
+    'not_admin' => 'هذا الحساب ليس لديه صلاحيات مدير. اختر "مستخدم عادي" للدخول.',
 
     // Register
     'register_title' => 'إنشاء حساب جديد',
@@ -33,6 +34,17 @@ return [
     'register_button' => 'إنشاء حساب',
     'already_registered' => 'لديك حساب بالفعل؟',
     'login_here' => 'تسجيل الدخول',
+    'registration_success' => 'تم إنشاء حسابك بنجاح! مرحباً بك.',
+
+    // Admin Register
+    'admin_register_title' => 'تسجيل مدير جديد',
+    'admin_register_warning' => 'صفحة مخصصة للمديرين فقط',
+    'admin_secret_key' => 'المفتاح السري للمدير',
+    'admin_secret_hint' => 'هذا المفتاح مطلوب لإنشاء حساب مدير. تواصل مع المسؤول للحصول عليه.',
+    'invalid_admin_secret' => 'المفتاح السري غير صحيح.',
+    'create_admin_account' => 'إنشاء حساب مدير',
+    'admin_registration_success' => 'تم إنشاء حساب المدير بنجاح!',
+    'back_to_login' => 'العودة لتسجيل الدخول',
 
     // Reset Password
     'reset_password' => 'إعادة تعيين كلمة المرور',
