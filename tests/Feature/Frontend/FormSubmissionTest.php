@@ -28,13 +28,19 @@ class FormSubmissionTest extends TestCase
 
     public function test_contact_form_validation_error()
     {
-        $response = $this->post(route('contact.submit'), [
+        // Create and authenticate a user first (contact form requires auth)
+        $user = \App\Models\User::factory()->create([
+            'email_verified_at' => now(),
+        ]);
+        
+        $response = $this->actingAs($user)->post(route('contact.submit'), [
             'name' => '', // Empty name
             'email' => 'invalid-email',
             'message' => '',
+            'phone' => '', // Phone is also required
         ]);
 
-        $response->assertSessionHasErrors(['name', 'email', 'message']);
+        $response->assertSessionHasErrors(['name', 'email', 'message', 'phone']);
     }
 
     public function test_investment_request_submission_success()
