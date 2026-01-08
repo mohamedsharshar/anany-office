@@ -11,9 +11,20 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
+    /**
+     * Ensure role exists, create if not
+     */
+    private function ensureRoleExists(string $roleName): void
+    {
+        if (!Role::where('name', $roleName)->where('guard_name', 'web')->exists()) {
+            Role::create(['name' => $roleName, 'guard_name' => 'web']);
+        }
+    }
+
     /**
      * Display the registration view for regular users.
      */
@@ -43,7 +54,8 @@ class RegisteredUserController extends Controller
             'is_active' => true,
         ]);
 
-        // Assign 'user' role to regular users
+        // Ensure 'user' role exists and assign it
+        $this->ensureRoleExists('user');
         $user->assignRole('user');
 
         event(new Registered($user));
@@ -86,7 +98,8 @@ class RegisteredUserController extends Controller
             'is_active' => true,
         ]);
 
-        // Assign 'admin' role
+        // Ensure 'admin' role exists and assign it
+        $this->ensureRoleExists('admin');
         $user->assignRole('admin');
 
         event(new Registered($user));

@@ -19,6 +19,10 @@ php artisan view:clear
 echo "🗄️ Running migrations..."
 php artisan migrate --force
 
+# Seed roles and permissions (important!)
+echo "👥 Seeding roles and permissions..."
+php artisan db:seed --class=RolesAndPermissionsSeeder --force
+
 # Optimize for production
 echo "⚡ Optimizing for production..."
 php artisan config:cache
@@ -26,6 +30,10 @@ php artisan route:cache
 php artisan view:cache
 php artisan event:cache
 php artisan optimize
+
+# Create storage link if not exists
+echo "🔗 Creating storage link..."
+php artisan storage:link --force 2>/dev/null || true
 
 # Set permissions
 echo "🔐 Setting permissions..."

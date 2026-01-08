@@ -13,13 +13,16 @@ class RolesAndPermissionsSeeder extends Seeder
         // Reset cached roles and permissions
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // create permissions if needed, for now we just need roles for panel access
-        // Permission::create(['name' => 'edit articles']);
+        // Create roles only if they don't exist
+        if (!Role::where('name', 'admin')->exists()) {
+            Role::create(['name' => 'admin', 'guard_name' => 'web']);
+        }
 
-        // create roles and assign created permissions
-        $role = Role::create(['name' => 'admin']);
-        // $role->givePermissionTo('edit articles');
+        if (!Role::where('name', 'user')->exists()) {
+            Role::create(['name' => 'user', 'guard_name' => 'web']);
+        }
 
-        $role = Role::create(['name' => 'user']);
+        // Reset cache again after creating roles
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
     }
 }
