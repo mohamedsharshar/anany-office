@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             AchievementSeeder::class,
             InvestmentOpportunitySeeder::class,
             FaqSeeder::class,
-
+            KnowledgeCenterSeeder::class,
         ]);
     }
 }

@@ -273,7 +273,7 @@
 
                         <!-- Article Body -->
                         <div class="article-content text-secondary-700 reveal-on-scroll">
-                            {!! nl2br(e($article->content)) !!}
+                            {!! $article->content !!}
                         </div>
 
                         <!-- Share Buttons -->
