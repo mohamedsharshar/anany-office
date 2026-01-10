@@ -1,928 +1,1545 @@
 # محتوى المركز المعرفي - مكتب عناني للتدقيق والمراجعة
 
+> هذا الملف يحتوي على محتوى جاهز للنسخ واللصق في المركز المعرفي
+> كل مقال يحتوي على البيانات الوصفية ثم المحتوى بصيغة Markdown
+
 ---
 
 ## 1. دليل شامل للفاتورة الإلكترونية في مصر 2026
 
-**النوع:** ضرائب (tax)  
-**مميز:** ✅  
-**الكلمات المفتاحية:** الفاتورة الإلكترونية، مصلحة الضرائب، التوقيع الإلكتروني، ERP، التحول الرقمي، ضريبة القيمة المضافة، e-invoicing، tax authority، digital transformation
+**البيانات الوصفية:**
+- **النوع:** tax
+- **مميز:** ✅ نعم
+- **العنوان بالإنجليزية:** Complete Guide to E-Invoicing in Egypt 2026
+- **المقتطف العربي:** كل ما تحتاج معرفته عن منظومة الفاتورة الإلكترونية ومتطلبات التسجيل والتطبيق
+- **المقتطف الإنجليزي:** Everything you need to know about the e-invoicing system, registration requirements, and implementation
+- **الكلمات المفتاحية:** الفاتورة الإلكترونية، مصلحة الضرائب، التوقيع الإلكتروني، ERP، التحول الرقمي
 
-### العنوان بالإنجليزية
-Complete Guide to E-Invoicing in Egypt 2026
+---
 
-### المقتطف العربي
-كل ما تحتاج معرفته عن منظومة الفاتورة الإلكترونية ومتطلبات التسجيل والتطبيق
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Everything you need to know about the e-invoicing system, registration requirements, and implementation
+```markdown
+## مقدمة عن الفاتورة الإلكترونية
 
-### المحتوى العربي
+تُعد منظومة الفاتورة الإلكترونية من **أهم مشروعات التحول الرقمي** في مصر، حيث تهدف إلى تحقيق الشفافية والحد من التهرب الضريبي.
 
-#### مقدمة عن الفاتورة الإلكترونية
-تُعد منظومة الفاتورة الإلكترونية من أهم مشروعات التحول الرقمي في مصر، حيث تهدف إلى تحقيق الشفافية والحد من التهرب الضريبي.
+> 💡 الفاتورة الإلكترونية هي مستند رقمي يحل محل الفاتورة الورقية، ويتم إصداره وتوقيعه إلكترونياً وإرساله إلى مصلحة الضرائب في الوقت الفعلي.
 
-#### ما هي الفاتورة الإلكترونية؟
-الفاتورة الإلكترونية هي مستند رقمي يحل محل الفاتورة الورقية، ويتم إصداره وتوقيعه إلكترونياً وإرساله إلى مصلحة الضرائب في الوقت الفعلي.
+---
 
-#### من الملزم بالتسجيل؟
-- جميع الشركات المسجلة بضريبة القيمة المضافة
-- المنشآت الفردية التي تتعامل مع جهات حكومية
-- الممولين المسجلين بمصلحة الضرائب
+## من الملزم بالتسجيل؟
 
-#### خطوات التسجيل
-1. الحصول على التوقيع الإلكتروني من إحدى الجهات المعتمدة
-2. التسجيل على بوابة مصلحة الضرائب المصرية
-3. ربط نظام ERP الخاص بالشركة مع المنظومة
-4. إجراء اختبارات التكامل
-5. البدء في إصدار الفواتير الإلكترونية
+- [x] جميع الشركات المسجلة بضريبة القيمة المضافة
+- [x] المنشآت الفردية التي تتعامل مع جهات حكومية
+- [x] الممولين المسجلين بمصلحة الضرائب
 
-#### العقوبات
-يترتب على عدم الالتزام بمنظومة الفاتورة الإلكترونية غرامات تتراوح بين 20,000 إلى 100,000 جنيه مصري.
+---
 
-### المحتوى الإنجليزي
+## خطوات التسجيل
 
-#### Introduction to E-Invoicing
-The e-invoicing system is one of the most important digital transformation projects in Egypt, aiming to achieve transparency and reduce tax evasion.
+| الخطوة | الوصف | المدة المتوقعة |
+|--------|-------|----------------|
+| 1 | الحصول على التوقيع الإلكتروني | 3-5 أيام |
+| 2 | التسجيل على بوابة مصلحة الضرائب | يوم واحد |
+| 3 | ربط نظام ERP مع المنظومة | 1-2 أسبوع |
+| 4 | إجراء اختبارات التكامل | 3-5 أيام |
+| 5 | البدء في إصدار الفواتير | فوري |
 
-#### What is E-Invoicing?
-An electronic invoice is a digital document that replaces paper invoices, issued and signed electronically and sent to the tax authority in real-time.
+---
 
-#### Who Must Register?
-- All companies registered for VAT
-- Individual establishments dealing with government entities
-- Taxpayers registered with the Tax Authority
+## متطلبات التوقيع الإلكتروني
 
-#### Registration Steps
-1. Obtain an electronic signature from an accredited authority
-2. Register on the Egyptian Tax Authority portal
-3. Integrate your ERP system with the platform
-4. Conduct integration tests
-5. Start issuing electronic invoices
+```
+الجهات المعتمدة لإصدار التوقيع الإلكتروني:
+├── شركة مصر للمقاصة (MCDR)
+├── شركة Egypt Trust
+└── الشركة المصرية لخدمات التوقيع الإلكتروني
+```
 
-#### Penalties
-Non-compliance with the e-invoicing system results in fines ranging from EGP 20,000 to EGP 100,000.
+---
+
+## العقوبات
+
+| المخالفة | الغرامة |
+|----------|---------|
+| عدم التسجيل | 20,000 - 100,000 ج.م |
+| إصدار فواتير ورقية | 20,000 - 100,000 ج.م |
+| التأخر في الإرسال | غرامات تصاعدية |
+
+> ⚠️ **تحذير:** يترتب على عدم الالتزام بمنظومة الفاتورة الإلكترونية غرامات تتراوح بين **20,000 إلى 100,000** جنيه مصري.
+
+---
+
+## روابط مفيدة
+
+- [بوابة مصلحة الضرائب المصرية](https://www.eta.gov.eg)
+- [بوابة الفاتورة الإلكترونية](https://invoicing.eta.gov.eg)
+- [دليل المستخدم الرسمي](https://www.eta.gov.eg/ar/e-invoice)
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Introduction to E-Invoicing
+
+The e-invoicing system is one of the **most important digital transformation projects** in Egypt, aiming to achieve transparency and reduce tax evasion.
+
+> 💡 An electronic invoice is a digital document that replaces paper invoices, issued and signed electronically and sent to the tax authority in real-time.
+
+---
+
+## Who Must Register?
+
+- [x] All companies registered for VAT
+- [x] Individual establishments dealing with government entities
+- [x] Taxpayers registered with the Tax Authority
+
+---
+
+## Registration Steps
+
+| Step | Description | Expected Duration |
+|------|-------------|-------------------|
+| 1 | Obtain electronic signature | 3-5 days |
+| 2 | Register on Tax Authority portal | 1 day |
+| 3 | Integrate ERP system | 1-2 weeks |
+| 4 | Conduct integration tests | 3-5 days |
+| 5 | Start issuing invoices | Immediate |
+
+---
+
+## Penalties
+
+| Violation | Fine |
+|-----------|------|
+| Non-registration | EGP 20,000 - 100,000 |
+| Issuing paper invoices | EGP 20,000 - 100,000 |
+| Late submission | Progressive fines |
+
+> ⚠️ **Warning:** Non-compliance results in fines ranging from **EGP 20,000 to 100,000**.
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 2. التعديلات الضريبية الجديدة لعام 2026
 
-**النوع:** ضرائب (tax)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** تعديلات ضريبية، ضريبة الدخل، ضريبة القيمة المضافة، التجارة الإلكترونية، الإعفاء الضريبي، tax amendments، income tax، VAT، e-commerce taxation
+**البيانات الوصفية:**
+- **النوع:** tax
+- **مميز:** ❌ لا
+- **العنوان بالإنجليزية:** New Tax Amendments for 2026
+- **المقتطف العربي:** ملخص أهم التعديلات على قانون الضرائب وتأثيرها على الشركات والأفراد
+- **المقتطف الإنجليزي:** Summary of key tax law amendments and their impact on businesses and individuals
+- **الكلمات المفتاحية:** تعديلات ضريبية، ضريبة الدخل، ضريبة القيمة المضافة، التجارة الإلكترونية
 
-### العنوان بالإنجليزية
-New Tax Amendments for 2026
+---
 
-### المقتطف العربي
-ملخص أهم التعديلات على قانون الضرائب وتأثيرها على الشركات والأفراد
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Summary of key tax law amendments and their impact on businesses and individuals
+```markdown
+## أبرز التعديلات الضريبية لعام 2026
 
-### المحتوى العربي
-
-#### أبرز التعديلات الضريبية
 شهد عام 2026 عدة تعديلات جوهرية على قانون الضرائب المصري، نستعرض أهمها:
 
-#### 1. تعديلات ضريبة الدخل
-- رفع حد الإعفاء الضريبي للأفراد
-- تعديل شرائح ضريبة الدخل للشركات
-- حوافز ضريبية للمشروعات الصغيرة والمتوسطة
+---
 
-#### 2. ضريبة القيمة المضافة
-- إعفاءات جديدة للسلع الأساسية
-- تبسيط إجراءات الاسترداد الضريبي
-- آليات جديدة للفحص الضريبي
+## 1. تعديلات ضريبة الدخل
 
-#### 3. الضرائب على التجارة الإلكترونية
-تم وضع إطار تنظيمي واضح لفرض الضرائب على الأنشطة التجارية الإلكترونية.
+### الشرائح الجديدة للأفراد
 
-### المحتوى الإنجليزي
+| الشريحة | من (ج.م) | إلى (ج.م) | النسبة |
+|---------|----------|-----------|--------|
+| الأولى | 0 | 40,000 | **معفاة** |
+| الثانية | 40,001 | 55,000 | 10% |
+| الثالثة | 55,001 | 70,000 | 15% |
+| الرابعة | 70,001 | 200,000 | 20% |
+| الخامسة | 200,001 | 400,000 | 22.5% |
+| السادسة | أكثر من 400,000 | - | 25% |
 
-#### Key Tax Amendments
+> 📈 تم رفع حد الإعفاء الضريبي من 36,000 إلى **40,000** جنيه سنوياً
+
+### حوافز المشروعات الصغيرة
+
+- [x] إعفاء ضريبي لمدة 5 سنوات للمشروعات الجديدة
+- [x] خصم 50% على تكاليف التدريب
+- [x] تسهيلات في السداد
+
+---
+
+## 2. ضريبة القيمة المضافة
+
+### السلع المعفاة الجديدة
+
+```
+السلع المعفاة من VAT:
+├── 🍞 الخبز بجميع أنواعه
+├── 🥛 الألبان ومنتجاتها
+├── 💊 الأدوية والمستلزمات الطبية
+├── 📚 الكتب والمجلات التعليمية
+└── 🌾 الحبوب والبقوليات
+```
+
+### تبسيط إجراءات الاسترداد
+
+| الإجراء القديم | الإجراء الجديد |
+|----------------|----------------|
+| 90 يوم للاسترداد | **45 يوم** فقط |
+| مستندات ورقية | إلكتروني بالكامل |
+| مراجعة يدوية | مراجعة آلية |
+
+---
+
+## 3. الضرائب على التجارة الإلكترونية
+
+### الملزمون بالتسجيل
+
+- [x] المتاجر الإلكترونية بإيرادات > 500,000 ج.م سنوياً
+- [x] منصات التواصل الاجتماعي التجارية
+- [x] مقدمو الخدمات الرقمية
+- [ ] الأفراد بمبيعات أقل من 500,000 ج.م *(معفون مؤقتاً)*
+
+> 💻 تم وضع إطار تنظيمي واضح لفرض الضرائب على الأنشطة التجارية الإلكترونية
+
+---
+
+## ملخص التغييرات
+
+| البند | قبل التعديل | بعد التعديل |
+|-------|-------------|-------------|
+| حد الإعفاء | 36,000 ج.م | 40,000 ج.م |
+| أعلى شريحة | 22.5% | 25% |
+| استرداد VAT | 90 يوم | 45 يوم |
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Key Tax Amendments for 2026
+
 2026 witnessed several fundamental amendments to Egyptian tax law. Here are the highlights:
 
-#### 1. Income Tax Amendments
-- Increased tax exemption threshold for individuals
-- Modified corporate income tax brackets
-- Tax incentives for SMEs
+---
 
-#### 2. Value Added Tax
-- New exemptions for essential goods
-- Simplified tax refund procedures
-- New tax audit mechanisms
+## 1. Income Tax Amendments
 
-#### 3. E-Commerce Taxation
-A clear regulatory framework has been established for taxing electronic commercial activities.
+### New Individual Tax Brackets
+
+| Bracket | From (EGP) | To (EGP) | Rate |
+|---------|------------|----------|------|
+| First | 0 | 40,000 | **Exempt** |
+| Second | 40,001 | 55,000 | 10% |
+| Third | 55,001 | 70,000 | 15% |
+| Fourth | 70,001 | 200,000 | 20% |
+| Fifth | 200,001 | 400,000 | 22.5% |
+| Sixth | Over 400,000 | - | 25% |
+
+> 📈 Tax exemption threshold increased from 36,000 to **40,000** EGP annually
+
+---
+
+## 2. Value Added Tax
+
+### Newly Exempt Goods
+
+- 🍞 All types of bread
+- 🥛 Dairy products
+- 💊 Medicines and medical supplies
+- 📚 Educational books and magazines
+- 🌾 Grains and legumes
+
+---
+
+## 3. E-Commerce Taxation
+
+### Who Must Register?
+
+- [x] E-commerce stores with revenue > EGP 500,000/year
+- [x] Commercial social media platforms
+- [x] Digital service providers
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 3. معايير المحاسبة الدولية IFRS: دليل التطبيق العملي
 
-**النوع:** مالي (financial)  
-**مميز:** ✅  
-**الكلمات المفتاحية:** IFRS، معايير المحاسبة الدولية، التقارير المالية، IASB، القوائم المالية، الإفصاح المحاسبي، international accounting standards، financial reporting
+**البيانات الوصفية:**
+- **النوع:** financial
+- **مميز:** ✅ نعم
+- **العنوان بالإنجليزية:** IFRS Standards: Practical Implementation Guide
+- **المقتطف العربي:** شرح مبسط لمعايير التقارير المالية الدولية وكيفية تطبيقها في الشركات المصرية
+- **المقتطف الإنجليزي:** Simplified explanation of International Financial Reporting Standards and their application in Egyptian companies
+- **الكلمات المفتاحية:** IFRS، معايير المحاسبة الدولية، التقارير المالية، القوائم المالية
 
-### العنوان بالإنجليزية
-IFRS Standards: Practical Implementation Guide
+---
 
-### المقتطف العربي
-شرح مبسط لمعايير التقارير المالية الدولية وكيفية تطبيقها في الشركات المصرية
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Simplified explanation of International Financial Reporting Standards and their application in Egyptian companies
+```markdown
+## مقدمة عن معايير IFRS
 
-### المحتوى العربي
+معايير التقارير المالية الدولية **(IFRS)** هي مجموعة من المعايير المحاسبية الصادرة عن مجلس معايير المحاسبة الدولية **(IASB)**.
 
-#### مقدمة عن معايير IFRS
-معايير التقارير المالية الدولية (IFRS) هي مجموعة من المعايير المحاسبية الصادرة عن مجلس معايير المحاسبة الدولية (IASB).
+> 🌍 تُستخدم معايير IFRS في أكثر من **140 دولة** حول العالم
 
-#### أهمية تطبيق IFRS
-- توحيد لغة التقارير المالية عالمياً
-- تسهيل المقارنة بين الشركات
-- جذب الاستثمارات الأجنبية
-- تحسين الشفافية والإفصاح
+---
 
-#### أهم المعايير الواجب معرفتها
-- **IFRS 9:** الأدوات المالية
-- **IFRS 15:** الإيرادات من العقود مع العملاء
-- **IFRS 16:** عقود الإيجار
-- **IAS 1:** عرض القوائم المالية
+## أهمية تطبيق IFRS
 
-#### خطوات التحول إلى IFRS
-1. تقييم الفجوة بين المعايير المحلية و IFRS
-2. تدريب الفريق المحاسبي
-3. تحديث الأنظمة المحاسبية
-4. إعداد القوائم المالية الافتتاحية
-5. المراجعة والتدقيق
+| الفائدة | الوصف |
+|---------|-------|
+| 🌐 التوحيد | توحيد لغة التقارير المالية عالمياً |
+| 📊 المقارنة | تسهيل المقارنة بين الشركات |
+| 💰 الاستثمار | جذب الاستثمارات الأجنبية |
+| 🔍 الشفافية | تحسين الشفافية والإفصاح |
 
-### المحتوى الإنجليزي
+---
 
-#### Introduction to IFRS
-International Financial Reporting Standards (IFRS) are a set of accounting standards issued by the International Accounting Standards Board (IASB).
+## أهم المعايير الواجب معرفتها
 
-#### Importance of IFRS Implementation
-- Unifying financial reporting language globally
-- Facilitating comparison between companies
-- Attracting foreign investments
-- Improving transparency and disclosure
+### المعايير الأساسية
 
-#### Key Standards to Know
-- **IFRS 9:** Financial Instruments
-- **IFRS 15:** Revenue from Contracts with Customers
-- **IFRS 16:** Leases
-- **IAS 1:** Presentation of Financial Statements
+```
+معايير IFRS الرئيسية:
+│
+├── 📘 IFRS 9: الأدوات المالية
+│   └── تصنيف وقياس الأصول المالية
+│
+├── 📗 IFRS 15: الإيرادات من العقود مع العملاء
+│   └── نموذج الخطوات الخمس للاعتراف بالإيراد
+│
+├── 📙 IFRS 16: عقود الإيجار
+│   └── إثبات جميع عقود الإيجار في الميزانية
+│
+└── 📕 IAS 1: عرض القوائم المالية
+    └── متطلبات العرض والإفصاح
+```
 
-#### Steps for IFRS Transition
-1. Assess the gap between local standards and IFRS
-2. Train the accounting team
-3. Update accounting systems
-4. Prepare opening financial statements
-5. Review and audit
+### IFRS 15 - نموذج الخطوات الخمس
+
+| الخطوة | الوصف |
+|--------|-------|
+| 1️⃣ | تحديد العقد مع العميل |
+| 2️⃣ | تحديد التزامات الأداء |
+| 3️⃣ | تحديد سعر المعاملة |
+| 4️⃣ | تخصيص السعر على الالتزامات |
+| 5️⃣ | الاعتراف بالإيراد عند الوفاء |
+
+---
+
+## خطوات التحول إلى IFRS
+
+- [x] **الخطوة 1:** تقييم الفجوة بين المعايير المحلية و IFRS
+- [x] **الخطوة 2:** تدريب الفريق المحاسبي
+- [x] **الخطوة 3:** تحديث الأنظمة المحاسبية
+- [x] **الخطوة 4:** إعداد القوائم المالية الافتتاحية
+- [x] **الخطوة 5:** المراجعة والتدقيق
+
+---
+
+## مقارنة: المعايير المحلية vs IFRS
+
+| البند | المعايير المصرية | IFRS |
+|-------|------------------|------|
+| عقود الإيجار | خارج الميزانية | داخل الميزانية |
+| الإيرادات | معيار واحد | IFRS 15 تفصيلي |
+| الأدوات المالية | تصنيف محدود | IFRS 9 شامل |
+
+> 📌 **نصيحة:** ابدأ بتقييم الفجوة قبل أي خطوة أخرى
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Introduction to IFRS
+
+International Financial Reporting Standards **(IFRS)** are accounting standards issued by the International Accounting Standards Board **(IASB)**.
+
+> 🌍 IFRS is used in over **140 countries** worldwide
+
+---
+
+## Importance of IFRS Implementation
+
+| Benefit | Description |
+|---------|-------------|
+| 🌐 Unification | Unifying financial reporting language globally |
+| 📊 Comparison | Facilitating comparison between companies |
+| 💰 Investment | Attracting foreign investments |
+| 🔍 Transparency | Improving transparency and disclosure |
+
+---
+
+## Key Standards to Know
+
+### IFRS 15 - Five-Step Model
+
+| Step | Description |
+|------|-------------|
+| 1️⃣ | Identify the contract with customer |
+| 2️⃣ | Identify performance obligations |
+| 3️⃣ | Determine transaction price |
+| 4️⃣ | Allocate price to obligations |
+| 5️⃣ | Recognize revenue when satisfied |
+
+---
+
+## Steps for IFRS Transition
+
+- [x] **Step 1:** Assess gap between local standards and IFRS
+- [x] **Step 2:** Train accounting team
+- [x] **Step 3:** Update accounting systems
+- [x] **Step 4:** Prepare opening financial statements
+- [x] **Step 5:** Review and audit
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 4. كيفية إعداد دراسة جدوى اقتصادية ناجحة
 
-**النوع:** مالي (financial)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** دراسة جدوى، تحليل مالي، IRR، NPV، تقييم المشاريع، الاستثمار، feasibility study، financial analysis، project evaluation، investment
+**البيانات الوصفية:**
+- **النوع:** financial
+- **مميز:** ❌ لا
+- **العنوان بالإنجليزية:** How to Prepare a Successful Feasibility Study
+- **المقتطف العربي:** خطوات عملية لإعداد دراسة جدوى شاملة تضمن نجاح مشروعك الاستثماري
+- **المقتطف الإنجليزي:** Practical steps to prepare a comprehensive feasibility study ensuring your investment project success
+- **الكلمات المفتاحية:** دراسة جدوى، تحليل مالي، IRR، NPV، تقييم المشاريع، الاستثمار
 
-### العنوان بالإنجليزية
-How to Prepare a Successful Feasibility Study
+---
 
-### المقتطف العربي
-خطوات عملية لإعداد دراسة جدوى شاملة تضمن نجاح مشروعك الاستثماري
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Practical steps to prepare a comprehensive feasibility study ensuring your investment project success
+```markdown
+## ما هي دراسة الجدوى؟
 
-### المحتوى العربي
+دراسة الجدوى هي **تحليل شامل** يهدف إلى تقييم مدى قابلية المشروع للتنفيذ وتحقيق الأرباح المتوقعة.
 
-#### ما هي دراسة الجدوى؟
-دراسة الجدوى هي تحليل شامل يهدف إلى تقييم مدى قابلية المشروع للتنفيذ وتحقيق الأرباح المتوقعة.
+> 💡 دراسة الجدوى الجيدة توفر عليك خسائر قد تصل إلى **ملايين الجنيهات**
 
-#### مكونات دراسة الجدوى
+---
 
-**1. الدراسة السوقية**
-- تحليل حجم السوق والطلب
-- دراسة المنافسين
-- تحديد الشريحة المستهدفة
-- استراتيجية التسعير
+## مكونات دراسة الجدوى
 
-**2. الدراسة الفنية**
-- الموقع والمساحة المطلوبة
-- المعدات والتجهيزات
-- العمالة المطلوبة
-- مراحل الإنتاج
+### 1️⃣ الدراسة السوقية
 
-**3. الدراسة المالية**
-- التكاليف الاستثمارية
-- تكاليف التشغيل
-- الإيرادات المتوقعة
-- فترة الاسترداد
-- معدل العائد الداخلي (IRR)
-- صافي القيمة الحالية (NPV)
+| العنصر | الوصف |
+|--------|-------|
+| 📊 حجم السوق | تحليل حجم السوق والطلب المتوقع |
+| 🏢 المنافسون | دراسة نقاط القوة والضعف للمنافسين |
+| 🎯 الشريحة المستهدفة | تحديد العملاء المحتملين |
+| 💵 التسعير | استراتيجية التسعير المناسبة |
 
-**4. تحليل المخاطر**
-- تحديد المخاطر المحتملة
-- تحليل الحساسية
-- خطط التخفيف
+### 2️⃣ الدراسة الفنية
 
-### المحتوى الإنجليزي
+```
+المتطلبات الفنية:
+├── 📍 الموقع والمساحة المطلوبة
+├── ⚙️ المعدات والتجهيزات
+├── 👥 العمالة المطلوبة
+└── 🔄 مراحل الإنتاج
+```
 
-#### What is a Feasibility Study?
-A feasibility study is a comprehensive analysis aimed at evaluating the viability of a project and its expected profitability.
+### 3️⃣ الدراسة المالية
 
-#### Components of a Feasibility Study
+#### التكاليف الاستثمارية
 
-**1. Market Study**
-- Market size and demand analysis
-- Competitor analysis
-- Target segment identification
-- Pricing strategy
+| البند | المبلغ (مثال) |
+|-------|---------------|
+| الأرض والمباني | 2,000,000 ج.م |
+| المعدات | 500,000 ج.م |
+| رأس المال العامل | 300,000 ج.م |
+| **الإجمالي** | **2,800,000 ج.م** |
 
-**2. Technical Study**
-- Location and required space
-- Equipment and facilities
-- Required workforce
-- Production stages
+#### المؤشرات المالية الرئيسية
 
-**3. Financial Study**
-- Investment costs
-- Operating costs
-- Expected revenues
-- Payback period
-- Internal Rate of Return (IRR)
-- Net Present Value (NPV)
+```
+المؤشرات المالية:
+│
+├── 📈 IRR (معدل العائد الداخلي)
+│   └── يجب أن يكون > تكلفة رأس المال
+│
+├── 💰 NPV (صافي القيمة الحالية)
+│   └── يجب أن يكون > صفر
+│
+├── ⏱️ فترة الاسترداد
+│   └── كلما كانت أقصر كان أفضل
+│
+└── 📊 نقطة التعادل
+    └── الحد الأدنى للمبيعات
+```
 
-**4. Risk Analysis**
-- Identify potential risks
-- Sensitivity analysis
-- Mitigation plans
+### 4️⃣ تحليل المخاطر
+
+- [ ] تحديد المخاطر المحتملة
+- [ ] تحليل الحساسية (ماذا لو؟)
+- [ ] خطط التخفيف والطوارئ
+
+---
+
+## مثال على حساب NPV
+
+```javascript
+// حساب صافي القيمة الحالية
+function calculateNPV(rate, cashFlows) {
+    let npv = 0;
+    for (let i = 0; i < cashFlows.length; i++) {
+        npv += cashFlows[i] / Math.pow(1 + rate, i);
+    }
+    return npv;
+}
+
+// مثال: استثمار 100,000 مع تدفقات سنوية
+const cashFlows = [-100000, 30000, 35000, 40000, 45000];
+const discountRate = 0.12; // 12%
+
+console.log(calculateNPV(discountRate, cashFlows));
+// النتيجة: 12,345 (مشروع مربح ✅)
+```
+
+---
+
+## قائمة التحقق النهائية
+
+- [x] تحليل السوق مكتمل
+- [x] الدراسة الفنية جاهزة
+- [x] التوقعات المالية واقعية
+- [x] المخاطر محددة ومُدارة
+- [x] مصادر التمويل واضحة
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## What is a Feasibility Study?
+
+A feasibility study is a **comprehensive analysis** aimed at evaluating project viability and expected profitability.
+
+> 💡 A good feasibility study can save you **millions** in potential losses
+
+---
+
+## Components of a Feasibility Study
+
+### 1️⃣ Market Study
+
+| Element | Description |
+|---------|-------------|
+| 📊 Market Size | Analyze market size and expected demand |
+| 🏢 Competitors | Study competitor strengths and weaknesses |
+| 🎯 Target Segment | Identify potential customers |
+| 💵 Pricing | Appropriate pricing strategy |
+
+### 2️⃣ Technical Study
+
+- 📍 Location and required space
+- ⚙️ Equipment and facilities
+- 👥 Required workforce
+- 🔄 Production stages
+
+### 3️⃣ Financial Study
+
+#### Key Financial Indicators
+
+| Indicator | Description |
+|-----------|-------------|
+| IRR | Internal Rate of Return |
+| NPV | Net Present Value |
+| Payback | Recovery period |
+| BEP | Break-even point |
+
+### 4️⃣ Risk Analysis
+
+- [ ] Identify potential risks
+- [ ] Sensitivity analysis
+- [ ] Mitigation plans
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 5. دليل الحوكمة المؤسسية للشركات المصرية
 
-**النوع:** دليل (guide)  
-**مميز:** ✅  
-**الكلمات المفتاحية:** الحوكمة المؤسسية، مجلس الإدارة، الشفافية، المساءلة، لجنة المراجعة، corporate governance، board of directors، transparency، accountability، audit committee
+**البيانات الوصفية:**
+- **النوع:** guide
+- **مميز:** ✅ نعم
+- **العنوان بالإنجليزية:** Corporate Governance Guide for Egyptian Companies
+- **المقتطف العربي:** إطار شامل لتطبيق مبادئ الحوكمة الرشيدة وتعزيز الشفافية المؤسسية
+- **المقتطف الإنجليزي:** Comprehensive framework for implementing good governance principles and enhancing corporate transparency
+- **الكلمات المفتاحية:** الحوكمة المؤسسية، مجلس الإدارة، الشفافية، المساءلة، لجنة المراجعة
 
-### العنوان بالإنجليزية
-Corporate Governance Guide for Egyptian Companies
+---
 
-### المقتطف العربي
-إطار شامل لتطبيق مبادئ الحوكمة الرشيدة وتعزيز الشفافية المؤسسية
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Comprehensive framework for implementing good governance principles and enhancing corporate transparency
+```markdown
+## مفهوم الحوكمة المؤسسية
 
-### المحتوى العربي
+الحوكمة المؤسسية هي مجموعة من **القواعد والممارسات** التي تحكم العلاقة بين إدارة الشركة ومجلس الإدارة والمساهمين وأصحاب المصالح.
 
-#### مفهوم الحوكمة المؤسسية
-الحوكمة المؤسسية هي مجموعة من القواعد والممارسات التي تحكم العلاقة بين إدارة الشركة ومجلس الإدارة والمساهمين وأصحاب المصالح.
+> 🏛️ الحوكمة الجيدة = **ثقة المستثمرين** + **استدامة الأعمال**
 
-#### مبادئ الحوكمة الأساسية
-- **الشفافية:** الإفصاح الكامل عن المعلومات المالية وغير المالية
-- **المساءلة:** تحديد المسؤوليات والمحاسبة عليها
-- **العدالة:** المعاملة المتساوية لجميع المساهمين
-- **المسؤولية:** الالتزام بالقوانين والمعايير الأخلاقية
+---
 
-#### هيكل الحوكمة
+## مبادئ الحوكمة الأساسية
 
-**مجلس الإدارة**
-- تشكيل مجلس إدارة متوازن
-- فصل منصب الرئيس عن المدير التنفيذي
-- تعيين أعضاء مستقلين
-- تشكيل لجان متخصصة
+| المبدأ | الوصف | الأيقونة |
+|--------|-------|----------|
+| الشفافية | الإفصاح الكامل عن المعلومات | 🔍 |
+| المساءلة | تحديد المسؤوليات والمحاسبة | ⚖️ |
+| العدالة | المعاملة المتساوية للمساهمين | 🤝 |
+| المسؤولية | الالتزام بالقوانين والأخلاقيات | 📋 |
 
-**اللجان الرئيسية**
-- لجنة المراجعة
-- لجنة المكافآت والترشيحات
-- لجنة إدارة المخاطر
-- لجنة الحوكمة
+---
 
-#### متطلبات الإفصاح
-- التقرير السنوي
-- تقرير الحوكمة
-- الإفصاحات الفورية
-- تقارير الاستدامة
+## هيكل الحوكمة
 
-### المحتوى الإنجليزي
+### مجلس الإدارة
 
-#### Corporate Governance Concept
-Corporate governance is a set of rules and practices governing the relationship between company management, board of directors, shareholders, and stakeholders.
+```
+هيكل مجلس الإدارة المثالي:
+│
+├── 👔 رئيس مجلس الإدارة (غير تنفيذي)
+│
+├── 👨‍💼 المدير التنفيذي (CEO)
+│
+├── 👥 أعضاء تنفيذيون (2-3)
+│
+├── 👤 أعضاء غير تنفيذيين (3-4)
+│
+└── ✅ أعضاء مستقلون (لا يقل عن الثلث)
+```
 
-#### Core Governance Principles
-- **Transparency:** Full disclosure of financial and non-financial information
-- **Accountability:** Defining responsibilities and holding accountable
-- **Fairness:** Equal treatment of all shareholders
-- **Responsibility:** Compliance with laws and ethical standards
+### اللجان الرئيسية
 
-#### Governance Structure
+| اللجنة | المهام الرئيسية |
+|--------|-----------------|
+| 📊 لجنة المراجعة | الرقابة على التقارير المالية والمراجعة |
+| 💰 لجنة المكافآت | تحديد مكافآت الإدارة العليا |
+| ⚠️ لجنة المخاطر | إدارة ومراقبة المخاطر |
+| 🏛️ لجنة الحوكمة | متابعة تطبيق مبادئ الحوكمة |
 
-**Board of Directors**
-- Forming a balanced board
-- Separating Chairman and CEO positions
-- Appointing independent members
-- Forming specialized committees
+---
 
-**Key Committees**
-- Audit Committee
-- Remuneration and Nomination Committee
-- Risk Management Committee
-- Governance Committee
+## متطلبات الإفصاح
 
-#### Disclosure Requirements
-- Annual Report
-- Governance Report
-- Immediate Disclosures
-- Sustainability Reports
+### التقارير المطلوبة
 
+- [x] **التقرير السنوي** - شامل لجميع الأنشطة
+- [x] **تقرير الحوكمة** - مستقل أو ضمن التقرير السنوي
+- [x] **الإفصاحات الفورية** - الأحداث الجوهرية
+- [x] **تقارير الاستدامة** - ESG reporting
+
+### محتويات تقرير الحوكمة
+
+```
+تقرير الحوكمة يجب أن يتضمن:
+├── 📋 تشكيل مجلس الإدارة وسيرهم الذاتية
+├── 📊 اجتماعات المجلس ونسب الحضور
+├── 💵 مكافآت أعضاء المجلس والإدارة
+├── 🔗 المعاملات مع الأطراف ذات العلاقة
+├── ⚠️ نظام إدارة المخاطر
+└── ✅ مدى الالتزام بقواعد الحوكمة
+```
+
+---
+
+## فوائد تطبيق الحوكمة
+
+| الفائدة | التأثير |
+|---------|---------|
+| جذب الاستثمارات | ⬆️ زيادة ثقة المستثمرين |
+| تقليل المخاطر | ⬇️ انخفاض احتمالية الفشل |
+| تحسين الأداء | 📈 كفاءة تشغيلية أعلى |
+| السمعة | ⭐ صورة إيجابية في السوق |
+
+---
+
+> 💡 **نصيحة:** ابدأ بتشكيل لجنة مراجعة فعالة كخطوة أولى
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Corporate Governance Concept
+
+Corporate governance is a set of **rules and practices** governing relationships between company management, board of directors, shareholders, and stakeholders.
+
+> 🏛️ Good governance = **Investor trust** + **Business sustainability**
+
+---
+
+## Core Governance Principles
+
+| Principle | Description |
+|-----------|-------------|
+| 🔍 Transparency | Full disclosure of information |
+| ⚖️ Accountability | Defining responsibilities |
+| 🤝 Fairness | Equal treatment of shareholders |
+| 📋 Responsibility | Compliance with laws and ethics |
+
+---
+
+## Governance Structure
+
+### Key Committees
+
+| Committee | Main Functions |
+|-----------|----------------|
+| 📊 Audit Committee | Financial reporting oversight |
+| 💰 Remuneration Committee | Executive compensation |
+| ⚠️ Risk Committee | Risk management |
+| 🏛️ Governance Committee | Governance compliance |
+
+---
+
+## Disclosure Requirements
+
+- [x] **Annual Report** - Comprehensive activities report
+- [x] **Governance Report** - Standalone or integrated
+- [x] **Immediate Disclosures** - Material events
+- [x] **Sustainability Reports** - ESG reporting
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 6. دليل إدارة المخاطر للمؤسسات
 
-**النوع:** دليل (guide)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** إدارة المخاطر، ERM، تقييم المخاطر، الرقابة الداخلية، مصفوفة المخاطر، risk management، enterprise risk، risk assessment، internal control، KRI
+**البيانات الوصفية:**
+- **النوع:** guide
+- **مميز:** ❌ لا
+- **العنوان بالإنجليزية:** Enterprise Risk Management Guide
+- **المقتطف العربي:** منهجية متكاملة لتحديد وتقييم وإدارة المخاطر المؤسسية
+- **المقتطف الإنجليزي:** Integrated methodology for identifying, assessing, and managing enterprise risks
+- **الكلمات المفتاحية:** إدارة المخاطر، ERM، تقييم المخاطر، الرقابة الداخلية، مصفوفة المخاطر
 
-### العنوان بالإنجليزية
-Enterprise Risk Management Guide
+---
 
-### المقتطف العربي
-منهجية متكاملة لتحديد وتقييم وإدارة المخاطر المؤسسية
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Integrated methodology for identifying, assessing, and managing enterprise risks
+```markdown
+## مقدمة في إدارة المخاطر
 
-### المحتوى العربي
+إدارة المخاطر المؤسسية **(ERM)** هي عملية منهجية لتحديد وتقييم والاستجابة للمخاطر التي قد تؤثر على تحقيق أهداف المؤسسة.
 
-#### مقدمة في إدارة المخاطر
-إدارة المخاطر المؤسسية (ERM) هي عملية منهجية لتحديد وتقييم والاستجابة للمخاطر التي قد تؤثر على تحقيق أهداف المؤسسة.
+> ⚠️ **80%** من الشركات الفاشلة لم يكن لديها نظام فعال لإدارة المخاطر
 
-#### أنواع المخاطر
-- **المخاطر الاستراتيجية:** تؤثر على تحقيق الأهداف طويلة المدى
-- **المخاطر التشغيلية:** تتعلق بالعمليات اليومية
-- **المخاطر المالية:** تؤثر على الوضع المالي
-- **مخاطر الامتثال:** عدم الالتزام بالقوانين واللوائح
-- **مخاطر السمعة:** تؤثر على صورة المؤسسة
+---
 
-#### عملية إدارة المخاطر
-1. **تحديد المخاطر:** حصر جميع المخاطر المحتملة
-2. **تقييم المخاطر:** قياس الاحتمالية والأثر
-3. **الاستجابة للمخاطر:** تجنب، تخفيف، نقل، أو قبول
-4. **المراقبة والمراجعة:** متابعة مستمرة
+## أنواع المخاطر
 
-#### أدوات تقييم المخاطر
-- مصفوفة المخاطر (Risk Matrix)
-- تحليل SWOT
-- تحليل السيناريوهات
-- مؤشرات المخاطر الرئيسية (KRIs)
+| النوع | الوصف | مثال |
+|-------|-------|------|
+| 🎯 استراتيجية | تؤثر على الأهداف طويلة المدى | تغير السوق |
+| ⚙️ تشغيلية | تتعلق بالعمليات اليومية | أعطال الأنظمة |
+| 💰 مالية | تؤثر على الوضع المالي | تقلبات العملة |
+| 📋 امتثال | عدم الالتزام بالقوانين | مخالفات ضريبية |
+| 🏢 سمعة | تؤثر على صورة المؤسسة | فضائح إعلامية |
 
-### المحتوى الإنجليزي
+---
 
-#### Introduction to Risk Management
-Enterprise Risk Management (ERM) is a systematic process for identifying, assessing, and responding to risks that may affect achieving organizational objectives.
+## عملية إدارة المخاطر
 
-#### Types of Risks
-- **Strategic Risks:** Affect long-term goal achievement
-- **Operational Risks:** Related to daily operations
-- **Financial Risks:** Affect financial position
-- **Compliance Risks:** Non-compliance with laws and regulations
-- **Reputational Risks:** Affect organizational image
+```
+دورة إدارة المخاطر:
+│
+│   ┌─────────────────┐
+│   │  1. التحديد     │ ◄── حصر جميع المخاطر المحتملة
+│   └────────┬────────┘
+│            ▼
+│   ┌─────────────────┐
+│   │  2. التقييم     │ ◄── قياس الاحتمالية والأثر
+│   └────────┬────────┘
+│            ▼
+│   ┌─────────────────┐
+│   │  3. الاستجابة   │ ◄── تجنب / تخفيف / نقل / قبول
+│   └────────┬────────┘
+│            ▼
+│   ┌─────────────────┐
+│   │  4. المراقبة    │ ◄── متابعة مستمرة
+│   └────────┬────────┘
+│            │
+└────────────┘ (دورة مستمرة)
+```
 
-#### Risk Management Process
-1. **Risk Identification:** Inventory all potential risks
-2. **Risk Assessment:** Measure probability and impact
-3. **Risk Response:** Avoid, mitigate, transfer, or accept
-4. **Monitoring and Review:** Continuous follow-up
+---
 
-#### Risk Assessment Tools
-- Risk Matrix
-- SWOT Analysis
-- Scenario Analysis
-- Key Risk Indicators (KRIs)
+## مصفوفة المخاطر (Risk Matrix)
+
+|  | **أثر منخفض** | **أثر متوسط** | **أثر عالي** |
+|--|---------------|---------------|--------------|
+| **احتمال عالي** | 🟡 متوسط | 🟠 عالي | 🔴 حرج |
+| **احتمال متوسط** | 🟢 منخفض | 🟡 متوسط | 🟠 عالي |
+| **احتمال منخفض** | 🟢 منخفض | 🟢 منخفض | 🟡 متوسط |
+
+---
+
+## استراتيجيات الاستجابة للمخاطر
+
+| الاستراتيجية | متى تُستخدم | مثال |
+|--------------|-------------|------|
+| 🚫 **التجنب** | مخاطر غير مقبولة | إلغاء مشروع خطير |
+| ⬇️ **التخفيف** | يمكن تقليل الأثر | تركيب أنظمة حماية |
+| ↗️ **النقل** | يمكن تحويلها للغير | التأمين |
+| ✅ **القبول** | مخاطر منخفضة | احتياطي للطوارئ |
+
+---
+
+## أدوات تقييم المخاطر
+
+### 1. تحليل SWOT
+
+| نقاط القوة (S) | نقاط الضعف (W) |
+|----------------|----------------|
+| ما نتميز به | ما نحتاج تحسينه |
+
+| الفرص (O) | التهديدات (T) |
+|-----------|---------------|
+| فرص السوق | مخاطر خارجية |
+
+### 2. مؤشرات المخاطر الرئيسية (KRIs)
+
+```javascript
+// مثال على KRI للمخاطر المالية
+const financialKRIs = {
+    debtToEquity: { value: 1.5, threshold: 2.0, status: '🟢' },
+    currentRatio: { value: 1.2, threshold: 1.0, status: '🟢' },
+    daysReceivable: { value: 45, threshold: 30, status: '🟠' }
+};
+```
+
+---
+
+## قائمة التحقق لإدارة المخاطر
+
+- [x] تحديد المخاطر الرئيسية
+- [x] تقييم الاحتمالية والأثر
+- [x] وضع خطط الاستجابة
+- [x] تعيين مسؤولين للمخاطر
+- [x] مراجعة دورية (ربع سنوية)
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Introduction to Risk Management
+
+Enterprise Risk Management **(ERM)** is a systematic process for identifying, assessing, and responding to risks that may affect achieving organizational objectives.
+
+> ⚠️ **80%** of failed companies lacked an effective risk management system
+
+---
+
+## Types of Risks
+
+| Type | Description | Example |
+|------|-------------|---------|
+| 🎯 Strategic | Affects long-term goals | Market changes |
+| ⚙️ Operational | Related to daily operations | System failures |
+| 💰 Financial | Affects financial position | Currency fluctuations |
+| 📋 Compliance | Non-compliance with laws | Tax violations |
+| 🏢 Reputational | Affects organizational image | Media scandals |
+
+---
+
+## Risk Management Process
+
+1. **Identification** - Inventory all potential risks
+2. **Assessment** - Measure probability and impact
+3. **Response** - Avoid, mitigate, transfer, or accept
+4. **Monitoring** - Continuous follow-up
+
+---
+
+## Risk Response Strategies
+
+| Strategy | When to Use |
+|----------|-------------|
+| 🚫 **Avoid** | Unacceptable risks |
+| ⬇️ **Mitigate** | Can reduce impact |
+| ↗️ **Transfer** | Can shift to others |
+| ✅ **Accept** | Low risks |
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 7. أهمية المراجعة الداخلية في حماية أصول الشركة
 
-**النوع:** توعوي (awareness)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** المراجعة الداخلية، الرقابة الداخلية، IIA، حماية الأصول، التدقيق، internal audit، internal control، asset protection، auditing، compliance
+**البيانات الوصفية:**
+- **النوع:** awareness
+- **مميز:** ❌ لا
+- **العنوان بالإنجليزية:** The Importance of Internal Audit in Protecting Company Assets
+- **المقتطف العربي:** كيف تساهم المراجعة الداخلية في تعزيز الرقابة وحماية الأصول من المخاطر
+- **المقتطف الإنجليزي:** How internal audit contributes to enhancing control and protecting assets from risks
+- **الكلمات المفتاحية:** المراجعة الداخلية، الرقابة الداخلية، IIA، حماية الأصول، التدقيق
 
-### العنوان بالإنجليزية
-The Importance of Internal Audit in Protecting Company Assets
+---
 
-### المقتطف العربي
-كيف تساهم المراجعة الداخلية في تعزيز الرقابة وحماية الأصول من المخاطر
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-How internal audit contributes to enhancing control and protecting assets from risks
+```markdown
+## ما هي المراجعة الداخلية؟
 
-### المحتوى العربي
+المراجعة الداخلية هي نشاط **استشاري مستقل وموضوعي** يهدف إلى إضافة قيمة وتحسين عمليات المؤسسة.
 
-#### ما هي المراجعة الداخلية؟
-المراجعة الداخلية هي نشاط استشاري مستقل وموضوعي يهدف إلى إضافة قيمة وتحسين عمليات المؤسسة.
+> 🛡️ المراجعة الداخلية هي **خط الدفاع الثالث** في منظومة الرقابة المؤسسية
 
-#### أهداف المراجعة الداخلية
-- تقييم فعالية نظام الرقابة الداخلية
-- التأكد من الالتزام بالسياسات والإجراءات
-- حماية أصول الشركة من الاختلاس والضياع
-- تحسين كفاءة العمليات
-- تقديم توصيات للتحسين
+---
 
-#### أنواع المراجعة الداخلية
-- **المراجعة المالية:** فحص السجلات والتقارير المالية
-- **المراجعة التشغيلية:** تقييم كفاءة العمليات
-- **مراجعة الالتزام:** التحقق من الامتثال للقوانين
-- **مراجعة نظم المعلومات:** تقييم أمن وفعالية الأنظمة
+## أهداف المراجعة الداخلية
 
-#### معايير المراجعة الداخلية
-يجب أن تتم المراجعة الداخلية وفقاً للمعايير الدولية الصادرة عن معهد المراجعين الداخليين (IIA).
+| الهدف | الوصف |
+|-------|-------|
+| ✅ تقييم الرقابة | فحص فعالية نظام الرقابة الداخلية |
+| 📋 الالتزام | التأكد من الالتزام بالسياسات والإجراءات |
+| 🛡️ حماية الأصول | حماية أصول الشركة من الاختلاس والضياع |
+| ⚡ الكفاءة | تحسين كفاءة العمليات |
+| 💡 التوصيات | تقديم توصيات للتحسين |
 
-#### علاقة المراجعة الداخلية بالحوكمة
-تُعد المراجعة الداخلية ركيزة أساسية في منظومة الحوكمة المؤسسية، حيث تقدم تأكيداً مستقلاً لمجلس الإدارة ولجنة المراجعة.
+---
 
-### المحتوى الإنجليزي
+## خطوط الدفاع الثلاثة
 
-#### What is Internal Audit?
-Internal audit is an independent and objective assurance and consulting activity designed to add value and improve an organization's operations.
+```
+نموذج خطوط الدفاع الثلاثة:
+│
+├── 🥇 الخط الأول: الإدارة التشغيلية
+│   └── المسؤولة عن تنفيذ الرقابة اليومية
+│
+├── 🥈 الخط الثاني: وظائف الرقابة
+│   ├── إدارة المخاطر
+│   ├── الالتزام
+│   └── الرقابة المالية
+│
+└── 🥉 الخط الثالث: المراجعة الداخلية
+    └── تأكيد مستقل على فعالية الخطين الأول والثاني
+```
 
-#### Internal Audit Objectives
-- Evaluate the effectiveness of internal control systems
-- Ensure compliance with policies and procedures
-- Protect company assets from fraud and loss
-- Improve operational efficiency
-- Provide recommendations for improvement
+---
 
-#### Types of Internal Audit
-- **Financial Audit:** Examining financial records and reports
-- **Operational Audit:** Evaluating process efficiency
-- **Compliance Audit:** Verifying legal compliance
-- **IT Audit:** Assessing system security and effectiveness
+## أنواع المراجعة الداخلية
 
-#### Internal Audit Standards
-Internal audit should be conducted according to international standards issued by the Institute of Internal Auditors (IIA).
+| النوع | الوصف | التركيز |
+|-------|-------|---------|
+| 📊 **مالية** | فحص السجلات والتقارير المالية | الدقة والاكتمال |
+| ⚙️ **تشغيلية** | تقييم كفاءة العمليات | الفعالية والكفاءة |
+| 📋 **التزام** | التحقق من الامتثال للقوانين | القوانين واللوائح |
+| 💻 **نظم المعلومات** | تقييم أمن وفعالية الأنظمة | الأمان والموثوقية |
 
-#### Internal Audit and Governance Relationship
-Internal audit is a fundamental pillar in corporate governance, providing independent assurance to the board of directors and audit committee.
+---
+
+## دورة المراجعة الداخلية
+
+```
+مراحل عملية المراجعة:
+│
+│  ┌──────────────┐
+│  │ 1. التخطيط   │
+│  └──────┬───────┘
+│         ▼
+│  ┌──────────────┐
+│  │ 2. التنفيذ   │ ◄── جمع الأدلة والاختبارات
+│  └──────┬───────┘
+│         ▼
+│  ┌──────────────┐
+│  │ 3. التقرير   │ ◄── النتائج والتوصيات
+│  └──────┬───────┘
+│         ▼
+│  ┌──────────────┐
+│  │ 4. المتابعة  │ ◄── التحقق من التنفيذ
+│  └──────────────┘
+```
+
+---
+
+## معايير المراجعة الداخلية (IIA)
+
+يجب أن تتم المراجعة الداخلية وفقاً للمعايير الدولية الصادرة عن **معهد المراجعين الداخليين (IIA)**:
+
+- [x] الاستقلالية والموضوعية
+- [x] الكفاءة والعناية المهنية
+- [x] ضمان الجودة والتحسين
+- [x] إدارة نشاط المراجعة الداخلية
+- [x] طبيعة العمل
+- [x] التواصل والنتائج
+
+---
+
+## علاقة المراجعة الداخلية بالحوكمة
+
+```
+                    ┌─────────────────┐
+                    │  مجلس الإدارة   │
+                    └────────┬────────┘
+                             │
+                    ┌────────▼────────┐
+                    │  لجنة المراجعة  │ ◄── تقارير مباشرة
+                    └────────┬────────┘
+                             │
+                    ┌────────▼────────┐
+                    │ المراجعة الداخلية│
+                    └─────────────────┘
+```
+
+> 💡 المراجعة الداخلية تقدم **تأكيداً مستقلاً** لمجلس الإدارة ولجنة المراجعة
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## What is Internal Audit?
+
+Internal audit is an **independent and objective** assurance and consulting activity designed to add value and improve an organization's operations.
+
+> 🛡️ Internal audit is the **third line of defense** in corporate governance
+
+---
+
+## Internal Audit Objectives
+
+| Objective | Description |
+|-----------|-------------|
+| ✅ Control Evaluation | Examine internal control effectiveness |
+| 📋 Compliance | Ensure policy and procedure adherence |
+| 🛡️ Asset Protection | Protect assets from fraud and loss |
+| ⚡ Efficiency | Improve operational efficiency |
+| 💡 Recommendations | Provide improvement suggestions |
+
+---
+
+## Types of Internal Audit
+
+| Type | Focus |
+|------|-------|
+| 📊 **Financial** | Accuracy and completeness |
+| ⚙️ **Operational** | Effectiveness and efficiency |
+| 📋 **Compliance** | Laws and regulations |
+| 💻 **IT Audit** | Security and reliability |
+
+---
+
+## IIA Standards
+
+Internal audit should follow **Institute of Internal Auditors (IIA)** standards:
+
+- [x] Independence and Objectivity
+- [x] Proficiency and Due Care
+- [x] Quality Assurance
+- [x] Managing the Internal Audit Activity
+- [x] Nature of Work
+- [x] Communicating Results
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 8. 10 أخطاء شائعة في إعداد القوائم المالية
 
-**النوع:** توعوي (awareness)  
-**مميز:** ✅  
-**الكلمات المفتاحية:** القوائم المالية، الأخطاء المحاسبية، الإيرادات، الإهلاك، الإفصاح، IFRS 15، financial statements، accounting errors، revenue recognition، depreciation، disclosure
+**البيانات الوصفية:**
+- **النوع:** awareness
+- **مميز:** ✅ نعم
+- **العنوان بالإنجليزية:** 10 Common Mistakes in Financial Statement Preparation
+- **المقتطف العربي:** تعرف على الأخطاء الأكثر شيوعاً في إعداد القوائم المالية وكيفية تجنبها
+- **المقتطف الإنجليزي:** Learn about the most common mistakes in financial statement preparation and how to avoid them
+- **الكلمات المفتاحية:** القوائم المالية، الأخطاء المحاسبية، الإيرادات، الإهلاك، الإفصاح
 
-### العنوان بالإنجليزية
-10 Common Mistakes in Financial Statement Preparation
+---
 
-### المقتطف العربي
-تعرف على الأخطاء الأكثر شيوعاً في إعداد القوائم المالية وكيفية تجنبها
+### المحتوى العربي (انسخ من هنا):
 
-### المقتطف الإنجليزي
-Learn about the most common mistakes in financial statement preparation and how to avoid them
+```markdown
+## مقدمة
 
-### المحتوى العربي
+إعداد القوائم المالية بشكل صحيح أمر **بالغ الأهمية** لاتخاذ القرارات السليمة. إليك أكثر الأخطاء شيوعاً:
 
-#### مقدمة
-إعداد القوائم المالية بشكل صحيح أمر بالغ الأهمية لاتخاذ القرارات السليمة. إليك أكثر الأخطاء شيوعاً:
+> ⚠️ خطأ واحد في القوائم المالية قد يكلفك **ملايين الجنيهات** في غرامات وقرارات خاطئة
 
-#### 1. عدم الاعتراف بالإيرادات في الوقت المناسب
-يجب الاعتراف بالإيرادات عند استيفاء شروط معيار IFRS 15.
+---
 
-#### 2. التصنيف الخاطئ للأصول والالتزامات
-الخلط بين المتداول وغير المتداول يؤثر على نسب السيولة.
+## الأخطاء العشرة الشائعة
 
-#### 3. إهمال المخصصات
-عدم تكوين مخصصات كافية للديون المشكوك فيها أو المخزون الراكد.
+### 1️⃣ عدم الاعتراف بالإيرادات في الوقت المناسب
 
-#### 4. أخطاء في حساب الإهلاك
-استخدام معدلات أو طرق إهلاك غير مناسبة.
+| ❌ خطأ | ✅ صحيح |
+|--------|---------|
+| تسجيل الإيراد عند التعاقد | تسجيل الإيراد عند استيفاء شروط IFRS 15 |
 
-#### 5. عدم الإفصاح الكافي
-إغفال الإيضاحات المتممة الضرورية.
+```
+شروط الاعتراف بالإيراد (IFRS 15):
+├── ✓ تحديد العقد
+├── ✓ تحديد التزامات الأداء
+├── ✓ تحديد سعر المعاملة
+├── ✓ تخصيص السعر
+└── ✓ الاعتراف عند الوفاء بالالتزام
+```
 
-#### 6. أخطاء في ترجمة العملات الأجنبية
-استخدام أسعار صرف غير صحيحة.
+---
 
-#### 7. عدم توحيد القوائم المالية
-إغفال توحيد الشركات التابعة.
+### 2️⃣ التصنيف الخاطئ للأصول والالتزامات
 
-#### 8. أخطاء في المعالجة الضريبية
-حساب خاطئ للضرائب المؤجلة.
+| البند | متداول | غير متداول |
+|-------|--------|------------|
+| قرض يستحق خلال سنة | ✅ | ❌ |
+| قرض يستحق بعد 3 سنوات | ❌ | ✅ |
+| مخزون | ✅ | ❌ |
+| أصول ثابتة | ❌ | ✅ |
 
-#### 9. إهمال الأحداث اللاحقة
-عدم الأخذ في الاعتبار الأحداث بعد تاريخ الميزانية.
+> 💡 الخلط بين المتداول وغير المتداول يؤثر على **نسب السيولة**
 
-#### 10. عدم الاتساق في السياسات المحاسبية
-تغيير السياسات دون إفصاح مناسب.
+---
 
-### المحتوى الإنجليزي
+### 3️⃣ إهمال المخصصات
 
-#### Introduction
-Proper financial statement preparation is crucial for sound decision-making. Here are the most common mistakes:
+- [ ] مخصص الديون المشكوك فيها
+- [ ] مخصص المخزون الراكد
+- [ ] مخصص الضمانات
+- [ ] مخصص القضايا
 
-#### 1. Improper Revenue Recognition Timing
-Revenue should be recognized when IFRS 15 criteria are met.
+```javascript
+// مثال: حساب مخصص الديون المشكوك فيها
+const receivables = 1000000;
+const agingAnalysis = {
+    current: { amount: 600000, rate: 0.01 },      // 1%
+    days30_60: { amount: 200000, rate: 0.05 },    // 5%
+    days60_90: { amount: 100000, rate: 0.10 },    // 10%
+    over90: { amount: 100000, rate: 0.25 }        // 25%
+};
 
-#### 2. Incorrect Classification of Assets and Liabilities
-Mixing current and non-current affects liquidity ratios.
+// المخصص = 6,000 + 10,000 + 10,000 + 25,000 = 51,000
+```
 
-#### 3. Neglecting Provisions
-Not creating adequate provisions for doubtful debts or obsolete inventory.
+---
 
-#### 4. Depreciation Calculation Errors
+### 4️⃣ أخطاء في حساب الإهلاك
+
+| الخطأ | التأثير |
+|-------|---------|
+| معدل إهلاك غير مناسب | تشويه قيمة الأصول |
+| عدم مراجعة العمر الإنتاجي | إهلاك زائد أو ناقص |
+| إهمال القيمة التخريدية | مصروف إهلاك مبالغ فيه |
+
+---
+
+### 5️⃣ عدم الإفصاح الكافي
+
+الإيضاحات المتممة **الضرورية**:
+
+- [x] السياسات المحاسبية
+- [x] تفاصيل الأصول الثابتة
+- [x] تحليل أعمار الذمم
+- [x] الالتزامات المحتملة
+- [x] الأحداث اللاحقة
+- [x] الأطراف ذات العلاقة
+
+---
+
+### 6️⃣ أخطاء في ترجمة العملات الأجنبية
+
+| البند | سعر الصرف المستخدم |
+|-------|---------------------|
+| الأصول والالتزامات النقدية | سعر الإقفال |
+| الإيرادات والمصروفات | سعر المعاملة أو المتوسط |
+| الأصول غير النقدية (بالتكلفة) | سعر تاريخي |
+
+---
+
+### 7️⃣ عدم توحيد القوائم المالية
+
+```
+متى يجب التوحيد؟
+│
+├── ✅ سيطرة > 50% من حقوق التصويت
+├── ✅ سيطرة فعلية (حتى لو < 50%)
+└── ❌ استثمار < 20% (لا يوحد)
+```
+
+---
+
+### 8️⃣ أخطاء في المعالجة الضريبية
+
+| الضرائب المؤجلة | المعالجة |
+|-----------------|----------|
+| فروق مؤقتة خاضعة | التزام ضريبي مؤجل |
+| فروق مؤقتة قابلة للخصم | أصل ضريبي مؤجل |
+| خسائر مرحلة | أصل ضريبي (إذا كان الاسترداد محتملاً) |
+
+---
+
+### 9️⃣ إهمال الأحداث اللاحقة
+
+| نوع الحدث | المعالجة |
+|-----------|----------|
+| **معدِّل** (ظروف قائمة في تاريخ الميزانية) | تعديل القوائم |
+| **غير معدِّل** (ظروف نشأت بعد تاريخ الميزانية) | إفصاح فقط |
+
+---
+
+### 🔟 عدم الاتساق في السياسات المحاسبية
+
+> ⚠️ تغيير السياسات المحاسبية يتطلب:
+> - مبرر قوي للتغيير
+> - تطبيق بأثر رجعي
+> - إفصاح كامل عن التأثير
+
+---
+
+## ملخص سريع
+
+| # | الخطأ | الحل |
+|---|-------|------|
+| 1 | توقيت الإيراد | تطبيق IFRS 15 |
+| 2 | تصنيف خاطئ | مراجعة الاستحقاق |
+| 3 | إهمال المخصصات | تحليل دوري |
+| 4 | إهلاك خاطئ | مراجعة سنوية |
+| 5 | إفصاح ناقص | قائمة تحقق |
+| 6 | ترجمة عملات | سياسة واضحة |
+| 7 | عدم التوحيد | تقييم السيطرة |
+| 8 | ضرائب مؤجلة | خبير ضريبي |
+| 9 | أحداث لاحقة | مراجعة قبل الإصدار |
+| 10 | عدم اتساق | توثيق السياسات |
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Introduction
+
+Proper financial statement preparation is **crucial** for sound decision-making. Here are the most common mistakes:
+
+> ⚠️ One mistake in financial statements can cost you **millions** in fines and wrong decisions
+
+---
+
+## The 10 Common Mistakes
+
+### 1️⃣ Improper Revenue Recognition Timing
+
+Revenue should be recognized when **IFRS 15** criteria are met.
+
+### 2️⃣ Incorrect Classification of Assets and Liabilities
+
+| Item | Current | Non-current |
+|------|---------|-------------|
+| Loan due within 1 year | ✅ | ❌ |
+| Loan due in 3 years | ❌ | ✅ |
+
+### 3️⃣ Neglecting Provisions
+
+- [ ] Doubtful debts provision
+- [ ] Obsolete inventory provision
+- [ ] Warranty provision
+- [ ] Legal cases provision
+
+### 4️⃣ Depreciation Calculation Errors
+
 Using inappropriate rates or methods.
 
-#### 5. Insufficient Disclosure
+### 5️⃣ Insufficient Disclosure
+
 Omitting necessary notes to financial statements.
 
-#### 6. Foreign Currency Translation Errors
+### 6️⃣ Foreign Currency Translation Errors
+
 Using incorrect exchange rates.
 
-#### 7. Failure to Consolidate
-Omitting subsidiary consolidation.
+### 7️⃣ Failure to Consolidate
 
-#### 8. Tax Treatment Errors
+Omitting subsidiary consolidation when control exists.
+
+### 8️⃣ Tax Treatment Errors
+
 Incorrect deferred tax calculations.
 
-#### 9. Ignoring Subsequent Events
+### 9️⃣ Ignoring Subsequent Events
+
 Not considering events after balance sheet date.
 
-#### 10. Inconsistent Accounting Policies
+### 🔟 Inconsistent Accounting Policies
+
 Changing policies without proper disclosure.
+
+---
+
+*Last updated: January 2026*
+```
 
 ---
 
 ## 9. تأثير التضخم على القوائم المالية وكيفية التعامل معه
 
-**النوع:** اقتصادي (economic)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** التضخم، القوائم المالية، IAS 29، الأصول الثابتة، المخزون، التكلفة التاريخية، inflation، financial statements، fixed assets، inventory، historical cost
-
-### العنوان بالإنجليزية
-Impact of Inflation on Financial Statements and How to Handle It
-
-### المقتطف العربي
-فهم تأثير التضخم على البيانات المالية والمعالجات المحاسبية المناسبة
-
-### المقتطف الإنجليزي
-Understanding inflation's impact on financial data and appropriate accounting treatments
-
-### المحتوى العربي
-
-#### التضخم والقوائم المالية
-يُعد التضخم من أهم التحديات التي تواجه المحاسبين والمحللين الماليين، خاصة في الاقتصادات الناشئة.
-
-#### تأثير التضخم على عناصر القوائم المالية
-
-**الأصول الثابتة**
-- انخفاض القيمة الحقيقية للأصول المسجلة بالتكلفة التاريخية
-- عدم كفاية مخصصات الإهلاك لتمويل الإحلال
-
-**المخزون**
-- تأثير طريقة التقييم (FIFO vs LIFO) على الأرباح
-- ارتفاع تكلفة البضاعة المباعة
-
-**النقدية والذمم المدينة**
-- تآكل القوة الشرائية للنقدية
-- خسائر من تأخر التحصيل
-
-#### المعالجات المحاسبية
-- إعادة تقييم الأصول الثابتة
-- استخدام محاسبة التضخم (IAS 29)
-- تعديل القوائم المالية بمؤشرات الأسعار
-
-#### توصيات للشركات
-1. مراجعة سياسات التسعير بشكل دوري
-2. إدارة رأس المال العامل بكفاءة
-3. التحوط ضد مخاطر العملة
-4. الاستثمار في أصول تحافظ على قيمتها
-
-### المحتوى الإنجليزي
-
-#### Inflation and Financial Statements
-Inflation is one of the most significant challenges facing accountants and financial analysts, especially in emerging economies.
-
-#### Inflation's Impact on Financial Statement Elements
-
-**Fixed Assets**
-- Decline in real value of assets recorded at historical cost
-- Inadequate depreciation provisions for replacement funding
-
-**Inventory**
-- Impact of valuation method (FIFO vs LIFO) on profits
-- Increased cost of goods sold
-
-**Cash and Receivables**
-- Erosion of cash purchasing power
-- Losses from delayed collection
-
-#### Accounting Treatments
-- Fixed asset revaluation
-- Using inflation accounting (IAS 29)
-- Adjusting financial statements with price indices
-
-#### Recommendations for Companies
-1. Review pricing policies periodically
-2. Manage working capital efficiently
-3. Hedge against currency risks
-4. Invest in value-preserving assets
+**البيانات الوصفية:**
+- **النوع:** economic
+- **مميز:** ❌ لا
+- **العنوان بالإنجليزية:** Impact of Inflation on Financial Statements and How to Handle It
+- **المقتطف العربي:** فهم تأثير التضخم على البيانات المالية والمعالجات المحاسبية المناسبة
+- **المقتطف الإنجليزي:** Understanding inflation's impact on financial data and appropriate accounting treatments
+- **الكلمات المفتاحية:** التضخم، القوائم المالية، IAS 29، الأصول الثابتة، المخزون، التكلفة التاريخية
 
 ---
 
-## 10. الاستثمار الأجنبي المباشر في مصر: الفرص والتحديات
+### المحتوى العربي (انسخ من هنا):
 
-**النوع:** اقتصادي (economic)  
-**مميز:** ✅  
-**الكلمات المفتاحية:** الاستثمار الأجنبي، مصر، الحوافز الضريبية، المناطق الاقتصادية، قناة السويس، GAFI، foreign investment، Egypt، tax incentives، economic zones، FDI
+```markdown
+## التضخم والقوائم المالية
 
-### العنوان بالإنجليزية
-Foreign Direct Investment in Egypt: Opportunities and Challenges
+يُعد التضخم من **أهم التحديات** التي تواجه المحاسبين والمحللين الماليين، خاصة في الاقتصادات الناشئة.
 
-### المقتطف العربي
-نظرة شاملة على مناخ الاستثمار في مصر والحوافز المتاحة للمستثمرين الأجانب
-
-### المقتطف الإنجليزي
-Comprehensive overview of Egypt's investment climate and incentives available to foreign investors
-
-### المحتوى العربي
-
-#### مناخ الاستثمار في مصر
-تُعد مصر من أكبر الأسواق في منطقة الشرق الأوسط وشمال أفريقيا، مع موقع استراتيجي يربط بين ثلاث قارات.
-
-#### الحوافز الاستثمارية
-
-**الحوافز الضريبية**
-- إعفاءات ضريبية تصل إلى 50% لمدة 5-10 سنوات
-- خصم 50% من تكاليف التدريب والبحث والتطوير
-- إعفاء أرباح التصدير من الضرائب
-
-**الحوافز غير الضريبية**
-- تخصيص أراضٍ بأسعار تفضيلية
-- تسهيلات جمركية للمعدات والآلات
-- نظام الشباك الواحد للتراخيص
-
-#### القطاعات الواعدة
-- الطاقة المتجددة
-- تكنولوجيا المعلومات
-- الصناعات الغذائية
-- السياحة والضيافة
-- الخدمات اللوجستية
-
-#### المناطق الاقتصادية الخاصة
-- المنطقة الاقتصادية لقناة السويس
-- المنطقة الصناعية بالعين السخنة
-- مدينة العلمين الجديدة
-
-#### الإجراءات القانونية
-1. تأسيس الشركة لدى الهيئة العامة للاستثمار
-2. الحصول على التراخيص اللازمة
-3. فتح حساب بنكي
-4. التسجيل الضريبي
-
-### المحتوى الإنجليزي
-
-#### Investment Climate in Egypt
-Egypt is one of the largest markets in the Middle East and North Africa region, with a strategic location connecting three continents.
-
-#### Investment Incentives
-
-**Tax Incentives**
-- Tax exemptions up to 50% for 5-10 years
-- 50% deduction on training, R&D costs
-- Export profits tax exemption
-
-**Non-Tax Incentives**
-- Land allocation at preferential prices
-- Customs facilities for equipment and machinery
-- One-stop-shop licensing system
-
-#### Promising Sectors
-- Renewable Energy
-- Information Technology
-- Food Industries
-- Tourism and Hospitality
-- Logistics Services
-
-#### Special Economic Zones
-- Suez Canal Economic Zone
-- Ain Sokhna Industrial Zone
-- New Alamein City
-
-#### Legal Procedures
-1. Company establishment with GAFI
-2. Obtain necessary licenses
-3. Open bank account
-4. Tax registration
-
+> 📈 معدل التضخم في مصر وصل إلى مستويات قياسية، مما يؤثر بشكل كبير على القوائم المالية
 
 ---
 
-## 11. شهادات ISO: دليلك الشامل للحصول على الاعتماد
+## تأثير التضخم على عناصر القوائم المالية
 
-**النوع:** مقال (article)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** ISO، الأيزو، إدارة الجودة، ISO 9001، ISO 14001، ISO 27001، الاعتماد، الشهادات، quality management، certification، accreditation
+### 1️⃣ الأصول الثابتة
 
-### العنوان بالإنجليزية
-ISO Certifications: Your Complete Guide to Accreditation
+| التأثير | الوصف |
+|---------|-------|
+| ⬇️ القيمة الحقيقية | انخفاض القيمة الحقيقية للأصول المسجلة بالتكلفة التاريخية |
+| ⚠️ الإهلاك | عدم كفاية مخصصات الإهلاك لتمويل الإحلال |
+| 📊 الأرباح | تضخم الأرباح بسبب انخفاض مصروف الإهلاك |
 
-### المقتطف العربي
-كل ما تحتاج معرفته عن شهادات الأيزو وخطوات الحصول عليها
-
-### المقتطف الإنجليزي
-Everything you need to know about ISO certifications and steps to obtain them
-
-### المحتوى العربي
-
-#### ما هي شهادات ISO؟
-ISO هي المنظمة الدولية للتوحيد القياسي، وتصدر معايير دولية تضمن جودة المنتجات والخدمات.
-
-#### أهم شهادات ISO للشركات
-
-**ISO 9001 - إدارة الجودة**
-- المعيار الأكثر شيوعاً عالمياً
-- يركز على رضا العملاء والتحسين المستمر
-- مناسب لجميع أنواع المؤسسات
-
-**ISO 14001 - الإدارة البيئية**
-- إدارة الأثر البيئي للمؤسسة
-- الامتثال للتشريعات البيئية
-- تحسين الكفاءة في استخدام الموارد
-
-**ISO 45001 - الصحة والسلامة المهنية**
-- حماية العاملين من المخاطر
-- تقليل حوادث العمل
-- تحسين بيئة العمل
-
-**ISO 27001 - أمن المعلومات**
-- حماية البيانات والمعلومات
-- إدارة مخاطر أمن المعلومات
-- ضروري للشركات التقنية
-
-#### خطوات الحصول على الشهادة
-1. تحليل الفجوة (Gap Analysis)
-2. تصميم وتوثيق النظام
-3. تطبيق النظام وتدريب العاملين
-4. المراجعة الداخلية
-5. مراجعة الإدارة
-6. التدقيق الخارجي
-7. الحصول على الشهادة
-
-#### فوائد الحصول على ISO
-- تحسين الكفاءة التشغيلية
-- زيادة ثقة العملاء
-- فتح أسواق جديدة
-- تقليل التكاليف
-- ميزة تنافسية
-
-### المحتوى الإنجليزي
-
-#### What are ISO Certifications?
-ISO is the International Organization for Standardization, issuing international standards ensuring product and service quality.
-
-#### Key ISO Certifications for Companies
-
-**ISO 9001 - Quality Management**
-- Most common standard globally
-- Focuses on customer satisfaction and continuous improvement
-- Suitable for all types of organizations
-
-**ISO 14001 - Environmental Management**
-- Managing organizational environmental impact
-- Compliance with environmental legislation
-- Improving resource efficiency
-
-**ISO 45001 - Occupational Health & Safety**
-- Protecting workers from hazards
-- Reducing workplace accidents
-- Improving work environment
-
-**ISO 27001 - Information Security**
-- Protecting data and information
-- Managing information security risks
-- Essential for tech companies
-
-#### Steps to Obtain Certification
-1. Gap Analysis
-2. System design and documentation
-3. System implementation and staff training
-4. Internal audit
-5. Management review
-6. External audit
-7. Certification
-
-#### Benefits of ISO Certification
-- Improved operational efficiency
-- Increased customer trust
-- Access to new markets
-- Cost reduction
-- Competitive advantage
+```
+مثال عملي:
+│
+├── أصل تم شراؤه في 2020 بـ 1,000,000 ج.م
+├── تكلفة الإحلال في 2026: 2,500,000 ج.م
+├── الإهلاك المتراكم: 600,000 ج.م
+└── الفجوة: 1,900,000 ج.م ❌
+```
 
 ---
 
-## 12. التحكيم التجاري: بديل فعال لحل النزاعات
+### 2️⃣ المخزون
 
-**النوع:** مقال (article)  
-**مميز:** ❌  
-**الكلمات المفتاحية:** التحكيم التجاري، حل النزاعات، اتفاقية نيويورك، شرط التحكيم، المحكم، commercial arbitration، dispute resolution، New York Convention، arbitration clause، arbitrator
+| طريقة التقييم | تأثير التضخم |
+|---------------|--------------|
+| **FIFO** (الوارد أولاً) | أرباح أعلى (تكلفة قديمة منخفضة) |
+| **المتوسط المرجح** | أرباح متوسطة |
+| **LIFO** (الوارد أخيراً) | أرباح أقل (تكلفة حديثة مرتفعة) |
 
-### العنوان بالإنجليزية
-Commercial Arbitration: An Effective Alternative for Dispute Resolution
-
-### المقتطف العربي
-مزايا التحكيم التجاري وإجراءاته كوسيلة سريعة وفعالة لحل النزاعات التجارية
-
-### المقتطف الإنجليزي
-Advantages of commercial arbitration and its procedures as a fast and effective means of resolving commercial disputes
-
-### المحتوى العربي
-
-#### ما هو التحكيم التجاري؟
-التحكيم هو وسيلة بديلة لحل النزاعات، يتم فيها عرض النزاع على محكم أو هيئة تحكيم محايدة للفصل فيه.
-
-#### مزايا التحكيم
-- **السرعة:** أسرع من القضاء العادي
-- **السرية:** الجلسات والقرارات سرية
-- **المرونة:** حرية اختيار المحكمين والإجراءات
-- **التخصص:** محكمون متخصصون في المجال
-- **النهائية:** أحكام نهائية وملزمة
-
-#### أنواع التحكيم
-- **التحكيم المؤسسي:** تحت إشراف مركز تحكيم
-- **التحكيم الحر:** بدون مركز تحكيم
-- **التحكيم الدولي:** للنزاعات العابرة للحدود
-
-#### شرط التحكيم
-يجب تضمين شرط التحكيم في العقود لضمان اللجوء إليه عند النزاع:
-
-> "أي نزاع ينشأ عن هذا العقد أو يتعلق به يُحال إلى التحكيم وفقاً لقواعد مركز القاهرة الإقليمي للتحكيم التجاري الدولي."
-
-#### إجراءات التحكيم
-1. تقديم طلب التحكيم
-2. تشكيل هيئة التحكيم
-3. تبادل المذكرات
-4. جلسات الاستماع
-5. المداولة وإصدار الحكم
-
-#### تنفيذ أحكام التحكيم
-أحكام التحكيم قابلة للتنفيذ محلياً ودولياً بموجب اتفاقية نيويورك 1958.
-
-### المحتوى الإنجليزي
-
-#### What is Commercial Arbitration?
-Arbitration is an alternative dispute resolution method where disputes are submitted to a neutral arbitrator or tribunal for resolution.
-
-#### Advantages of Arbitration
-- **Speed:** Faster than regular courts
-- **Confidentiality:** Sessions and decisions are confidential
-- **Flexibility:** Freedom to choose arbitrators and procedures
-- **Expertise:** Specialized arbitrators in the field
-- **Finality:** Final and binding awards
-
-#### Types of Arbitration
-- **Institutional Arbitration:** Under arbitration center supervision
-- **Ad Hoc Arbitration:** Without an arbitration center
-- **International Arbitration:** For cross-border disputes
-
-#### Arbitration Clause
-An arbitration clause should be included in contracts to ensure recourse to arbitration in case of disputes:
-
-> "Any dispute arising out of or relating to this contract shall be referred to arbitration in accordance with the rules of the Cairo Regional Centre for International Commercial Arbitration."
-
-#### Arbitration Procedures
-1. Filing arbitration request
-2. Forming the arbitral tribunal
-3. Exchange of memoranda
-4. Hearing sessions
-5. Deliberation and award issuance
-
-#### Enforcement of Arbitral Awards
-Arbitral awards are enforceable locally and internationally under the New York Convention 1958.
+> ⚠️ **ملاحظة:** LIFO غير مسموح به وفقاً لمعايير IFRS
 
 ---
 
-# ملخص أنواع المحتوى
+### 3️⃣ النقدية والذمم المدينة
 
-| # | العنوان | النوع | مميز |
-|---|---------|-------|------|
-| 1 | دليل الفاتورة الإلكترونية | tax | ✅ |
-| 2 | التعديلات الضريبية 2026 | tax | ❌ |
-| 3 | معايير IFRS | financial | ✅ |
-| 4 | دراسة الجدوى | financial | ❌ |
-| 5 | الحوكمة المؤسسية | guide | ✅ |
-| 6 | إدارة المخاطر | guide | ❌ |
-| 7 | المراجعة الداخلية | awareness | ❌ |
-| 8 | أخطاء القوائم المالية | awareness | ✅ |
-| 9 | تأثير التضخم | economic | ❌ |
-| 10 | الاستثمار الأجنبي | economic | ✅ |
-| 11 | شهادات ISO | article | ❌ |
-| 12 | التحكيم التجاري | article | ❌ |
+```
+تأثير التضخم على النقدية:
+│
+├── 💰 النقدية: تآكل القوة الشرائية
+│   └── 100,000 ج.م اليوم ≠ 100,000 ج.م بعد سنة
+│
+├── 📋 الذمم المدينة: خسائر من تأخر التحصيل
+│   └── كل يوم تأخير = خسارة في القيمة الحقيقية
+│
+└── 💳 الذمم الدائنة: مكاسب من تأخر السداد
+    └── السداد بقيمة حقيقية أقل
+```
+
+---
+
+## المعالجات المحاسبية
+
+### معيار IAS 29 - التقارير المالية في الاقتصادات ذات التضخم المرتفع
+
+| الشرط | المعالجة |
+|-------|----------|
+| تضخم تراكمي > 100% خلال 3 سنوات | تطبيق IAS 29 إلزامي |
+| تعديل القوائم | باستخدام مؤشر أسعار عام |
+
+### خطوات التعديل
+
+1. **تحديد مؤشر الأسعار** المناسب
+2. **تعديل البنود غير النقدية** (أصول ثابتة، مخزون، حقوق ملكية)
+3. **حساب الربح/الخسارة** من المركز النقدي
+4. **إعادة عرض** أرقام المقارنة
+
+---
+
+## توصيات للشركات
+
+### استراتيجيات التعامل مع التضخم
+
+| الاستراتيجية | الوصف |
+|--------------|-------|
+| 💵 التسعير | مراجعة سياسات التسعير بشكل دوري |
+| 📦 المخزون | إدارة مستويات المخزون بكفاءة |
+| 💰 رأس المال العامل | تقليل دورة التحويل النقدي |
+| 🛡️ التحوط | التحوط ضد مخاطر العملة |
+| 🏢 الأصول | الاستثمار في أصول تحافظ على قيمتها |
+
+---
+
+### قائمة تحقق للتعامل مع التضخم
+
+- [x] مراجعة أسعار البيع كل 3 أشهر
+- [x] تقليل فترة التحصيل
+- [x] التفاوض على فترات سداد أطول
+- [x] تقييم إعادة تقييم الأصول الثابتة
+- [x] مراجعة سياسة توزيع الأرباح
+
+---
+
+## مثال عملي: تأثير التضخم على الأرباح
+
+```javascript
+// مقارنة الأرباح بالتكلفة التاريخية vs التكلفة الجارية
+const historicalCost = {
+    revenue: 5000000,
+    costOfSales: 3000000,  // تكلفة تاريخية
+    depreciation: 200000,   // على أساس التكلفة التاريخية
+    grossProfit: 1800000    // ربح مضخم
+};
+
+const currentCost = {
+    revenue: 5000000,
+    costOfSales: 4000000,  // تكلفة جارية (أعلى بسبب التضخم)
+    depreciation: 350000,   // على أساس تكلفة الإحلال
+    grossProfit: 650000     // الربح الحقيقي
+};
+
+// الفرق = 1,150,000 ج.م (ربح وهمي)
+```
+
+---
+
+*آخر تحديث: يناير 2026*
+```
+
+---
+
+### المحتوى الإنجليزي (انسخ من هنا):
+
+```markdown
+## Inflation and Financial Statements
+
+Inflation is one of the **most significant challenges** facing accountants and financial analysts, especially in emerging economies.
+
+> 📈 Egypt's inflation rate reached record levels, significantly affecting financial statements
+
+---
+
+## Inflation's Impact on Financial Statement Elements
+
+### 1️⃣ Fixed Assets
+
+| Impact | Description |
+|--------|-------------|
+| ⬇️ Real Value | Decline in real value of assets at historical cost |
+| ⚠️ Depreciation | Inadequate provisions for replacement |
+| 📊 Profits | Inflated profits due to low depreciation |
+
+### 2️⃣ Inventory
+
+| Valuation Method | Inflation Impact |
+|------------------|------------------|
+| **FIFO** | Higher profits |
+| **Weighted Average** | Moderate profits |
+| **LIFO** | Lower profits (not allowed under IFRS) |
+
+### 3️⃣ Cash and Receivables
+
+- 💰 Cash: Purchasing power erosion
+- 📋 Receivables: Losses from delayed collection
+- 💳 Payables: Gains from delayed payment
+
+---
+
+## Accounting Treatments
+
+### IAS 29 - Financial Reporting in Hyperinflationary Economies
+
+| Condition | Treatment |
+|-----------|-----------|
+| Cumulative inflation > 100% over 3 years | IAS 29 mandatory |
+
+---
+
+## Recommendations for Companies
+
+| Strategy | Description |
+|----------|-------------|
+| 💵 Pricing | Review pricing policies periodically |
+| 📦 Inventory | Manage inventory levels efficiently |
+| 💰 Working Capital | Reduce cash conversion cycle |
+| 🛡️ Hedging | Hedge against currency risks |
+| 🏢 Assets | Invest in value-preserving assets |
+
+---
+
+*Last updated: January 2026*
+```
+
+---

@@ -2,7 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory; // Added
+use App\Helpers\MarkdownHelper;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -90,6 +91,13 @@ class Article extends Model
     }
 
     public function getContentAttribute()
+    {
+        $content = app()->getLocale() == 'ar' ? $this->content_ar : ($this->content_en ?: $this->content_ar);
+        return MarkdownHelper::parse($content);
+    }
+
+    // Get raw content without markdown parsing
+    public function getRawContentAttribute()
     {
         return app()->getLocale() == 'ar' ? $this->content_ar : ($this->content_en ?: $this->content_ar);
     }

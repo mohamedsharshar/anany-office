@@ -12,6 +12,72 @@
 </div>
 @endsection
 
+@push('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
+<style>
+.EasyMDEContainer .CodeMirror {
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #d1d5db;
+    font-family: 'Cairo', monospace;
+    font-size: 14px;
+    direction: ltr;
+    text-align: left;
+}
+.EasyMDEContainer .editor-toolbar {
+    border-radius: 8px 8px 0 0;
+    border: 1px solid #d1d5db;
+    border-bottom: none;
+}
+.EasyMDEContainer .editor-preview {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    text-align: right;
+    padding: 20px;
+}
+.EasyMDEContainer .editor-preview h1,
+.EasyMDEContainer .editor-preview h2,
+.EasyMDEContainer .editor-preview h3 {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+}
+.EasyMDEContainer .editor-preview pre {
+    background: #1f2937;
+    color: #e5e7eb;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+}
+.EasyMDEContainer .editor-preview code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+.EasyMDEContainer .editor-preview pre code {
+    background: transparent;
+    padding: 0;
+}
+.EasyMDEContainer .editor-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+.EasyMDEContainer .editor-preview th,
+.EasyMDEContainer .editor-preview td {
+    border: 1px solid #d1d5db;
+    padding: 8px 12px;
+    text-align: right;
+}
+.EasyMDEContainer .editor-preview th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+</style>
+@endpush
+
 @section('content')
 <form action="{{ route('admin.knowledge-center.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
     @csrf
@@ -41,8 +107,8 @@
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">المحتوى بالعربية</label>
-                        <textarea name="content_ar" rows="10" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ old('content_ar') }}</textarea>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">المحتوى بالعربية (يدعم Markdown)</label>
+                        <textarea name="content_ar" id="content_ar">{{ old('content_ar') }}</textarea>
                     </div>
                 </div>
             </div>
@@ -66,8 +132,8 @@
                     </div>
                     
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">المحتوى بالإنجليزية</label>
-                        <textarea name="content_en" rows="10" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ old('content_en') }}</textarea>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">المحتوى بالإنجليزية (يدعم Markdown)</label>
+                        <textarea name="content_en" id="content_en">{{ old('content_en') }}</textarea>
                     </div>
                 </div>
             </div>
@@ -181,9 +247,46 @@
         </div>
     </div>
 </form>
+@endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.js"></script>
 <script>
+// Initialize Markdown editors
+document.addEventListener('DOMContentLoaded', function() {
+    const editorConfig = {
+        spellChecker: false,
+        autosave: { enabled: false },
+        status: ['lines', 'words'],
+        toolbar: [
+            'bold', 'italic', 'strikethrough', 'heading', '|',
+            'quote', 'unordered-list', 'ordered-list', 'table', '|',
+            'link', 'image', 'code', 'horizontal-rule', '|',
+            'preview', 'side-by-side', 'fullscreen', '|',
+            'guide'
+        ],
+        placeholder: 'اكتب المحتوى هنا... يدعم Markdown',
+        minHeight: '300px',
+    };
+
+    // Arabic editor
+    if (document.getElementById('content_ar')) {
+        new EasyMDE({
+            ...editorConfig,
+            element: document.getElementById('content_ar'),
+        });
+    }
+
+    // English editor
+    if (document.getElementById('content_en')) {
+        new EasyMDE({
+            ...editorConfig,
+            element: document.getElementById('content_en'),
+            placeholder: 'Write content here... Supports Markdown',
+        });
+    }
+});
+
 function previewImage(input) {
     const preview = document.getElementById('image-preview');
     const placeholder = document.getElementById('image-placeholder');
@@ -209,8 +312,8 @@ function previewFile(input) {
         preview.classList.remove('hidden');
         placeholder.classList.add('hidden');
         document.getElementById('is_downloadable').checked = true;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 }
 </script>
 @endpush
-@endsection

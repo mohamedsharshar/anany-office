@@ -36,6 +36,10 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -124,6 +128,7 @@
         .article-content img {
             border-radius: 0.75rem;
             margin: 1.5rem 0;
+            max-width: 100%;
         }
 
         .article-content table {
@@ -142,6 +147,59 @@
         .article-content th {
             background: #f8fafc;
             font-weight: 600;
+        }
+
+        .article-content pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .article-content code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .article-content pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .article-content input[type="checkbox"] {
+            margin-left: 0.5rem;
+            accent-color: #0284c7;
+        }
+
+        .article-content hr {
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+
+        [dir="ltr"] .article-content ul,
+        [dir="ltr"] .article-content ol {
+            padding-left: 1.5rem;
+            padding-right: 0;
+        }
+
+        [dir="ltr"] .article-content th,
+        [dir="ltr"] .article-content td {
+            text-align: left;
+        }
+
+        [dir="ltr"] .article-content blockquote {
+            border-left: 4px solid #0ea5e9;
+            border-right: none;
         }
     </style>
 </head>
@@ -414,6 +472,9 @@
 
     <script>
         lucide.createIcons();
+        
+        // Initialize syntax highlighting
+        hljs.highlightAll();
 
         const observeElements = () => {
             const observer = new IntersectionObserver((entries) => {
