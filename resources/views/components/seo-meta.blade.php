@@ -31,6 +31,11 @@
 <meta name="author" content="{{ $siteName }}">
 <meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow' }}">
 
+{{-- Google Search Console Verification --}}
+@if(config('services.google.site_verification'))
+<meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
+@endif
+
 {{-- Canonical URL --}}
 <link rel="canonical" href="{{ $pageCanonical }}">
 

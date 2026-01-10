@@ -44,5 +44,10 @@ return [
         'org_id' => env('ZOHO_ORG_ID'),
     ],
 
+    'google' => [
+        'site_verification' => env('GOOGLE_SITE_VERIFICATION'),
+        'analytics_id' => env('GOOGLE_ANALYTICS_ID'),
+    ],
+
 
 ];
