@@ -45,8 +45,14 @@ class KnowledgeCenterController extends Controller
     {
         $article = Article::where('slug', $slug)->published()->firstOrFail();
         
-        // Increment views
-        $article->increment('views_count');
+        // Increment views only once per session
+        $viewedArticles = session()->get('viewed_articles', []);
+        
+        if (!in_array($article->id, $viewedArticles)) {
+            $article->increment('views_count');
+            $viewedArticles[] = $article->id;
+            session()->put('viewed_articles', $viewedArticles);
+        }
 
         // Related articles
         $relatedArticles = Article::published()
