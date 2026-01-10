@@ -8,6 +8,9 @@ server {
     server_name  example.com www.example.com; 
     port_in_redirect off;
 
+    # Max upload size
+    client_max_body_size 50M;
+
     location / {            
         index  index.php index.html index.htm hostingstart.html;
         try_files $uri $uri/ /index.php?$args; # Changed for Laravel
