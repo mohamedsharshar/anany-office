@@ -110,7 +110,7 @@
                     </div>
                     
                     <div class="flex items-center gap-3">
-                        <input type="checkbox" name="is_published" value="1" id="is_published" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" {{ old('is_published') ? 'checked' : '' }}>
+                        <input type="checkbox" name="is_published" value="1" id="is_published" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" {{ old('is_published', true) ? 'checked' : '' }}>
                         <label for="is_published" class="text-sm text-gray-700">نشر مباشرة</label>
                     </div>
                     
