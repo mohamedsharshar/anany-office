@@ -256,7 +256,7 @@
                     </div>
                 </div>
                 <div class="relative reveal-on-scroll" style="transition-delay: 200ms;">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                    <img src="{{ asset('anany_about_img.jpeg') }}"
                         alt="About Us" class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block"></div>
                 </div>
