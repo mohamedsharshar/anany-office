@@ -158,7 +158,7 @@
             <div class="flex flex-col lg:flex-row items-center gap-16">
                 <div class="lg:w-1/2 reveal-on-scroll">
                     <div class="relative rounded-sm overflow-hidden shadow-2xl border-b-8 border-primary-600 group">
-                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=50"
+                        <img src="https://www.vetogate.com/UploadCache/libfiles/420/9/800x450o/366.jpg"
                             alt="{{ __('investment.hospital_name') }}"
                             class="w-full h-[400px] object-cover transform group-hover:scale-110 transition-transform duration-700">
                         <div
