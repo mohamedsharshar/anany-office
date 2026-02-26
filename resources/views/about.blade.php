@@ -372,7 +372,7 @@
     <section class="py-24 bg-white relative overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0 opacity-10">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                 alt="Background" class="w-full h-full object-cover">
         </div>
 

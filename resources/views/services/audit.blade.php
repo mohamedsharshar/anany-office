@@ -193,7 +193,7 @@
                 </div>
                 <div class="lg:w-1/2 relative reveal-on-scroll" style="transition-delay: 200ms;">
                     <div class="relative z-10">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Audit Meeting"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                     </div>
@@ -572,7 +572,7 @@
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <div class="reveal-on-scroll">
                     <div class="relative">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Why Us"
                             class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
                         <div class="absolute -top-6 -left-6 w-24 h-24 bg-primary-600 z-[-1]"></div>

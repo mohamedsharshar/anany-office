@@ -460,7 +460,7 @@
                         </ul>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="M&A" class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
                 </div>
@@ -488,7 +488,7 @@
                         </div>
                     </div>
                     <div class="md:w-1/2">
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Restructuring"
                             class="rounded-sm shadow-xl hover:shadow-2xl transition-shadow duration-500">
                     </div>
