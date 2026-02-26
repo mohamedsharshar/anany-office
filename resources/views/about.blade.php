@@ -163,7 +163,7 @@
                     <div class="relative">
                         <div class="absolute -top-4 -right-4 w-32 h-32 bg-primary-100 rounded-sm -z-10"></div>
                         <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-secondary-100 rounded-sm -z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
+                        <img src="{{ asset('anany_about_img.jpeg') }}"
                             alt="About Anani Office"
                             class="rounded-sm shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
 
