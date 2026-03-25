@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('contact.title') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('contact.title')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('contact.title')" :description="__('contact.hero_subtitle')" :url="route('contact')" />
@@ -14,7 +14,7 @@
         '@type' => 'ContactPage',
         'mainEntity' => [
             '@type' => 'Organization',
-            'name' => app()->getLocale() == 'ar' ? 'مكتب عناني' : 'Anani Office',
+            'name' => \App\Support\SiteBranding::siteName(),
             'telephone' => ['+20 2 38958522', '+20 11 25350555', '+20 10 99664443'],
             'email' => 'anany_a@ananygroup.org',
             'contactPoint' => [

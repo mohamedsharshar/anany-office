@@ -10,20 +10,23 @@
 ])
 
 @php
-    $siteName = app()->getLocale() == 'ar' ? 'مكتب عناني للمراجعة والاستشارات' : 'Anany Audit & Assurance Firm';
+    $siteName = \App\Support\SiteBranding::siteName();
     $defaultDescription = app()->getLocale() == 'ar' 
-        ? 'مكتب عناني للمراجعة والاستشارات - خدمات المراجعة والتدقيق والضرائب والاستشارات المالية والقانونية وفقاً للمعايير الدولية'
-        : 'Anany Audit & Assurance Firm - Professional audit, tax, financial advisory, and legal consulting services according to international standards';
+        ? $siteName . ' - خدمات التدقيق والمراجعة والضرائب والاستشارات المالية وفقاً للمعايير المهنية.'
+        : $siteName . ' - Professional audit, tax, financial advisory, and consulting services built on strong professional standards.';
     
-    $pageTitle = $title ? $title . ' | ' . $siteName : $siteName;
+    $pageTitle = \App\Support\SiteBranding::pageTitle($title);
     $pageDescription = $description ?? $defaultDescription;
     $pageUrl = $url ?? request()->url();
     $pageCanonical = $canonical ?? $pageUrl;
-    $pageImage = $image ?? asset('images/og-image.jpg');
+    $pageImage = $image ?? \App\Support\SiteBranding::logoUrl();
     $pageKeywords = $keywords ?? (app()->getLocale() == 'ar' 
         ? 'مراجعة, تدقيق, ضرائب, استشارات مالية, محاسبة, شركات, مصر, القاهرة'
         : 'audit, assurance, tax, financial advisory, accounting, corporate, Egypt, Cairo');
 @endphp
+
+<link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
 {{-- Basic Meta Tags --}}
 <meta name="description" content="{{ $pageDescription }}">

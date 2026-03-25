@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('profile.profile_page_title') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('profile.profile_page_title')) }}</title>
+    <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

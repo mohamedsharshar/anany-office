@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('admin.dashboard')) - {{ __('admin.admin_panel') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(trim($__env->yieldContent('title', __('admin.dashboard')))) }}</title>
+    <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,8 +55,8 @@
                     </button>
                     <a href="{{ route('admin.dashboard') }}" class="flex {{ app()->getLocale() == 'ar' ? 'mr-4 md:mr-6' : 'ml-4 md:ml-6' }}">
                         <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">ع</div>
-                            <span class="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-gray-900 hidden sm:block">{{ app()->getLocale() == 'ar' ? 'مكتب عناني' : 'Anany Office' }}</span>
+                            <x-site-logo class="h-9 w-9 rounded-lg bg-black p-1 shadow-sm" />
+                            <span class="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-gray-900 hidden sm:block">{{ \App\Support\SiteBranding::shortName() }}</span>
                         </div>
                     </a>
                 </div>

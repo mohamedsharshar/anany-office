@@ -68,10 +68,11 @@ class UserController extends Controller
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
             'role' => $validated['role'],
+            'is_admin' => $validated['role'] === 'admin',
             'is_active' => $request->boolean('is_active', true),
         ]);
 
-        $user->assignRole($validated['role']);
+        $user->syncAccessState($validated['role']);
 
         return redirect()->route('admin.users.index')
             ->with('success', __('admin.user_created_success'));
@@ -114,6 +115,7 @@ class UserController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'role' => $requestedRole,
+            'is_admin' => $requestedRole === 'admin',
             'is_active' => $requestedIsActive,
         ]);
 
@@ -121,8 +123,7 @@ class UserController extends Controller
             $user->update(['password' => Hash::make($validated['password'])]);
         }
 
-        // Sync role
-        $user->syncRoles([$validated['role']]);
+        $user->syncAccessState($validated['role']);
 
         return redirect()->route('admin.users.index')
             ->with('success', __('admin.user_updated_success'));

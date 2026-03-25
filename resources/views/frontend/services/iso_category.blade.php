@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('iso.categories.' . $slug) }} - {{ __('app.name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('iso.categories.' . $slug)) }}</title>
+    <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -380,7 +382,7 @@
                                 <div class="text-right">
                                     <div class="relative inline-block text-center min-w-[150px]">
                                         <!-- Fake Signature -->
-                                        <div class="font-script text-3xl text-blue-900 mb-[-10px] transform -rotate-6">Anany Office</div>
+                                        <div class="font-script text-3xl text-blue-900 mb-[-10px] transform -rotate-6">{{ \App\Support\SiteBranding::shortName() }}</div>
                                         <div class="h-px bg-secondary-900 mt-2 mb-1"></div>
                                         <p class="font-sans text-xs font-bold uppercase">Director General</p>
                                         <p class="font-sans text-[10px] text-gray-500">Certification Authority</p>

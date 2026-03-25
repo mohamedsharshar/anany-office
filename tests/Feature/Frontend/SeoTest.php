@@ -58,6 +58,16 @@ class SeoTest extends TestCase
         $response->assertSee('schema.org', false);
     }
 
+    public function test_home_page_uses_primary_logo_for_branding_meta(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee(\App\Support\SiteBranding::logoUrl(), false);
+        $response->assertDontSee('images/logo.png', false);
+        $response->assertDontSee('images/og-image.jpg', false);
+    }
+
     public function test_pages_have_canonical_url(): void
     {
         $response = $this->get('/');

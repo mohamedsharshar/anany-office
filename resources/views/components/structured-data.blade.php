@@ -4,10 +4,10 @@
 ])
 
 @php
-    $siteName = app()->getLocale() == 'ar' ? 'مكتب عناني للمراجعة والاستشارات' : 'Anany Audit & Assurance Firm';
+    $siteName = \App\Support\SiteBranding::siteName();
     $siteDescription = app()->getLocale() == 'ar' 
-        ? 'مكتب عناني للمراجعة والاستشارات - خدمات المراجعة والتدقيق والضرائب والاستشارات المالية والقانونية'
-        : 'Anany Audit & Assurance Firm - Professional audit, tax, financial advisory, and legal consulting services';
+        ? $siteName . ' - خدمات مهنية متكاملة في التدقيق والمراجعة والضرائب والاستشارات.'
+        : $siteName . ' - Integrated professional services in audit, tax, and advisory.';
 
     $organizationData = [
         '@context' => 'https://schema.org',
@@ -15,8 +15,8 @@
         'name' => $siteName,
         'description' => $siteDescription,
         'url' => url('/'),
-        'logo' => asset('images/logo.png'),
-        'image' => asset('images/og-image.jpg'),
+        'logo' => \App\Support\SiteBranding::logoUrl(),
+        'image' => \App\Support\SiteBranding::logoUrl(),
         'telephone' => ['+20 2 38958522', '+20 11 25350555', '+20 10 99664443'],
         'email' => 'anany_a@ananygroup.org',
         'address' => [

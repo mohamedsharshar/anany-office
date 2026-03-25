@@ -7,11 +7,9 @@
     <div class="w-full px-6 lg:px-10 xl:px-12">
         <div class="flex justify-between items-center h-16 lg:h-20">
             <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0">
-                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-blue-900 font-bold text-xl shadow-lg">
-                    {{ app()->getLocale() == 'ar' ? 'ع' : 'A' }}
-                </div>
-                <span class="hidden sm:block text-white font-bold text-lg">{{ __('nav.app_name') }}</span>
+            <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
+                <x-site-logo class="h-11 w-11 rounded-xl bg-black/70 p-1 shadow-lg ring-1 ring-white/10" />
+                <span class="hidden sm:block max-w-[180px] truncate text-white font-bold text-lg">{{ \App\Support\SiteBranding::shortName() }}</span>
             </a>
 
             <!-- Desktop Menu -->
@@ -129,7 +127,7 @@
                             <i data-lucide="chevron-down" class="w-4 h-4"></i>
                         </button>
                         <div id="profile-dropdown-menu" class="hidden absolute {{ app()->getLocale() == 'ar' ? 'left-0' : 'right-0' }} mt-2 w-48 bg-white rounded-xl shadow-2xl py-2 border border-gray-100">
-                            @if(Auth::user()->hasRole('admin'))
+                            @if(Auth::user()->isAdmin())
                                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                                     <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                                     <span>{{ __('nav.dashboard') }}</span>
@@ -169,11 +167,9 @@
     <div id="mobile-menu" class="fixed top-0 {{ app()->getLocale() == 'ar' ? 'left-0 -translate-x-full' : 'right-0 translate-x-full' }} w-[85%] max-w-sm h-full bg-white z-50 transform transition-transform duration-300 ease-in-out xl:hidden overflow-y-auto">
         <!-- Mobile Menu Header -->
         <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-blue-900">
-            <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center text-blue-900 font-bold">
-                    {{ app()->getLocale() == 'ar' ? 'ع' : 'A' }}
-                </div>
-                <span class="text-white font-bold">{{ __('nav.app_name') }}</span>
+            <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
+                <x-site-logo class="h-9 w-9 rounded-lg bg-black/70 p-1 shadow-lg ring-1 ring-white/10" />
+                <span class="max-w-[180px] truncate text-white font-bold">{{ \App\Support\SiteBranding::shortName() }}</span>
             </a>
             <button onclick="closeMobileMenu()" class="w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 rounded-lg transition-all">
                 <i data-lucide="x" class="w-6 h-6"></i>
@@ -315,7 +311,7 @@
             @endif
 
             @auth
-                @if(Auth::user()->hasRole('admin'))
+                @if(Auth::user()->isAdmin())
                     <a href="{{ route('dashboard') }}" class="flex items-center justify-center gap-2 w-full px-4 py-3 bg-blue-600 text-white hover:bg-blue-700 rounded-lg transition-all font-medium">
                         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                         <span>{{ __('nav.dashboard') }}</span>

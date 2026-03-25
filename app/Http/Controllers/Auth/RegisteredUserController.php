@@ -51,12 +51,14 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'role' => 'user',
+            'is_admin' => false,
             'is_active' => true,
         ]);
 
         // Ensure 'user' role exists and assign it
         $this->ensureRoleExists('user');
-        $user->assignRole('user');
+        $user->syncAccessState('user');
 
         event(new Registered($user));
 

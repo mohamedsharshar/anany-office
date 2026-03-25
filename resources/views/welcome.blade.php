@@ -4,7 +4,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ \App\Support\SiteBranding::pageTitle() }}</title>
+        <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+        <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

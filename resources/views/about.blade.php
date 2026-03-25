@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('about.title') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('about.title')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('about.title')" :description="__('about.hero_subtitle')" :url="route('about')" />
@@ -14,7 +14,7 @@
         '@type' => 'AboutPage',
         'mainEntity' => [
             '@type' => 'Organization',
-            'name' => app()->getLocale() == 'ar' ? 'مكتب عناني' : 'Anani Office',
+            'name' => \App\Support\SiteBranding::siteName(),
             'description' => __('about.hero_subtitle'),
             'foundingDate' => '1998',
             'numberOfEmployees' => '50+'

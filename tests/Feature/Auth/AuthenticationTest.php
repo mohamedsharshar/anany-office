@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -25,6 +26,8 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
+        $response->assertSee(\App\Support\SiteBranding::logoUrl(), false);
+        $response->assertSee(\App\Support\SiteBranding::shortName());
     }
 
     public function test_login_screen_does_not_expose_account_type_selector(): void
@@ -91,6 +94,25 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect('/login');
         $response->assertSessionHasErrors('email');
         $this->assertGuest();
+    }
+
+    public function test_remember_me_persists_remember_token(): void
+    {
+        $user = User::factory()->create();
+        $user->syncAccessState('user');
+
+        DB::table('users')->where('id', $user->id)->update([
+            'remember_token' => null,
+        ]);
+
+        $response = $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+            'remember' => '1',
+        ]);
+
+        $response->assertRedirect(route('home', absolute: false));
+        $this->assertNotNull($user->fresh()->remember_token);
     }
 
     public function test_users_can_logout(): void

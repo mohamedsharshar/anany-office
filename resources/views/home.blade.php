@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('nav.app_name') }} - {{ __('home.hero_title_1') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('home.hero_title_1')) }}</title>
     
     {{-- SEO Meta Tags --}}
     <x-seo-meta 
@@ -132,7 +132,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start reveal-on-scroll" style="transition-delay: 300ms;">
                         @auth
-                            @if(Auth::user()->hasRole('admin'))
+                            @if(Auth::user()->isAdmin())
                                 <a href="{{ route('dashboard') }}" class="px-8 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold tracking-wide transition-all shadow-lg shadow-primary-600/25 hover:shadow-xl flex items-center justify-center gap-2">
                                     {{ __('home.dashboard') }}
                                     <i data-lucide="{{ app()->getLocale() == 'ar' ? 'arrow-left' : 'arrow-right' }}" class="w-5 h-5"></i>

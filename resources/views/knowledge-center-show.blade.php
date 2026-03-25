@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $article->title }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle($article->title) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="$article->title" :description="$article->meta_description ?? Str::limit(strip_tags($article->content), 150)" :keywords="$article->meta_keywords" :image="$article->image_url"
@@ -18,7 +18,7 @@
         'datePublished' => $article->published_at ? $article->published_at->toIso8601String() : $article->created_at->toIso8601String(),
         'author' => [
             '@type' => 'Person',
-            'name' => $article->author ? $article->author->name : 'Anany Office'
+            'name' => $article->author ? $article->author->name : \App\Support\SiteBranding::shortName()
         ]
     ]" />
 

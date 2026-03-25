@@ -68,6 +68,7 @@ class AdminCreateCommand extends Command
             $existingUser->forceFill([
                 'name' => $name,
                 'is_active' => true,
+                'is_admin' => true,
                 'email_verified_at' => $existingUser->email_verified_at ?: now(),
                 'role' => 'admin',
             ]);
@@ -77,7 +78,7 @@ class AdminCreateCommand extends Command
             }
 
             $existingUser->save();
-            $existingUser->syncRoles(['admin']);
+            $existingUser->syncAccessState('admin');
 
             $this->info("User promoted to admin: {$existingUser->email}");
 
@@ -89,13 +90,14 @@ class AdminCreateCommand extends Command
             'email' => $email,
             'password' => Hash::make($password),
             'role' => 'admin',
+            'is_admin' => true,
             'is_active' => true,
         ]);
 
         $user->forceFill([
             'email_verified_at' => now(),
         ])->save();
-        $user->assignRole('admin');
+        $user->syncAccessState('admin');
 
         $this->info("Admin user created: {$user->email}");
 

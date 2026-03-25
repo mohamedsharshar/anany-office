@@ -53,6 +53,8 @@
                     type="checkbox"
                     class="rounded-sm border-secondary-300 text-primary-600 shadow-sm focus:ring-primary-500 cursor-pointer"
                     name="remember"
+                    value="1"
+                    {{ old('remember') ? 'checked' : '' }}
                 >
                 <span class="mx-2 text-sm text-secondary-600 font-medium">{{ __('auth.remember_me') }}</span>
             </label>

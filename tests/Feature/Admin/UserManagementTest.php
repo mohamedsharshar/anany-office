@@ -58,6 +58,27 @@ class UserManagementTest extends TestCase
         $this->assertDatabaseHas('users', [
             'name' => 'New User',
             'email' => 'newuser@example.com',
+            'is_admin' => false,
+        ]);
+    }
+
+    public function test_admin_role_sets_is_admin_flag_when_creating_user(): void
+    {
+        $response = $this->actingAs($this->admin)->post('/admin/users', [
+            'name' => 'Admin User',
+            'email' => 'admin-user@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $response->assertRedirect('/admin/users');
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'admin-user@example.com',
+            'role' => 'admin',
+            'is_admin' => true,
         ]);
     }
 
@@ -87,6 +108,30 @@ class UserManagementTest extends TestCase
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
             'name' => 'Updated Name',
+        ]);
+    }
+
+    public function test_updating_user_role_to_admin_syncs_is_admin_flag(): void
+    {
+        $user = User::factory()->create([
+            'role' => 'user',
+            'is_admin' => false,
+        ]);
+        $user->syncAccessState('user');
+
+        $response = $this->actingAs($this->admin)->put("/admin/users/{$user->id}", [
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+
+        $response->assertRedirect('/admin/users');
+
+        $this->assertDatabaseHas('users', [
+            'id' => $user->id,
+            'role' => 'admin',
+            'is_admin' => true,
         ]);
     }
 

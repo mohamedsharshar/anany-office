@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('faq.title', ['default' => 'FAQ - Anany Office']) }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('faq.title', ['default' => 'FAQ'])) }}</title>
+    <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

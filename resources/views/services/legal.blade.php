@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('services.legal.title') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('services.legal.title')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('services.legal.title')" :description="__('services.legal.desc')"

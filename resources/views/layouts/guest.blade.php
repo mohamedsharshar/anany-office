@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>مكتب عناني - {{ $title ?? 'تسجيل الدخول' }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle($title ?? __('nav.login')) }}</title>
+    <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,10 +68,8 @@
         <div class="hidden lg:block lg:w-1/2 auth-bg relative">
             <div class="relative z-10 flex flex-col justify-center h-full px-12 text-white">
                 <a href="/" class="flex items-center gap-3 mb-8">
-                    <div class="w-14 h-14 bg-white rounded-sm flex items-center justify-center text-primary-900 font-bold text-2xl shadow-lg">
-                        ع
-                    </div>
-                    <span class="text-3xl font-bold">مكتب عناني</span>
+                    <x-site-logo class="h-14 w-14 rounded-xl bg-black/80 p-1.5 shadow-lg ring-1 ring-white/10" />
+                    <span class="text-3xl font-bold">{{ \App\Support\SiteBranding::shortName() }}</span>
                 </a>
                 <h1 class="text-4xl font-bold mb-4">{{ __('admin.strategic_partner') }}<br />{{ __('admin.financial_success') }}</h1>
                 <p class="text-xl text-primary-100 leading-relaxed max-w-lg">
@@ -114,10 +114,8 @@
                 <!-- Mobile Logo -->
                 <div class="lg:hidden text-center mb-8">
                     <a href="/" class="inline-flex items-center gap-2 mb-4">
-                        <div class="w-12 h-12 bg-primary-600 rounded-sm flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                            ع
-                        </div>
-                        <span class="text-2xl font-bold text-secondary-900">مكتب عناني</span>
+                        <x-site-logo class="h-12 w-12 rounded-xl bg-black p-1 shadow-lg" />
+                        <span class="text-2xl font-bold text-secondary-900">{{ \App\Support\SiteBranding::shortName() }}</span>
                     </a>
                 </div>
 

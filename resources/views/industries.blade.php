@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('industries.title_main') }} - {{ __('nav.app_name') }}</title>
+    <title>{{ \App\Support\SiteBranding::pageTitle(__('industries.title_main')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('industries.title_main')" :description="__('industries.hero_subtitle')"

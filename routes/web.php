@@ -125,7 +125,7 @@ Route::get('/dashboard', function () {
     $user = auth()->user();
     
     // If user has admin role, redirect to admin dashboard
-    if ($user->hasRole('admin')) {
+    if ($user->isAdmin()) {
         return redirect()->route('admin.dashboard');
     }
     

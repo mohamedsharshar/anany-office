@@ -29,6 +29,7 @@ class LoginRequest extends FormRequest
         return [
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
+            'remember' => ['nullable', 'boolean'],
         ];
     }
 
@@ -56,6 +57,10 @@ class LoginRequest extends FormRequest
             throw ValidationException::withMessages([
                 'email' => __('auth.account_deactivated'),
             ]);
+        }
+
+        if ($this->boolean('remember')) {
+            $user->ensureRememberToken();
         }
 
         $user->update(['last_login' => now()]);

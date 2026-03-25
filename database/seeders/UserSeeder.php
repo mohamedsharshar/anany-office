@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
 
 class UserSeeder extends Seeder
 {
@@ -19,6 +20,9 @@ class UserSeeder extends Seeder
             return;
         }
 
+        Role::findOrCreate('admin', 'web');
+        Role::findOrCreate('user', 'web');
+
         // Create Admin User
         $admin = User::firstOrCreate(
             ['email' => 'admin@anany.com'],
@@ -27,12 +31,14 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
                 'role' => 'admin',
+                'is_admin' => true,
             ]
         );
         $admin->role = 'admin';
+        $admin->is_admin = true;
         $admin->email_verified_at = $admin->email_verified_at ?: now();
         $admin->save();
-        $admin->syncRoles('admin');
+        $admin->syncAccessState('admin');
 
         // Create Regular User
         $user = User::firstOrCreate(
@@ -42,11 +48,13 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
                 'role' => 'user',
+                'is_admin' => false,
             ]
         );
         $user->role = 'user';
+        $user->is_admin = false;
         $user->email_verified_at = $user->email_verified_at ?: now();
         $user->save();
-        $user->syncRoles('user');
+        $user->syncAccessState('user');
     }
 }
