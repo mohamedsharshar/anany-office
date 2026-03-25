@@ -1,38 +1,32 @@
-<!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
+@php
+    $isAr = app()->getLocale() === 'ar';
+@endphp
 
-<head>
-    <meta charset="UTF-8">
-    <title>{{ app()->getLocale() == 'ar' ? 'تم تأكيد الاشتراك في النشرة البريدية' : 'Newsletter Subscription Confirmed' }}</title>
-</head>
+@extends('emails.layout')
 
-<body style="margin:0; padding:24px; background:#f8fafc; color:#0f172a; font-family:Arial, sans-serif;">
-    <div style="max-width:720px; margin:0 auto; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; overflow:hidden;">
-        <div style="background:#1d4ed8; color:#ffffff; padding:20px 24px;">
-            <h1 style="margin:0; font-size:24px;">
-                {{ app()->getLocale() == 'ar' ? 'مرحبًا' : 'Hello' }}
-            </h1>
-        </div>
+@section('title', $isAr ? 'تم تأكيد الاشتراك في النشرة البريدية' : 'Newsletter Subscription Confirmed')
+@section('heading', $isAr ? 'تم تأكيد اشتراكك' : 'Subscription confirmed')
 
-        <div style="padding:24px;">
-            <p style="margin-top:0; margin-bottom:16px; color:#475569; line-height:1.6;">
-                {{ app()->getLocale() == 'ar'
-                    ? 'تم تأكيد اشتراكك في النشرة البريدية بنجاح.'
-                    : 'Your newsletter subscription has been confirmed successfully.' }}
-            </p>
+@section('content')
+    <p style="margin:0 0 16px;">
+        {{ $isAr
+            ? 'شكرًا لك — تم تأكيد اشتراكك في النشرة البريدية بنجاح.'
+            : 'Thank you — your newsletter subscription has been confirmed successfully.' }}
+    </p>
 
-            <div style="padding:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:20px;">
-                <p style="margin:0; font-weight:700; color:#0f172a;">{{ app()->getLocale() == 'ar' ? 'البريد الإلكتروني:' : 'Email:' }}</p>
-                <p style="margin:6px 0 0; color:#0f172a;">{{ $email }}</p>
-            </div>
-
-            <p style="margin:0; color:#64748b; font-size:14px; line-height:1.6;">
-                {{ app()->getLocale() == 'ar'
-                    ? 'إذا لم تقم أنت بهذا الاشتراك، يمكنك تجاهل هذه الرسالة.'
-                    : 'If you did not request this subscription, you can ignore this email.' }}
-            </p>
-        </div>
+    <div style="padding:16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin:0 0 18px;">
+        <div style="font-weight:700; color:#0f172a; margin:0 0 6px;">{{ $isAr ? 'البريد الإلكتروني:' : 'Email:' }}</div>
+        <div style="color:#0f172a;">{{ $email }}</div>
     </div>
-</body>
 
-</html>
+    <p style="margin:0; color:#64748b; font-size:13px; line-height:1.7;">
+        {{ $isAr
+            ? 'إذا لم تقم أنت بهذا الاشتراك، يمكنك تجاهل هذه الرسالة.'
+            : 'If you did not request this subscription, you can ignore this email.' }}
+    </p>
+@endsection
+
+@section('footer')
+    {{ $isAr ? 'هذه رسالة تلقائية من موقعنا.' : 'This is an automated message from our website.' }}
+@endsection
+
