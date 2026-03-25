@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Frontend;
 
-use Tests\TestCase;
+use App\Mail\FormSubmissionNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
 
 class InvestmentRequestTest extends TestCase
 {
@@ -13,16 +15,18 @@ class InvestmentRequestTest extends TestCase
     {
         parent::setUp();
         $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class);
+        config()->set('mail.forms_recipient', 'forms@example.com');
     }
 
     public function test_investment_request_submission_succeeds(): void
     {
+        Mail::fake();
+
         $response = $this->post('/investment-request', [
             'name' => 'Investor Name',
             'email' => 'investor@example.com',
             'phone' => '0501234567',
             'company' => 'Investment Company',
-            'investment_amount' => '100000',
             'message' => 'Interested in investment opportunities.',
         ]);
 
@@ -31,7 +35,12 @@ class InvestmentRequestTest extends TestCase
         $this->assertDatabaseHas('investment_requests', [
             'name' => 'Investor Name',
             'email' => 'investor@example.com',
+            'message' => 'Interested in investment opportunities.',
         ]);
+
+        Mail::assertSent(FormSubmissionNotification::class, function (FormSubmissionNotification $mail) {
+            return $mail->type === 'investment' && $mail->hasTo('forms@example.com');
+        });
     }
 
     public function test_investment_request_fails_without_name(): void

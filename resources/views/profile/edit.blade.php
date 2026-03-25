@@ -58,6 +58,9 @@
                     <div>
                         <p class="text-sm font-bold text-gray-900 leading-none">{{ Auth::user()->name }}</p>
                         <p class="text-xs text-gray-500 mt-1">{{ Auth::user()->email }}</p>
+                        @if(Auth::user()->phone)
+                            <p class="text-xs text-gray-500 mt-1" dir="ltr">{{ Auth::user()->phone }}</p>
+                        @endif
                     </div>
                 </div>
             </div>

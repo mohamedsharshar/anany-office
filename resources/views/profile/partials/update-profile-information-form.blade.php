@@ -48,13 +48,30 @@
                         </button>
                     </div>
 
-                    @if (session('status') === 'verification-link-sent')
+                    @if (session('status') === 'verification-link-sent' || session('verification_status') === 'verification-link-sent')
                         <p class="mt-2 text-sm text-green-600 font-bold">
                             {{ __('profile.verification_link_sent') }}
                         </p>
                     @endif
                 </div>
             @endif
+
+            <x-input-error class="mt-2" :messages="$errors->get('verification')" />
+        </div>
+
+        <!-- Phone -->
+        <div class="relative">
+            <label for="phone"
+                class="block text-sm font-bold text-gray-700 mb-2">{{ __('profile.phone') }}</label>
+            <div class="relative">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <input id="phone" name="phone" type="text" value="{{ old('phone', $user->phone) }}"
+                    autocomplete="tel" dir="ltr"
+                    class="w-full pl-4 pr-10 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-gray-50 focus:bg-white" />
+            </div>
+            <x-input-error class="mt-2" :messages="$errors->get('phone')" />
         </div>
 
         <!-- Save Button -->

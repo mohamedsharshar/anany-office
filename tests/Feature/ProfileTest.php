@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -24,12 +26,14 @@ class ProfileTest extends TestCase
     public function test_profile_information_can_be_updated(): void
     {
         $user = User::factory()->create();
+        Notification::fake();
 
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => 'test@example.com',
+                'phone' => '01001234567',
             ]);
 
         $response
@@ -40,18 +44,22 @@ class ProfileTest extends TestCase
 
         $this->assertSame('Test User', $user->name);
         $this->assertSame('test@example.com', $user->email);
+        $this->assertSame('01001234567', $user->phone);
         $this->assertNull($user->email_verified_at);
+        Notification::assertSentTo($user->fresh(), VerifyEmail::class);
     }
 
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
         $user = User::factory()->create();
+        Notification::fake();
 
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => $user->email,
+                'phone' => '01001234567',
             ]);
 
         $response
@@ -59,6 +67,33 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->refresh()->email_verified_at);
+        Notification::assertNothingSent();
+    }
+
+    public function test_phone_number_can_be_updated_without_changing_email_verification_state(): void
+    {
+        $user = User::factory()->create([
+            'phone' => null,
+        ]);
+        Notification::fake();
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => '01123456789',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile');
+
+        $user->refresh();
+
+        $this->assertSame('01123456789', $user->phone);
+        $this->assertNotNull($user->email_verified_at);
+        Notification::assertNothingSent();
     }
 
     public function test_user_can_delete_their_account(): void

@@ -115,4 +115,6 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    'forms_recipient' => env('FORMS_NOTIFICATION_EMAIL'),
+
 ];

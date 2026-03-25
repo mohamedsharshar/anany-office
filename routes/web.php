@@ -40,7 +40,6 @@ Route::get('/faq', [\App\Http\Controllers\Frontend\FaqController::class, 'index'
 
 Route::get('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'submit'])->name('contact.submit');
-Route::post('/contact', [\App\Http\Controllers\Frontend\ContactController::class, 'submit'])->name('contact.submit');
 Route::post('/investment-request', [\App\Http\Controllers\Frontend\InvestmentRequestController::class, 'store'])->name('investment.request.store');
 Route::get('/request-quote', [\App\Http\Controllers\Frontend\QuoteRequestController::class, 'create'])->name('quote.request');
 Route::post('/request-quote', [\App\Http\Controllers\Frontend\QuoteRequestController::class, 'store']);

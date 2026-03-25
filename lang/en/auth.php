@@ -75,4 +75,5 @@ return [
     'account_deactivated' => 'Your account has been deactivated. Please contact the administrator.',
     'login_required' => 'You must be logged in to access this page.',
     'session_expired' => 'Your session has expired. Please login again.',
+    'verification_email_send_failed' => 'The verification email could not be sent. Check your mail settings and try again.',
 ];

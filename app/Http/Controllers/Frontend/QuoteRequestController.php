@@ -4,17 +4,16 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\QuoteRequest;
+use App\Services\FormNotificationService;
 use App\Services\ZohoCRMService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class QuoteRequestController extends Controller
 {
-    protected $zohoService;
-
-    public function __construct(ZohoCRMService $zohoService)
-    {
-        $this->zohoService = $zohoService;
+    public function __construct(
+        protected ZohoCRMService $zohoService,
+        protected FormNotificationService $formNotificationService,
+    ) {
     }
 
     public function create()
@@ -30,7 +29,7 @@ class QuoteRequestController extends Controller
             'phone' => 'required|string|max:20',
             'company' => 'nullable|string|max:255',
             'service_type' => 'nullable|string|max:255',
-            'message' => 'nullable|string',
+            'message' => 'nullable|string|max:5000',
             'file' => 'nullable|file|mimes:pdf,doc,docx,jpg,png,jpeg|max:10240', // 10MB max
         ]);
 
@@ -42,7 +41,7 @@ class QuoteRequestController extends Controller
             $filePath = '/storage/' . $path;
         }
 
-        QuoteRequest::create([
+        $quoteRequest = QuoteRequest::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'],
@@ -50,10 +49,13 @@ class QuoteRequestController extends Controller
             'service_type' => $validated['service_type'] ?? null,
             'message' => $validated['message'] ?? null,
             'file_path' => $filePath,
+            'status' => 'pending',
             'ip_address' => $request->ip(),
+            'is_read' => false,
         ]);
 
-        // Send to Zoho CRM
+        $this->formNotificationService->sendQuoteRequest($quoteRequest);
+
         if ($this->zohoService->isConnected()) {
             $this->zohoService->createContact([
                 'name' => $validated['name'],

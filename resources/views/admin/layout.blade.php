@@ -55,8 +55,8 @@
                     </button>
                     <a href="{{ route('admin.dashboard') }}" class="flex {{ app()->getLocale() == 'ar' ? 'mr-4 md:mr-6' : 'ml-4 md:ml-6' }}">
                         <div class="flex items-center gap-2">
-                            <x-site-logo class="h-9 w-9 rounded-lg bg-black p-1 shadow-sm" />
-                            <span class="self-center text-xl font-semibold sm:text-2xl whitespace-nowrap text-gray-900 hidden sm:block">{{ \App\Support\SiteBranding::shortName() }}</span>
+                            <x-site-logo class="h-9 w-9 rounded-full shrink-0" />
+                            <span class="self-center text-xl font-bold sm:text-2xl tracking-wide whitespace-nowrap text-gray-900 hidden sm:block">{{ \App\Support\SiteBranding::shortName() }}</span>
                         </div>
                     </a>
                 </div>
@@ -64,7 +64,7 @@
                 <!-- Right: Language + Notifications + User -->
                 <div class="flex items-center gap-2 sm:gap-3">
                     <!-- Language Switcher -->
-                    <a href="{{ route('locale', app()->getLocale() == 'ar' ? 'en' : 'ar') }}" 
+                    <a href="{{ route('locale', app()->getLocale() == 'ar' ? 'en' : 'ar') }}"
                         class="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                         title="{{ app()->getLocale() == 'ar' ? 'English' : 'العربية' }}">
                         <i data-lucide="languages" class="w-5 h-5"></i>
@@ -77,7 +77,7 @@
                             <i data-lucide="bell" class="w-6 h-6"></i>
                             <span x-show="unreadCount > 0" x-text="unreadCount > 9 ? '9+' : unreadCount" x-cloak class="absolute -top-1 -right-1 min-w-[20px] h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold px-1"></span>
                         </button>
-                        
+
                         <!-- Notifications Panel -->
                         <div x-show="notifOpen" @click.away="notifOpen = false" x-cloak
                             x-transition:enter="transition ease-out duration-150"
@@ -108,7 +108,7 @@
                                     </div>
                                 </template>
                                 <template x-for="msg in messages" :key="msg.message_type + '-' + msg.id">
-                                    <a :href="`{{ url('admin/messages') }}/${msg.message_type}/${msg.id}`" 
+                                    <a :href="`{{ url('admin/messages') }}/${msg.message_type}/${msg.id}`"
                                         class="block px-4 py-3 hover:bg-blue-50 border-b border-gray-100 transition-colors">
                                         <div class="flex items-start gap-3">
                                             <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0"
@@ -140,7 +140,7 @@
                                 {{ mb_substr(Auth::user()->name, 0, 1) }}
                             </div>
                         </button>
-                        <div x-show="userOpen" @click.away="userOpen = false" x-cloak 
+                        <div x-show="userOpen" @click.away="userOpen = false" x-cloak
                             x-transition:enter="transition ease-out duration-150"
                             x-transition:enter-start="opacity-0 scale-95"
                             x-transition:enter-end="opacity-100 scale-100"
@@ -180,7 +180,7 @@
     </nav>
 
     <!-- Sidebar -->
-    <aside :class="sidebarOpen ? 'translate-x-0' : '{{ app()->getLocale() == 'ar' ? 'translate-x-full' : '-translate-x-full' }}'" 
+    <aside :class="sidebarOpen ? 'translate-x-0' : '{{ app()->getLocale() == 'ar' ? 'translate-x-full' : '-translate-x-full' }}'"
         class="sidebar-transition fixed top-0 {{ app()->getLocale() == 'ar' ? 'right-0 border-l' : 'left-0 border-r' }} z-40 w-64 h-screen pt-20 bg-white border-gray-200 lg:translate-x-0">
         <div class="h-full px-3 pb-4 overflow-y-auto">
             <ul class="space-y-2 font-medium">
@@ -211,7 +211,7 @@
     </aside>
 
     <!-- Overlay -->
-    <div x-show="sidebarOpen" @click="sidebarOpen = false" x-cloak 
+    <div x-show="sidebarOpen" @click="sidebarOpen = false" x-cloak
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
@@ -300,65 +300,65 @@
                 toast: { show: false, message: '', type: 'success' },
                 confirmModal: window.confirmModalState,
                 pollingInterval: null,
-                
+
                 init() {
                     // Make this instance globally accessible
                     window.adminApp = this;
-                    
+
                     // Initialize icons first
                     this.$nextTick(() => {
                         if (typeof lucide !== 'undefined') lucide.createIcons();
                     });
-                    
+
                     // Start polling after a short delay to ensure everything is ready
                     setTimeout(() => {
                         this.startPolling();
                     }, 1000);
                 },
-                
+
                 startPolling() {
                     // Clear any existing interval
                     if (this.pollingInterval) {
                         clearInterval(this.pollingInterval);
                     }
-                    
+
                     // Poll for unread count every 5 seconds (more responsive)
                     this.pollingInterval = setInterval(() => {
                         this.fetchUnreadCount();
                     }, 5000);
                 },
-                
+
                 async fetchUnreadCount() {
                     try {
                         const res = await fetch('{{ route('admin.messages.unread-count') }}', {
-                            headers: { 
+                            headers: {
                                 'Accept': 'application/json',
                                 'X-Requested-With': 'XMLHttpRequest'
                             },
                             credentials: 'same-origin'
                         });
-                        
+
                         if (!res.ok) {
                             console.error('Unread count fetch failed:', res.status);
                             return;
                         }
-                        
+
                         const data = await res.json();
                         const newCount = data.count || 0;
-                        
+
                         // Show notification if count increased
                         if (newCount > this.unreadCount) {
                             this.showToast('{{ __("admin.new_message_received") }}', 'success');
                             // Play notification sound (optional)
                             // this.playNotificationSound();
                         }
-                        
+
                         this.unreadCount = newCount;
                     } catch (e) {
                         console.error('Unread count fetch error:', e);
                     }
                 },
-                
+
                 async fetchNotifications() {
                     if (this.loading) return;
                     this.loading = true;
@@ -374,12 +374,12 @@
                     }
                     this.loading = false;
                 },
-                
+
                 async markAllRead() {
                     try {
                         await fetch('{{ route('admin.messages.mark-all-read') }}', {
                             method: 'POST',
-                            headers: { 
+                            headers: {
                                 'Content-Type': 'application/json',
                                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
                             }
@@ -391,7 +391,7 @@
                         console.error('Mark all read error:', e);
                     }
                 },
-                
+
                 showToast(message, type = 'success') {
                     this.toast = { show: true, message, type };
                     setTimeout(() => this.toast.show = false, 3000);
@@ -399,26 +399,26 @@
                         if (typeof lucide !== 'undefined') lucide.createIcons();
                     });
                 },
-                
+
                 openConfirmModal(title, message, form) {
                     this.confirmModal.title = title;
                     this.confirmModal.message = message;
                     this.confirmModal.formToSubmit = form;
                     this.confirmModal.show = true;
                 },
-                
+
                 closeConfirmModal() {
                     this.confirmModal.show = false;
                     this.confirmModal.formToSubmit = null;
                 },
-                
+
                 confirmAction() {
                     if (this.confirmModal.formToSubmit) {
                         this.confirmModal.formToSubmit.submit();
                     }
                     this.closeConfirmModal();
                 },
-                
+
                 getTypeClass(type) {
                     const classes = {
                         'contact': 'bg-purple-100 text-purple-600',
@@ -427,7 +427,7 @@
                     };
                     return classes[type] || 'bg-gray-100 text-gray-600';
                 },
-                
+
                 getBadgeClass(type) {
                     const classes = {
                         'contact': 'bg-purple-100 text-purple-700',
@@ -436,7 +436,7 @@
                     };
                     return classes[type] || 'bg-gray-100 text-gray-700';
                 },
-                
+
                 getTypeLabel(type) {
                     const labels = {
                         'contact': '{{ __("admin.contact") }}',

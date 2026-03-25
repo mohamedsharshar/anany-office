@@ -64,7 +64,6 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        // Redirect regular users to home page
-        return redirect()->route('home')->with('success', __('auth.registration_success'));
+        return redirect()->route('verification.notice')->with('status', 'verification-link-sent');
     }
 }

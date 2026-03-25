@@ -5,5 +5,5 @@
 <img
     src="{{ \App\Support\SiteBranding::logoUrl() }}"
     alt="{{ $alt ?? \App\Support\SiteBranding::siteName() }}"
-    {{ $attributes->class(['object-contain']) }}
+    {{ $attributes->class(['block', 'rounded-full', 'object-contain']) }}
 >

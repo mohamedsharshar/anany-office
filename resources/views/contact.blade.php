@@ -322,7 +322,7 @@
                             @endif
 
                             <form id="contact-form" action="{{ route('contact.submit') }}" method="POST"
-                                class="space-y-6" data-auth="{{ auth()->check() ? 'true' : 'false' }}">
+                                class="space-y-6">
                                 @csrf
 
                                 <div class="grid md:grid-cols-2 gap-6">
@@ -499,7 +499,6 @@
             e.preventDefault();
 
             const form = this;
-            const isAuth = form.dataset.auth === 'true';
             const messagesDiv = document.getElementById('js-messages');
 
             // Custom Validation
@@ -511,22 +510,6 @@
                 validationErrors.forEach(err => { errorHtml += `<li>${err}</li>`; });
                 errorHtml += '</ul>';
                 messagesDiv.innerHTML = errorHtml;
-                window.scrollTo({ top: messagesDiv.offsetTop - 100, behavior: 'smooth' });
-                return;
-            }
-
-            if (!isAuth) {
-                messagesDiv.classList.remove('hidden');
-                messagesDiv.className = 'mb-6 rounded-sm p-4 bg-yellow-50 text-yellow-700 border border-yellow-200 flex items-start gap-3';
-                messagesDiv.innerHTML = `
-                    <svg class="w-6 h-6 text-yellow-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                    <div>
-                        <strong class="font-bold block">{{ app()->getLocale() == 'ar' ? 'يرجى تسجيل الدخول أولاً' : 'Please login first' }}</strong>
-                        <a href="{{ route('login') }}" class="underline font-semibold hover:text-yellow-800">{{ __('nav.login') }}</a>
-                    </div>
-                `;
                 window.scrollTo({ top: messagesDiv.offsetTop - 100, behavior: 'smooth' });
                 return;
             }

@@ -2,9 +2,10 @@
 
 namespace Tests\Feature\Frontend;
 
-use Tests\TestCase;
-use App\Models\User;
+use App\Mail\FormSubmissionNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
 
 class ContactFormTest extends TestCase
 {
@@ -14,13 +15,14 @@ class ContactFormTest extends TestCase
     {
         parent::setUp();
         $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class);
+        config()->set('mail.forms_recipient', 'forms@example.com');
     }
 
     public function test_contact_form_submission_succeeds_with_valid_data(): void
     {
-        $user = User::factory()->create();
-        
-        $response = $this->actingAs($user)->post('/contact', [
+        Mail::fake();
+
+        $response = $this->post('/contact', [
             'name' => 'Test User',
             'email' => 'test@example.com',
             'phone' => '0501234567',
@@ -34,13 +36,15 @@ class ContactFormTest extends TestCase
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        Mail::assertSent(FormSubmissionNotification::class, function (FormSubmissionNotification $mail) {
+            return $mail->type === 'contact' && $mail->hasTo('forms@example.com');
+        });
     }
 
     public function test_contact_form_fails_without_name(): void
     {
-        $user = User::factory()->create();
-        
-        $response = $this->actingAs($user)->post('/contact', [
+        $response = $this->post('/contact', [
             'email' => 'test@example.com',
             'phone' => '0501234567',
             'message' => 'Test message',
@@ -51,9 +55,7 @@ class ContactFormTest extends TestCase
 
     public function test_contact_form_fails_without_email(): void
     {
-        $user = User::factory()->create();
-        
-        $response = $this->actingAs($user)->post('/contact', [
+        $response = $this->post('/contact', [
             'name' => 'Test User',
             'phone' => '0501234567',
             'message' => 'Test message',
@@ -64,9 +66,7 @@ class ContactFormTest extends TestCase
 
     public function test_contact_form_fails_with_invalid_email(): void
     {
-        $user = User::factory()->create();
-        
-        $response = $this->actingAs($user)->post('/contact', [
+        $response = $this->post('/contact', [
             'name' => 'Test User',
             'email' => 'invalid-email',
             'phone' => '0501234567',
@@ -78,9 +78,7 @@ class ContactFormTest extends TestCase
 
     public function test_contact_form_fails_without_message(): void
     {
-        $user = User::factory()->create();
-        
-        $response = $this->actingAs($user)->post('/contact', [
+        $response = $this->post('/contact', [
             'name' => 'Test User',
             'email' => 'test@example.com',
             'phone' => '0501234567',
@@ -89,8 +87,10 @@ class ContactFormTest extends TestCase
         $response->assertSessionHasErrors('message');
     }
 
-    public function test_guest_cannot_submit_contact_form(): void
+    public function test_guest_can_submit_contact_form(): void
     {
+        Mail::fake();
+
         $response = $this->post('/contact', [
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -98,6 +98,14 @@ class ContactFormTest extends TestCase
             'message' => 'Test message',
         ]);
 
-        $response->assertRedirect('/login');
+        $response->assertRedirect();
+
+        $this->assertDatabaseHas('contact_submissions', [
+            'email' => 'test@example.com',
+        ]);
+
+        Mail::assertSent(FormSubmissionNotification::class, function (FormSubmissionNotification $mail) {
+            return $mail->type === 'contact';
+        });
     }
 }

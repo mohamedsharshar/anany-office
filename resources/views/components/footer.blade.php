@@ -3,16 +3,16 @@
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
     <div class="container mx-auto px-4">
         <div class="mb-8 flex items-center gap-3 border-b border-gray-800 pb-6">
-            <x-site-logo class="h-12 w-12 rounded-xl bg-black p-1 shadow-lg" />
+            <x-site-logo class="h-12 w-12 rounded-full shrink-0" />
             <div>
-                <p class="text-lg font-bold text-white">{{ \App\Support\SiteBranding::shortName() }}</p>
+                <p class="text-lg font-extrabold tracking-wide text-white">{{ \App\Support\SiteBranding::shortName() }}</p>
                 <p class="text-sm text-gray-400">{{ \App\Support\SiteBranding::siteName() }}</p>
             </div>
         </div>
 
         <!-- Contact Info Section -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-            
+
             <!-- العناوين - Addresses -->
             <div>
                 <div class="flex items-center gap-2 mb-4">
@@ -97,7 +97,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Copyright -->
     <div class="container mx-auto px-4 pt-6 border-t border-gray-800 text-center text-sm text-gray-500">
         <p>{{ __('home.rights_reserved') }}</p>

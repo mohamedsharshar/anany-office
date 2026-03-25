@@ -2,8 +2,10 @@
 
 namespace Tests\Feature\Frontend;
 
-use Tests\TestCase;
+use App\Mail\FormSubmissionNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
+use Tests\TestCase;
 
 class QuoteRequestFormTest extends TestCase
 {
@@ -13,10 +15,13 @@ class QuoteRequestFormTest extends TestCase
     {
         parent::setUp();
         $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class);
+        config()->set('mail.forms_recipient', 'forms@example.com');
     }
 
     public function test_quote_request_form_submission_succeeds(): void
     {
+        Mail::fake();
+
         $response = $this->post('/request-quote', [
             'name' => 'Test Company',
             'email' => 'company@example.com',
@@ -32,6 +37,10 @@ class QuoteRequestFormTest extends TestCase
             'name' => 'Test Company',
             'email' => 'company@example.com',
         ]);
+
+        Mail::assertSent(FormSubmissionNotification::class, function (FormSubmissionNotification $mail) {
+            return $mail->type === 'quote' && $mail->hasTo('forms@example.com');
+        });
     }
 
     public function test_quote_request_fails_without_required_fields(): void

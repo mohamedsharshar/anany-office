@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactSubmission;
+use App\Services\FormNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -12,7 +13,7 @@ class ContactController extends Controller
     /**
      * Store a new contact submission
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, FormNotificationService $formNotificationService): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -27,6 +28,8 @@ class ContactController extends Controller
         $validated['is_read'] = false;
 
         $submission = ContactSubmission::create($validated);
+
+        $formNotificationService->sendContactSubmission($submission);
 
         return response()->json([
             'success' => true,

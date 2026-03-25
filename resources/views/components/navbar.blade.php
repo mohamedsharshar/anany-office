@@ -8,8 +8,8 @@
         <div class="flex justify-between items-center h-16 lg:h-20">
             <!-- Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
-                <x-site-logo class="h-11 w-11 rounded-xl bg-black/70 p-1 shadow-lg ring-1 ring-white/10" />
-                <span class="hidden sm:block max-w-[180px] truncate text-white font-bold text-lg">{{ \App\Support\SiteBranding::shortName() }}</span>
+                <x-site-logo class="h-11 w-11 rounded-full shrink-0" />
+                <span class="hidden sm:block max-w-[180px] truncate text-white font-extrabold tracking-wide drop-shadow-sm text-lg">{{ \App\Support\SiteBranding::shortName() }}</span>
             </a>
 
             <!-- Desktop Menu -->
@@ -168,8 +168,8 @@
         <!-- Mobile Menu Header -->
         <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-blue-900">
             <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
-                <x-site-logo class="h-9 w-9 rounded-lg bg-black/70 p-1 shadow-lg ring-1 ring-white/10" />
-                <span class="max-w-[180px] truncate text-white font-bold">{{ \App\Support\SiteBranding::shortName() }}</span>
+                <x-site-logo class="h-9 w-9 rounded-full shrink-0" />
+                <span class="max-w-[180px] truncate text-white font-extrabold tracking-wide drop-shadow-sm">{{ \App\Support\SiteBranding::shortName() }}</span>
             </a>
             <button onclick="closeMobileMenu()" class="w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 rounded-lg transition-all">
                 <i data-lucide="x" class="w-6 h-6"></i>
@@ -349,12 +349,12 @@
         const overlay = document.getElementById('mobile-overlay');
         const menuIcon = document.getElementById('menu-icon');
         const isRtl = document.documentElement.dir === 'rtl';
-        
+
         menu.classList.remove(isRtl ? '-translate-x-full' : 'translate-x-full');
         menu.classList.add('translate-x-0');
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
-        
+
         // Change icon to X
         menuIcon.setAttribute('data-lucide', 'x');
         lucide.createIcons();
@@ -365,12 +365,12 @@
         const overlay = document.getElementById('mobile-overlay');
         const menuIcon = document.getElementById('menu-icon');
         const isRtl = document.documentElement.dir === 'rtl';
-        
+
         menu.classList.add(isRtl ? '-translate-x-full' : 'translate-x-full');
         menu.classList.remove('translate-x-0');
         overlay.classList.add('hidden');
         document.body.style.overflow = '';
-        
+
         // Change icon back to menu
         menuIcon.setAttribute('data-lucide', 'menu');
         lucide.createIcons();
@@ -381,7 +381,7 @@
         const menu = document.getElementById('mobile-menu');
         const isRtl = document.documentElement.dir === 'rtl';
         const isOpen = menu.classList.contains('translate-x-0');
-        
+
         if (isOpen) {
             closeMobileMenu();
         } else {
@@ -393,7 +393,7 @@
     function toggleAccordion(name) {
         const menu = document.getElementById(name + '-menu');
         const icon = document.getElementById(name + '-icon');
-        
+
         menu.classList.toggle('hidden');
         icon.style.transform = menu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
     }

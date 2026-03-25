@@ -5,6 +5,8 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Auth\Notifications\VerifyEmail;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -34,6 +36,8 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_can_register(): void
     {
+        Notification::fake();
+
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -42,8 +46,11 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        // Regular users are redirected to home page
-        $response->assertRedirect(route('home', absolute: false));
+        $response->assertRedirect(route('verification.notice', absolute: false));
+
+        $user = User::where('email', 'test@example.com')->firstOrFail();
+
+        Notification::assertSentTo($user, VerifyEmail::class);
     }
 
     public function test_public_admin_registration_route_is_not_available(): void

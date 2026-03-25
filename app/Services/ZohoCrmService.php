@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ZohoCRMService
 {
@@ -45,42 +46,48 @@ class ZohoCRMService
      */
     public function getTokensFromCode(string $code): ?array
     {
-        Log::info('Zoho: Exchanging code for tokens', [
-            'client_id' => $this->clientId,
-            'redirect_uri' => $this->redirectUri,
-            'accounts_url' => $this->accountsUrl,
-        ]);
+        try {
+            Log::info('Zoho: Exchanging code for tokens', [
+                'client_id' => $this->clientId,
+                'redirect_uri' => $this->redirectUri,
+                'accounts_url' => $this->accountsUrl,
+            ]);
 
-        $response = Http::asForm()->post("{$this->accountsUrl}/oauth/v2/token", [
-            'grant_type' => 'authorization_code',
-            'client_id' => $this->clientId,
-            'client_secret' => $this->clientSecret,
-            'redirect_uri' => $this->redirectUri,
-            'code' => $code,
-        ]);
+            $response = Http::asForm()->post("{$this->accountsUrl}/oauth/v2/token", [
+                'grant_type' => 'authorization_code',
+                'client_id' => $this->clientId,
+                'client_secret' => $this->clientSecret,
+                'redirect_uri' => $this->redirectUri,
+                'code' => $code,
+            ]);
 
-        Log::info('Zoho Token Response', [
-            'status' => $response->status(),
-            'body' => $response->json()
-        ]);
+            Log::info('Zoho Token Response', [
+                'status' => $response->status(),
+                'body' => $response->json()
+            ]);
 
-        if ($response->successful()) {
-            $data = $response->json();
-            
-            if (isset($data['refresh_token'])) {
-                $this->storeRefreshToken($data['refresh_token']);
-                Log::info('Zoho: Refresh token saved');
+            if ($response->successful()) {
+                $data = $response->json();
+                
+                if (isset($data['refresh_token'])) {
+                    $this->storeRefreshToken($data['refresh_token']);
+                    Log::info('Zoho: Refresh token saved');
+                }
+                
+                if (isset($data['access_token'])) {
+                    Cache::put('zoho_access_token', $data['access_token'], now()->addSeconds($data['expires_in'] ?? 3600));
+                    Log::info('Zoho: Access token cached');
+                }
+                
+                return $data;
             }
-            
-            if (isset($data['access_token'])) {
-                Cache::put('zoho_access_token', $data['access_token'], now()->addSeconds($data['expires_in'] ?? 3600));
-                Log::info('Zoho: Access token cached');
-            }
-            
-            return $data;
+
+            Log::error('Zoho OAuth Error', ['status' => $response->status(), 'response' => $response->json()]);
+        } catch (Throwable $exception) {
+            Log::error('Zoho OAuth connection error', [
+                'message' => $exception->getMessage(),
+            ]);
         }
-
-        Log::error('Zoho OAuth Error', ['status' => $response->status(), 'response' => $response->json()]);
         return null;
     }
 
@@ -96,31 +103,37 @@ class ZohoCRMService
             return null;
         }
 
-        Log::info('Zoho: Refreshing access token');
+        try {
+            Log::info('Zoho: Refreshing access token');
 
-        $response = Http::asForm()->post("{$this->accountsUrl}/oauth/v2/token", [
-            'grant_type' => 'refresh_token',
-            'client_id' => $this->clientId,
-            'client_secret' => $this->clientSecret,
-            'refresh_token' => $refreshToken,
-        ]);
+            $response = Http::asForm()->post("{$this->accountsUrl}/oauth/v2/token", [
+                'grant_type' => 'refresh_token',
+                'client_id' => $this->clientId,
+                'client_secret' => $this->clientSecret,
+                'refresh_token' => $refreshToken,
+            ]);
 
-        Log::info('Zoho Refresh Response', [
-            'status' => $response->status(),
-            'body' => $response->json()
-        ]);
+            Log::info('Zoho Refresh Response', [
+                'status' => $response->status(),
+                'body' => $response->json()
+            ]);
 
-        if ($response->successful()) {
-            $data = $response->json();
-            $accessToken = $data['access_token'] ?? null;
-            
-            if ($accessToken) {
-                Log::info('Zoho: Got new access token');
-                return $accessToken;
+            if ($response->successful()) {
+                $data = $response->json();
+                $accessToken = $data['access_token'] ?? null;
+                
+                if ($accessToken) {
+                    Log::info('Zoho: Got new access token');
+                    return $accessToken;
+                }
             }
-        }
 
-        Log::error('Zoho Token Refresh Error', ['response' => $response->json()]);
+            Log::error('Zoho Token Refresh Error', ['response' => $response->json()]);
+        } catch (Throwable $exception) {
+            Log::error('Zoho token refresh connection error', [
+                'message' => $exception->getMessage(),
+            ]);
+        }
         return null;
     }
 
@@ -193,28 +206,34 @@ class ZohoCRMService
         ]);
 
         // Use v2 API with X-CRM-ORG header
-        $response = Http::withHeaders([
-            'Authorization' => 'Zoho-oauthtoken ' . $accessToken,
-            'X-CRM-ORG' => config('services.zoho.org_id', '906889634'),
-        ])->post("{$this->apiUrl}/crm/v2/Contacts", $contactData);
+        try {
+            $response = Http::withHeaders([
+                'Authorization' => 'Zoho-oauthtoken ' . $accessToken,
+                'X-CRM-ORG' => config('services.zoho.org_id', '906889634'),
+            ])->post("{$this->apiUrl}/crm/v2/Contacts", $contactData);
 
-        Log::info('Zoho API Response', [
-            'status' => $response->status(),
-            'body' => $response->body(),
-        ]);
+            Log::info('Zoho API Response', [
+                'status' => $response->status(),
+                'body' => $response->body(),
+            ]);
 
-        if ($response->status() === 201) {
-            $json = $response->json();
-            if (isset($json['data'][0]['code']) && $json['data'][0]['code'] === 'SUCCESS') {
-                Log::info('Zoho Contact Created Successfully', ['id' => $json['data'][0]['details']['id'] ?? null]);
-                return $json;
+            if ($response->status() === 201) {
+                $json = $response->json();
+                if (isset($json['data'][0]['code']) && $json['data'][0]['code'] === 'SUCCESS') {
+                    Log::info('Zoho Contact Created Successfully', ['id' => $json['data'][0]['details']['id'] ?? null]);
+                    return $json;
+                }
             }
-        }
 
-        Log::error('Zoho Create Contact Error', [
-            'status' => $response->status(),
-            'body' => $response->body()
-        ]);
+            Log::error('Zoho Create Contact Error', [
+                'status' => $response->status(),
+                'body' => $response->body()
+            ]);
+        } catch (Throwable $exception) {
+            Log::error('Zoho create contact connection error', [
+                'message' => $exception->getMessage(),
+            ]);
+        }
         return null;
     }
 

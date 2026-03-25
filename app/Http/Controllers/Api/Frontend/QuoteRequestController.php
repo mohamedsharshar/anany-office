@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\QuoteRequest;
+use App\Services\FormNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
@@ -12,7 +13,7 @@ class QuoteRequestController extends Controller
     /**
      * Store a new quote request
      */
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, FormNotificationService $formNotificationService): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -33,6 +34,8 @@ class QuoteRequestController extends Controller
         $validated['status'] = 'pending';
 
         $quoteRequest = QuoteRequest::create($validated);
+
+        $formNotificationService->sendQuoteRequest($quoteRequest);
 
         return response()->json([
             'success' => true,
