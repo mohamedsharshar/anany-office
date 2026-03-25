@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'no-cache' => \App\Http\Middleware\NoCacheHeaders::class,
+            'admin.access' => \App\Http\Middleware\EnsureAdminAccess::class,
         ]);
 
         // Apply no-cache to all authenticated routes

@@ -49,6 +49,29 @@ class AdminAccessTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_unverified_admin_is_redirected_to_email_verification(): void
+    {
+        $admin = User::factory()->unverified()->create();
+        $admin->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get('/admin/dashboard');
+
+        $response->assertRedirect(route('verification.notice', absolute: false));
+    }
+
+    public function test_inactive_admin_is_logged_out_and_redirected_to_login(): void
+    {
+        $admin = User::factory()->create([
+            'is_active' => false,
+        ]);
+        $admin->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get('/admin/dashboard');
+
+        $response->assertRedirect(route('login', absolute: false));
+        $this->assertGuest();
+    }
+
     public function test_admin_can_access_users_page(): void
     {
         $admin = User::factory()->create();

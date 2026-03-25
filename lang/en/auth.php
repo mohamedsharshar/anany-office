@@ -14,6 +14,7 @@ return [
     'login_button' => 'Login',
     'no_account' => 'Don\'t have an account?',
     'create_account' => 'Create New Account',
+    'admin_auto_redirect_notice' => 'Admin accounts are redirected automatically to the dashboard after login.',
 
     // Auth Errors
     'failed' => 'These credentials do not match our records.',
@@ -69,6 +70,7 @@ return [
     'back' => 'Back',
     'continue' => 'Continue',
     'admin_role_required' => 'You do not have system administrator privileges.',
+    'admin_email_verification_required' => 'You must verify your email address before accessing the admin area.',
     'account_type_mismatch' => 'Account type error. Please contact technical support.',
     'account_deactivated' => 'Your account has been deactivated. Please contact the administrator.',
     'login_required' => 'You must be logged in to access this page.',

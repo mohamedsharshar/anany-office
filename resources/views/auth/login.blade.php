@@ -2,6 +2,9 @@
     <div class="mb-8">
         <h2 class="text-3xl font-bold text-secondary-900 mb-2">{{ __('auth.login_title') }}</h2>
         <p class="text-secondary-600">{{ __('auth.login_subtitle') }}</p>
+        <p class="mt-3 text-sm text-primary-700 bg-primary-50 border border-primary-100 rounded-sm px-4 py-3">
+            {{ __('auth.admin_auto_redirect_notice') }}
+        </p>
     </div>
 
     <!-- Session Status -->
@@ -40,20 +43,6 @@
                 placeholder="••••••••"
             />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- User Type Selection -->
-        <div>
-            <label for="user_type" class="block text-sm font-semibold text-secondary-700 mb-2">{{ __('auth.account_type') }}</label>
-            <select
-                id="user_type"
-                name="user_type"
-                class="w-full px-4 py-3 border border-secondary-200 rounded-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all cursor-pointer outline-none bg-white"
-            >
-                <option value="user">{{ __('auth.user_type_user') }}</option>
-                <option value="admin">{{ __('auth.user_type_admin') }}</option>
-            </select>
-            <x-input-error :messages="$errors->get('user_type')" class="mt-2" />
         </div>
 
         <!-- Remember Me -->

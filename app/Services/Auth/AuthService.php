@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
@@ -18,9 +19,21 @@ class AuthService
             ]);
         }
 
-        if (!$user->is_active) {
+        if (! $user->isAdmin()) {
             throw ValidationException::withMessages([
-                'email' => ['Your account is inactive.'],
+                'email' => [__('auth.admin_role_required')],
+            ]);
+        }
+
+        if (! $user->isActive()) {
+            throw ValidationException::withMessages([
+                'email' => [__('auth.account_deactivated')],
+            ]);
+        }
+
+        if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
+            throw ValidationException::withMessages([
+                'email' => [__('auth.admin_email_verification_required')],
             ]);
         }
 

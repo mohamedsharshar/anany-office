@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -44,39 +46,26 @@ class RegistrationTest extends TestCase
         $response->assertRedirect(route('home', absolute: false));
     }
 
-    public function test_admin_registration_page_can_be_rendered(): void
+    public function test_public_admin_registration_route_is_not_available(): void
     {
         $response = $this->get('/admin-register-secret-2025');
 
-        $response->assertStatus(200);
+        $response->assertNotFound();
     }
 
-    public function test_admin_can_register_with_secret_key(): void
+    public function test_admin_create_command_can_create_a_verified_admin(): void
     {
-        $response = $this->post('/admin-register-secret-2025', [
-            'name' => 'Admin User',
+        Artisan::call('admin:create', [
             'email' => 'admin@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-            'admin_secret' => 'AnanyAdmin2025!',
+            '--name' => 'Admin User',
+            '--password' => 'password123',
         ]);
 
-        $this->assertAuthenticated();
-        // Admin users are redirected to admin dashboard
-        $response->assertRedirect(route('admin.dashboard', absolute: false));
-    }
+        $user = User::where('email', 'admin@example.com')->first();
 
-    public function test_admin_cannot_register_with_wrong_secret_key(): void
-    {
-        $response = $this->post('/admin-register-secret-2025', [
-            'name' => 'Admin User',
-            'email' => 'admin2@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-            'admin_secret' => 'wrong-secret',
-        ]);
-
-        $this->assertGuest();
-        $response->assertSessionHasErrors('admin_secret');
+        $this->assertNotNull($user);
+        $this->assertTrue($user->isAdmin());
+        $this->assertNotNull($user->email_verified_at);
+        $this->assertTrue($user->is_active);
     }
 }

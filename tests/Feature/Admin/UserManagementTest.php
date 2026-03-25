@@ -125,4 +125,30 @@ class UserManagementTest extends TestCase
         $user->refresh();
         $this->assertFalse($user->is_active);
     }
+
+    public function test_admin_cannot_change_own_role_via_manual_request(): void
+    {
+        $response = $this->actingAs($this->admin)->put("/admin/users/{$this->admin->id}", [
+            'name' => $this->admin->name,
+            'email' => $this->admin->email,
+            'role' => 'user',
+            'is_active' => true,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertTrue($this->admin->fresh()->isAdmin());
+    }
+
+    public function test_admin_cannot_deactivate_self_via_update_request(): void
+    {
+        $response = $this->actingAs($this->admin)->put("/admin/users/{$this->admin->id}", [
+            'name' => $this->admin->name,
+            'email' => $this->admin->email,
+            'role' => 'admin',
+            'is_active' => false,
+        ]);
+
+        $response->assertRedirect();
+        $this->assertTrue($this->admin->fresh()->is_active);
+    }
 }

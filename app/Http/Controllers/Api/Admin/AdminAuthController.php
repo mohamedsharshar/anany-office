@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\Auth\LoginRequest;
 use App\Services\Auth\AuthService;
 use App\Traits\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class AdminAuthController extends Controller
 {
@@ -29,8 +30,14 @@ class AdminAuthController extends Controller
             );
 
             return $this->successResponse($data, 'Logged in successfully');
-        } catch (\Exception $e) {
-            return $this->errorResponse($e->getMessage(), 401);
+        } catch (ValidationException $e) {
+            return $this->errorResponse(
+                $e->getMessage(),
+                422,
+                $e->errors()
+            );
+        } catch (\Throwable $e) {
+            return $this->errorResponse('Login failed', 401);
         }
     }
 

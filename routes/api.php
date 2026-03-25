@@ -8,9 +8,9 @@ use App\Http\Controllers\Api\Admin\ServiceController;
 
 Route::prefix('admin')->name('api.admin.')->group(function () {
     // Auth
-    Route::post('login', [AdminAuthController::class, 'login']);
+    Route::post('login', [AdminAuthController::class, 'login'])->middleware('throttle:5,1');
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'admin.access'])->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout']);
         Route::get('user', [AdminAuthController::class, 'user']);
 

@@ -20,7 +20,6 @@ class ValidateSessionUser
         if (Auth::check()) {
             $user = Auth::user();
             
-            // If user is null (deleted from database), logout
             if (!$user || !$user->exists) {
                 Auth::logout();
                 $request->session()->invalidate();
@@ -28,6 +27,15 @@ class ValidateSessionUser
                 
                 return redirect()->route('login')
                     ->with('error', __('auth.session_expired'));
+            }
+
+            if (! $user->isActive()) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect()->route('login')
+                    ->withErrors(['email' => __('auth.account_deactivated')]);
             }
         }
 

@@ -13,6 +13,12 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        if (! app()->environment(['local', 'testing'])) {
+            $this->command?->warn('Skipping demo user seeding outside local/testing environments.');
+
+            return;
+        }
+
         // Create Admin User
         $admin = User::firstOrCreate(
             ['email' => 'admin@anany.com'],
@@ -24,6 +30,7 @@ class UserSeeder extends Seeder
             ]
         );
         $admin->role = 'admin';
+        $admin->email_verified_at = $admin->email_verified_at ?: now();
         $admin->save();
         $admin->syncRoles('admin');
 
@@ -38,6 +45,7 @@ class UserSeeder extends Seeder
             ]
         );
         $user->role = 'user';
+        $user->email_verified_at = $user->email_verified_at ?: now();
         $user->save();
         $user->syncRoles('user');
     }

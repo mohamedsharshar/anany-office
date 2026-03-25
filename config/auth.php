@@ -20,18 +20,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Admin Secret Key
-    |--------------------------------------------------------------------------
-    |
-    | This secret key is required to register new admin accounts.
-    | Change this in your .env file: ADMIN_SECRET=your_secret_key
-    |
-    */
-
-    'admin_secret' => env('ADMIN_SECRET', 'AnanyAdmin2025!'),
-
-    /*
-    |--------------------------------------------------------------------------
     | Authentication Guards
     |--------------------------------------------------------------------------
     |

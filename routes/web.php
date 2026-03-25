@@ -21,7 +21,10 @@ Route::get('/about', function () {
 // Language Switcher
 Route::get('locale/{locale}', function ($locale) {
     if (in_array($locale, ['en', 'ar'])) {
-        session(['locale' => $locale]);
+        session([
+            'locale' => $locale,
+            'locale_selected' => true,
+        ]);
     }
     return redirect()->back();
 })->name('locale');
@@ -56,7 +59,7 @@ Route::prefix('services')->name('services.')->group(function () {
 });
 
 // Admin Panel Routes
-Route::middleware(['auth', 'verified', 'role:admin', 'no-cache'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin.access', 'no-cache'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');

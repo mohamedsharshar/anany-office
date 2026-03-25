@@ -67,6 +67,7 @@ class UserController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
+            'role' => $validated['role'],
             'is_active' => $request->boolean('is_active', true),
         ]);
 
@@ -93,11 +94,27 @@ class UserController extends Controller
             'is_active' => ['boolean'],
         ]);
 
+        $requestedIsActive = $request->boolean('is_active', true);
+        $requestedRole = $validated['role'];
+
+        if ($user->id === auth()->id()) {
+            $currentRole = $user->roles->first()?->name;
+
+            if ($requestedRole !== $currentRole) {
+                return back()->withInput()->with('error', __('admin.cannot_change_own_role'));
+            }
+
+            if (! $requestedIsActive) {
+                return back()->withInput()->with('error', __('admin.cannot_deactivate_self'));
+            }
+        }
+
         $user->update([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
-            'is_active' => $request->boolean('is_active', true),
+            'role' => $requestedRole,
+            'is_active' => $requestedIsActive,
         ]);
 
         if (!empty($validated['password'])) {

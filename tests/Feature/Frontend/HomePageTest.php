@@ -19,7 +19,7 @@ class HomePageTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('Anany', false);
+        $response->assertSee('عناني', false);
     }
 
     public function test_home_page_has_navigation(): void
