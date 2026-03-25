@@ -12,6 +12,7 @@ return [
     'full_name' => 'الاسم الكامل',
     'email_address' => 'البريد الإلكتروني',
     'email_unverified' => 'بريدك الإلكتروني غير موثق.',
+    'email_verified' => 'بريدك الإلكتروني موثق.',
     'resend_verification' => 'اضغط هنا لإعادة إرسال رابط التوثيق',
     'verification_link_sent' => 'تم إرسال رابط توثيق جديد إلى بريدك الإلكتروني.',
     'save_changes' => 'حفظ التغييرات',

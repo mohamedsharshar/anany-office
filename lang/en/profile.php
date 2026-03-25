@@ -11,6 +11,7 @@ return [
     'full_name' => 'Full Name',
     'email_address' => 'Email Address',
     'email_unverified' => 'Your email address is unverified.',
+    'email_verified' => 'Your email address is verified.',
     'resend_verification' => 'Click here to re-send the verification email',
     'verification_link_sent' => 'A new verification link has been sent to your email address.',
     'save_changes' => 'Save Changes',

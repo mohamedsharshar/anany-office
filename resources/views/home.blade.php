@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ \App\Support\SiteBranding::pageTitle(__('home.hero_title_1')) }}</title>
-    
+
     {{-- SEO Meta Tags --}}
-    <x-seo-meta 
+    <x-seo-meta
         :title="__('home.hero_title_1')"
         :description="__('home.hero_description')"
     />
-    
+
     {{-- Structured Data --}}
     <x-structured-data />
 
@@ -78,7 +78,7 @@
 
     <style>
         html { scroll-behavior: smooth; }
-        
+
         .reveal-on-scroll {
             opacity: 0;
             transform: translateY(30px);
@@ -186,7 +186,7 @@
                                     <p class="text-xl font-bold text-white">{{ app()->getLocale() == 'ar' ? 'خدمات موثوقة' : 'Trusted Services' }}</p>
                                 </div>
                             </div>
-                            
+
                             <div class="space-y-4 mb-6">
                                 <div class="flex items-center gap-3">
                                     <i data-lucide="check-circle" class="w-5 h-5 text-primary-400"></i>
@@ -206,7 +206,7 @@
                                 <p class="text-primary-300 text-sm">{{ __('home.hero_clients_trust') }}</p>
                             </div>
                         </div>
-                        
+
                         <!-- Floating Badge -->
                         <div class="absolute -bottom-4 {{ app()->getLocale() == 'ar' ? '-left-4' : '-right-4' }} bg-primary-600 text-white px-4 py-2 rounded-lg shadow-lg">
                             <div class="flex items-center gap-2">
@@ -428,7 +428,7 @@
         <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2015&q=50"
             alt="Chart" class="absolute inset-0 w-full h-full object-cover opacity-10">
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] opacity-10"></div>
-        
+
         <div class="container mx-auto px-4 md:px-6 relative z-10 text-center">
             <div class="reveal-on-scroll">
                 <h2 class="text-3xl md:text-4xl font-bold mb-6">{{ __('home.opportunities_title') }}</h2>
@@ -560,7 +560,11 @@
     <x-footer />
 
     <script>
-        lucide.createIcons();
+        const safeCreateIcons = () => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        };
 
         // Reveal on scroll
         const observeElements = () => {
@@ -577,7 +581,10 @@
             });
         };
 
-        document.addEventListener('DOMContentLoaded', observeElements);
+        document.addEventListener('DOMContentLoaded', () => {
+            safeCreateIcons();
+            observeElements();
+        });
 
         // Custom Validation Function
         function validateHomeForm() {
@@ -690,10 +697,11 @@
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalBtnContent;
-                    lucide.createIcons();
+                    safeCreateIcons();
                 }
             });
         }
+
     </script>
 </body>
 

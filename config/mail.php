@@ -1,5 +1,15 @@
 <?php
 
+$mailScheme = env('MAIL_SCHEME');
+$mailEncryption = env('MAIL_ENCRYPTION');
+
+// Backward compatibility: some environments incorrectly set MAIL_SCHEME=tls.
+// Symfony Mailer supports schemes: smtp, smtps. STARTTLS should be configured via encryption=tls.
+if ($mailScheme === 'tls') {
+    $mailEncryption = $mailEncryption ?: 'tls';
+    $mailScheme = 'smtp';
+}
+
 return [
 
     /*
@@ -39,10 +49,11 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
+            'scheme' => $mailScheme,
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
+            'encryption' => $mailEncryption,
             'username' => env('MAIL_USERNAME'),
             'password' => env('MAIL_PASSWORD'),
             'timeout' => null,

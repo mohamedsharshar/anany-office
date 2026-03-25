@@ -226,6 +226,41 @@
         </div>
     </section>
 
+    <!-- Newsletter Section -->
+    <section class="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 [background-image:url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 120\"><path d=\"M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z\" fill=\"white\"/></svg>')]"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="max-w-2xl mx-auto text-center reveal-on-scroll">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 border border-white/30 text-white/90 text-sm mb-6 backdrop-blur-sm">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>{{ __('common.subscribe_newsletter') }}</span>
+                </div>
+
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    {{ app()->getLocale() == 'ar' ? 'ابق على اطلاع دائم' : 'Stay Updated' }}
+                </h2>
+
+                <p class="text-primary-100 text-lg mb-8 leading-relaxed">
+                    {{ app()->getLocale() == 'ar' ? 'اشترك في نشرتنا البريدية واحصل على آخر الأخبار والمقالات والعروض الخاصة مباشرة في بريدك الإلكتروني' : 'Subscribe to our newsletter and receive the latest news, articles, and exclusive offers directly to your inbox' }}
+                </p>
+
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4" method="POST" action="/api/frontend/newsletter">
+                    @csrf
+                    <input type="email" name="email" placeholder="{{ app()->getLocale() == 'ar' ? 'بريدك الإلكتروني' : 'Your email address' }}"
+                        class="flex-1 px-6 py-4 rounded-xl text-secondary-900 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-300 focus:ring-inset font-medium"
+                        required>
+                    <button type="submit" class="px-8 py-4 bg-white text-primary-600 font-bold rounded-xl hover:bg-primary-50 transition-all flex items-center justify-center gap-2 whitespace-nowrap shadow-lg hover:shadow-xl">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        {{ app()->getLocale() == 'ar' ? 'اشترك' : 'Subscribe' }}
+                    </button>
+                </form>
+
+                <div id="newsletter-message" class="mt-4 text-sm text-primary-100 hidden"></div>
+            </div>
+        </div>
+    </section>
+
     <x-footer />
 
     <script>
@@ -332,6 +367,59 @@
         };
 
         document.addEventListener('DOMContentLoaded', observeElements);
+
+        // Newsletter Form Handler
+        const newsletterForm = document.getElementById('newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const button = newsletterForm.querySelector('button[type="submit"]');
+                const messageDiv = document.getElementById('newsletter-message');
+                const originalBtnContent = button.innerHTML;
+
+                button.disabled = true;
+                button.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                `;
+
+                try {
+                    const formData = new FormData(this);
+                    const response = await fetch(newsletterForm.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    messageDiv.classList.remove('hidden');
+
+                    if (response.ok) {
+                        newsletterForm.reset();
+                        messageDiv.className = 'mt-4 text-sm text-green-100 bg-green-900/30 border border-green-500/50 rounded-lg p-3';
+                        messageDiv.innerHTML = `<strong>✓</strong> ${data.message}`;
+                        setTimeout(() => { messageDiv.classList.add('hidden'); }, 5000);
+                    } else {
+                        messageDiv.className = 'mt-4 text-sm text-red-100 bg-red-900/30 border border-red-500/50 rounded-lg p-3';
+                        messageDiv.innerHTML = `<strong>✕</strong> ${data.message || '{{ app()->getLocale() == "ar" ? "حدث خطأ" : "Error" }}'}`;
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    messageDiv.classList.remove('hidden');
+                    messageDiv.className = 'mt-4 text-sm text-red-100 bg-red-900/30 border border-red-500/50 rounded-lg p-3';
+                    messageDiv.innerHTML = '{{ app()->getLocale() == "ar" ? "حدث خطأ غير متوقع" : "Unexpected error occurred" }}';
+                } finally {
+                    button.disabled = false;
+                    button.innerHTML = originalBtnContent;
+                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                        window.lucide.createIcons();
+                    }
+                }
+            });
+        }
     </script>
 </body>
 
