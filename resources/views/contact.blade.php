@@ -38,9 +38,6 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
     <script>
         tailwind.config = {
             theme: {
@@ -121,14 +118,18 @@
                 <!-- Breadcrumb -->
                 <nav class="flex items-center justify-center gap-2 text-primary-200 text-sm mb-6">
                     <a href="{{ route('home') }}" class="hover:text-white transition-colors">{{ __('nav.home') }}</a>
-                    <i data-lucide="chevron-{{ app()->getLocale() == 'ar' ? 'left' : 'right' }}" class="w-4 h-4"></i>
+                    @if(app()->getLocale() == 'ar')
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    @else
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    @endif
                     <span class="text-white">{{ __('contact.title') }}</span>
                 </nav>
 
                 <!-- Badge -->
                 <div
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/20 border border-primary-400/30 text-primary-200 text-sm mb-6 backdrop-blur-sm">
-                    <i data-lucide="headphones" class="w-4 h-4"></i>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                     <span>{{ app()->getLocale() == 'ar' ? 'نحن هنا لمساعدتك' : 'We are here to help' }}</span>
                 </div>
 
@@ -169,7 +170,7 @@
                             <!-- Addresses -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                                    <i data-lucide="map-pin" class="w-6 h-6 text-primary-600"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.addresses_label') }}</h4>
@@ -193,7 +194,7 @@
                             <!-- Phone Numbers -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                                    <i data-lucide="phone" class="w-6 h-6 text-primary-600"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.phone_label') }}</h4>
@@ -220,7 +221,7 @@
                             <!-- Mobile Phones -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                                    <i data-lucide="smartphone" class="w-6 h-6 text-primary-600"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.mobile_phones_label') }}</h4>
@@ -234,7 +235,7 @@
                             <!-- Email & Website -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                                    <i data-lucide="mail" class="w-6 h-6 text-primary-600"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-2">{{ __('contact.email_website_label') }}</h4>
@@ -248,7 +249,7 @@
                             <!-- Working Hours -->
                             <div class="flex items-start gap-4">
                                 <div class="w-12 h-12 bg-primary-100 rounded-sm flex items-center justify-center flex-shrink-0">
-                                    <i data-lucide="clock" class="w-6 h-6 text-primary-600"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                                 </div>
                                 <div>
                                     <h4 class="font-bold text-secondary-900 mb-1">{{ __('contact.working_hours_label') }}</h4>
@@ -262,17 +263,29 @@
                     <div class="bg-secondary-900 rounded-sm shadow-lg p-6 text-white">
                         <h3 class="text-lg font-bold mb-4">{{ app()->getLocale() == 'ar' ? 'تابعنا على' : 'Follow Us' }}</h3>
                         <div class="flex gap-3">
+                            {{-- Facebook --}}
                             <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
-                                <i data-lucide="facebook" class="w-5 h-5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="white" viewBox="0 0 24 24">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
                             </a>
+                            {{-- LinkedIn --}}
                             <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
-                                <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                                </svg>
                             </a>
+                            {{-- Twitter/X --}}
                             <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
-                                <i data-lucide="twitter" class="w-5 h-5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="white" viewBox="0 0 24 24">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
                             </a>
+                            {{-- Instagram --}}
                             <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-primary-600 transition-colors">
-                                <i data-lucide="instagram" class="w-5 h-5"></i>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                </svg>
                             </a>
                         </div>
                     </div>
@@ -286,7 +299,7 @@
                             <div class="flex items-center gap-4">
                                 <div
                                     class="w-14 h-14 bg-white/20 backdrop-blur rounded-sm flex items-center justify-center">
-                                    <i data-lucide="mail" class="w-7 h-7 text-white"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 </div>
                                 <div>
                                     <h2 class="text-2xl font-bold text-white">{{ __('contact.form_title') }}</h2>
@@ -302,7 +315,7 @@
                             @if(session('success'))
                                 <div
                                     class="bg-green-50 border border-green-200 text-green-700 px-5 py-4 rounded-sm mb-6 flex items-start gap-3">
-                                    <i data-lucide="check-circle" class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-green-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                                     <div>
                                         <strong
                                             class="font-bold block">{{ app()->getLocale() == 'ar' ? 'تم بنجاح!' : 'Success!' }}</strong>
@@ -333,7 +346,7 @@
                                         <div class="relative">
                                             <div
                                                 class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
-                                                <i data-lucide="user" class="w-5 h-5 text-secondary-400"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                             </div>
                                             <input type="text" name="name" id="contact-name" value="{{ old('name') }}"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
@@ -347,7 +360,7 @@
                                         <div class="relative">
                                             <div
                                                 class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
-                                                <i data-lucide="phone" class="w-5 h-5 text-secondary-400"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                             </div>
                                             <input type="tel" name="phone" id="contact-phone" value="{{ old('phone') }}"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
@@ -363,7 +376,7 @@
                                     <div class="relative">
                                         <div
                                             class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
-                                            <i data-lucide="mail" class="w-5 h-5 text-secondary-400"></i>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                         </div>
                                         <input type="email" name="email" id="contact-email" value="{{ old('email') }}"
                                             class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
@@ -378,7 +391,7 @@
                                         <div class="relative">
                                             <div
                                                 class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
-                                                <i data-lucide="briefcase" class="w-5 h-5 text-secondary-400"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                                             </div>
                                             <select name="service_interested_in"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all cursor-pointer bg-white appearance-none">
@@ -390,7 +403,7 @@
                                             </select>
                                             <div
                                                 class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'left-0 pl-4' : 'right-0 pr-4' }} flex items-center pointer-events-none">
-                                                <i data-lucide="chevron-down" class="w-5 h-5 text-secondary-400"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
                                             </div>
                                         </div>
                                     </div>
@@ -400,7 +413,7 @@
                                         <div class="relative">
                                             <div
                                                 class="absolute inset-y-0 {{ app()->getLocale() == 'ar' ? 'right-0 pr-4' : 'left-0 pl-4' }} flex items-center pointer-events-none">
-                                                <i data-lucide="file-text" class="w-5 h-5 text-secondary-400"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                                             </div>
                                             <input type="text" name="subject" value="{{ old('subject') }}"
                                                 class="form-input w-full {{ app()->getLocale() == 'ar' ? 'pr-12 pl-4' : 'pl-12 pr-4' }} py-3.5 rounded-sm border border-secondary-200 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all"
@@ -421,7 +434,7 @@
                                 <button type="submit" id="submit-btn"
                                     class="w-full bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-bold py-4 px-6 rounded-sm transition-all shadow-lg shadow-primary-600/25 flex items-center justify-center gap-3">
                                     <span>{{ __('contact.submit_btn') }}</span>
-                                    <i data-lucide="send" class="w-5 h-5 rtl:rotate-180"></i>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                                 </button>
                             </form>
                         </div>
@@ -448,7 +461,6 @@
     <x-footer />
 
     <script>
-        lucide.createIcons();
 
         // Reveal on scroll
         const observeElements = () => {
@@ -576,7 +588,6 @@
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnContent;
-                lucide.createIcons();
             }
         });
     </script>

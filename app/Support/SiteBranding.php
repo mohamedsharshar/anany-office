@@ -4,6 +4,30 @@ namespace App\Support;
 
 class SiteBranding
 {
+    /**
+     * Build an absolute public asset URL that matches the current request host.
+     * This avoids issues when APP_URL differs from the URL you browse.
+     */
+    public static function assetUrl(string $path): string
+    {
+        $path = ltrim($path, '/');
+
+        try {
+            $request = request();
+            if ($request) {
+                $schemeAndHost = $request->getSchemeAndHttpHost(); // e.g. http://localhost:8000
+                $basePath = $request->getBaseUrl(); // e.g. /anany-office (or empty)
+
+                $basePath = $basePath ? rtrim($basePath, '/') : '';
+                return "{$schemeAndHost}{$basePath}/{$path}";
+            }
+        } catch (\Throwable $e) {
+            // Fall back to Laravel's asset() helper.
+        }
+
+        return asset($path);
+    }
+
     public static function shortName(): string
     {
         return self::translation('nav.app_name', config('app.name', 'Laravel'));
@@ -34,7 +58,7 @@ class SiteBranding
 
     public static function logoUrl(): string
     {
-        return asset('logo.png');
+        return self::assetUrl('logo.png');
     }
 
     public static function faviconUrl(): string

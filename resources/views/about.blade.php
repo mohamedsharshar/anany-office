@@ -163,7 +163,7 @@
                     <div class="relative">
                         <div class="absolute -top-4 -right-4 w-32 h-32 bg-primary-100 rounded-sm -z-10"></div>
                         <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-secondary-100 rounded-sm -z-10"></div>
-                        <img src="{{ asset('anany_about_img.jpeg') }}"
+                        <img src="{{ \App\Support\SiteBranding::assetUrl('anany_about_img.jpeg') }}"
                             alt="About Anani Office"
                             class="rounded-sm shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
 
@@ -762,7 +762,7 @@
     <!-- 6. Professional Bodies -->
     <section id="partners" class="py-24 bg-white border-t border-secondary-100">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-3xl font-bold text-secondary-900 mb-6 reveal-on-scroll text-2xl md:text-3xl">
+            <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 mb-6 reveal-on-scroll">
                 {{ __('about.partners_title') }}
             </h2>
             <p class="text-secondary-500 mb-12 max-w-2xl mx-auto reveal-on-scroll">{{ __('about.partners_desc') }}</p>
