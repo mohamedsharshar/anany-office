@@ -5,13 +5,11 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\QuoteRequest;
 use App\Services\FormNotificationService;
-use App\Services\ZohoCRMService;
 use Illuminate\Http\Request;
 
 class QuoteRequestController extends Controller
 {
     public function __construct(
-        protected ZohoCRMService $zohoService,
         protected FormNotificationService $formNotificationService,
     ) {
     }
@@ -55,19 +53,6 @@ class QuoteRequestController extends Controller
         ]);
 
         $this->formNotificationService->sendQuoteRequest($quoteRequest);
-
-        if ($this->zohoService->isConnected()) {
-            $this->zohoService->createContact([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'phone' => $validated['phone'],
-                'company' => $validated['company'] ?? null,
-                'service_type' => $validated['service_type'] ?? null,
-                'message' => $validated['message'] ?? null,
-                'file_url' => $filePath ? url($filePath) : null,
-                'source' => 'Quote Request',
-            ]);
-        }
 
         if ($request->expectsJson()) {
             return response()->json([

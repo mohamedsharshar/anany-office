@@ -201,8 +201,7 @@ return [
     'enable_maintenance' => 'Enable maintenance mode for the site',
     'auto_registration' => 'Auto Registration',
     'allow_registration' => 'Allow new user registration',
-    'enable_zoho' => 'Enable Zoho CRM',
-    'zoho_integration' => 'Zoho CRM Integration',
+
     'cache_performance' => 'Cache & Performance',
     'clear_cache' => 'Clear Cache',
     'optimize_system' => 'Optimize System',

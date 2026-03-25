@@ -2,16 +2,10 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\ZohoController;
 use Illuminate\Support\Facades\Route;
 
 // Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
-
-// Zoho CRM OAuth
-Route::get('/zoho/connect', [ZohoController::class, 'redirect'])->name('zoho.connect');
-Route::get('/zoho/callback', [ZohoController::class, 'callback'])->name('zoho.callback');
-Route::get('/zoho/status', [ZohoController::class, 'status'])->name('zoho.status');
 
 Route::get('/', [\App\Http\Controllers\Frontend\HomeController::class, 'index'])->name('home');
 
@@ -122,12 +116,12 @@ Route::middleware(['auth', 'admin.access', 'no-cache'])->prefix('admin')->name('
 // User Dashboard - redirect based on role
 Route::get('/dashboard', function () {
     $user = auth()->user();
-    
+
     // If user has admin role, redirect to admin dashboard
     if ($user->isAdmin()) {
         return redirect()->route('admin.dashboard');
     }
-    
+
     // For regular users, show user dashboard or redirect to home
     return redirect()->route('home')->with('info', 'مرحباً بك! يمكنك تصفح خدماتنا.');
 })->middleware(['auth', 'verified'])->name('dashboard');

@@ -5,13 +5,11 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Models\ContactSubmission;
 use App\Services\FormNotificationService;
-use App\Services\ZohoCRMService;
 use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
     public function __construct(
-        protected ZohoCRMService $zohoService,
         protected FormNotificationService $formNotificationService,
     ) {
     }
@@ -44,18 +42,6 @@ class ContactController extends Controller
         ]);
 
         $this->formNotificationService->sendContactSubmission($submission);
-
-        if ($this->zohoService->isConnected()) {
-            $this->zohoService->createContact([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'phone' => $validated['phone'],
-                'subject' => $validated['subject'] ?? null,
-                'message' => $validated['message'],
-                'service_type' => $validated['service_interested_in'] ?? null,
-                'source' => 'Contact Form',
-            ]);
-        }
 
         if ($request->expectsJson()) {
             return response()->json([

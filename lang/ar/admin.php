@@ -201,8 +201,7 @@ return [
     'enable_maintenance' => 'تفعيل وضع الصيانة للموقع',
     'auto_registration' => 'التسجيل التلقائي',
     'allow_registration' => 'السماح بالتسجيل للمستخدمين الجدد',
-    'enable_zoho' => 'تفعيل Zoho CRM',
-    'zoho_integration' => 'دمج نظام Zoho CRM',
+
     'cache_performance' => 'الأداء والذاكرة المؤقتة',
     'clear_cache' => 'مسح الذاكرة المؤقتة',
     'optimize_system' => 'تحسين النظام',
