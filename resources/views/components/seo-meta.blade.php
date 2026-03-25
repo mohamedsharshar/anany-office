@@ -26,7 +26,7 @@
 @endphp
 
 <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
-<link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
+<link rel="icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
 {{-- Basic Meta Tags --}}
 <meta name="description" content="{{ $pageDescription }}">

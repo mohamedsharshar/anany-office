@@ -68,8 +68,7 @@
         <div class="hidden lg:block lg:w-1/2 auth-bg relative">
             <div class="relative z-10 flex flex-col justify-center h-full px-12 text-white">
                 <a href="/" class="flex items-center gap-3 mb-8">
-                    <x-site-logo class="h-14 w-14 rounded-full shrink-0" />
-                    <span class="text-3xl font-extrabold tracking-wide drop-shadow-sm">{{ \App\Support\SiteBranding::shortName() }}</span>
+                    <x-brand-logo :dark="true" />
                 </a>
                 <h1 class="text-4xl font-bold mb-4">{{ __('admin.strategic_partner') }}<br />{{ __('admin.financial_success') }}</h1>
                 <p class="text-xl text-primary-100 leading-relaxed max-w-lg">
@@ -114,8 +113,7 @@
                 <!-- Mobile Logo -->
                 <div class="lg:hidden text-center mb-8">
                     <a href="/" class="inline-flex items-center gap-2 mb-4">
-                        <x-site-logo class="h-12 w-12 rounded-full shrink-0" />
-                        <span class="text-2xl font-extrabold tracking-wide text-secondary-900">{{ \App\Support\SiteBranding::shortName() }}</span>
+                        <x-brand-logo :dark="false" />
                     </a>
                 </div>
 

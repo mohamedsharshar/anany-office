@@ -8,8 +8,7 @@
         <div class="flex justify-between items-center h-16 lg:h-20">
             <!-- Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 flex-shrink-0" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
-                <x-site-logo class="h-11 w-11 rounded-full shrink-0" />
-                <span class="hidden sm:block max-w-[180px] truncate text-white font-extrabold tracking-wide drop-shadow-sm text-lg">{{ \App\Support\SiteBranding::shortName() }}</span>
+                <x-brand-logo :dark="true" />
             </a>
 
             <!-- Desktop Menu -->
@@ -168,8 +167,7 @@
         <!-- Mobile Menu Header -->
         <div class="flex items-center justify-between p-4 border-b border-gray-100 bg-blue-900">
             <a href="{{ route('home') }}" class="flex items-center gap-2" aria-label="{{ \App\Support\SiteBranding::shortName() }}">
-                <x-site-logo class="h-9 w-9 rounded-full shrink-0" />
-                <span class="max-w-[180px] truncate text-white font-extrabold tracking-wide drop-shadow-sm">{{ \App\Support\SiteBranding::shortName() }}</span>
+                <x-brand-logo :dark="true" />
             </a>
             <button onclick="closeMobileMenu()" class="w-10 h-10 flex items-center justify-center text-white hover:bg-white/10 rounded-lg transition-all">
                 <i data-lucide="x" class="w-6 h-6"></i>

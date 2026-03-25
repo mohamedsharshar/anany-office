@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ \App\Support\SiteBranding::pageTitle(trim($__env->yieldContent('title', __('admin.dashboard')))) }}</title>
     <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
-    <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
+    <link rel="icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,10 +54,7 @@
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                     <a href="{{ route('admin.dashboard') }}" class="flex {{ app()->getLocale() == 'ar' ? 'mr-4 md:mr-6' : 'ml-4 md:ml-6' }}">
-                        <div class="flex items-center gap-2">
-                            <x-site-logo class="h-9 w-9 rounded-full shrink-0" />
-                            <span class="self-center text-xl font-bold sm:text-2xl tracking-wide whitespace-nowrap text-gray-900 hidden sm:block">{{ \App\Support\SiteBranding::shortName() }}</span>
-                        </div>
+                        <x-brand-logo :dark="false" />
                     </a>
                 </div>
 

@@ -6,7 +6,7 @@
 
         <title>{{ \App\Support\SiteBranding::pageTitle() }}</title>
         <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
-        <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
+        <link rel="icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

@@ -3,11 +3,7 @@
     dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
     <div class="container mx-auto px-4">
         <div class="mb-8 flex items-center gap-3 border-b border-gray-800 pb-6">
-            <x-site-logo class="h-12 w-12 rounded-full shrink-0" />
-            <div>
-                <p class="text-lg font-extrabold tracking-wide text-white">{{ \App\Support\SiteBranding::shortName() }}</p>
-                <p class="text-sm text-gray-400">{{ \App\Support\SiteBranding::siteName() }}</p>
-            </div>
+            <x-brand-logo :dark="true" />
         </div>
 
         <!-- Contact Info Section -->
