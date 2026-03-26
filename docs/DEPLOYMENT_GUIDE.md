@@ -7,6 +7,12 @@
 
 ---
 
+## أدلة نشر أخرى
+
+- InfinityFree (Shared Hosting): راجع [INFINITYFREE_DEPLOYMENT_GUIDE_AR.md](INFINITYFREE_DEPLOYMENT_GUIDE_AR.md)
+
+---
+
 ## المتطلبات
 
 ### متطلبات السيرفر
@@ -42,20 +48,20 @@ cd anany-office
 cp .env.production.example .env
 ```
 
-ثم عدّل الملف `.env` بالقيم الصحيحة:
+ثم عدّل الملف `.env` بالقيم الصحيحة (ملف `.env.production.example` يحتوي على إعدادات الإنتاج المقترحة):
 
 ```env
-APP_NAME="Anany Audit & Assurance"
+APP_NAME=Laravel
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://your-domain.com
+APP_URL=https://anany.eg
 
 DB_CONNECTION=mysql
-DB_HOST=your-database-host
+DB_HOST=localhost
 DB_PORT=3306
-DB_DATABASE=anany_office
-DB_USERNAME=your_username
-DB_PASSWORD=your_secure_password
+DB_DATABASE=ananyeg_anany_db
+DB_USERNAME=4zqpuXuXxE7NVZM
+DB_PASSWORD=YOUR_PASSWORD
 
 ADMIN_SECRET=YourSecureAdminSecret123!
 ```
