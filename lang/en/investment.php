@@ -3,6 +3,7 @@
 return [
     'title' => 'Investment Opportunities',
     'hero_title' => 'Gateway to Sustainable Investment',
+    'hero_description' => 'We offer carefully curated investment opportunities in vital sectors, backed by precise financial analysis and comprehensive risk studies to ensure the highest return on investment.',
     'hero_desc' => 'We offer carefully curated investment opportunities in vital sectors, backed by precise financial analysis and comprehensive risk studies to ensure the highest return on investment.',
     'request_file' => 'Request Investment File',
     'request_modal_title' => 'Get Complete Investment File',

@@ -3,6 +3,7 @@
 return [
     'title' => 'Contact Us',
     'hero_title' => 'Contact Us',
+    'hero_subtitle' => 'We look forward to a fruitful partnership that supports your business growth.',
     'hero_desc' => 'We look forward to a fruitful partnership that supports your business growth.',
     'get_in_touch' => 'Get in Touch',
     'office_info' => 'Office Information',

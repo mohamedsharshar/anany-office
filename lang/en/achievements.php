@@ -2,6 +2,7 @@
 
 return [
     'title' => 'Our Achievements',
+    'hero_subtitle' => 'A Legacy of Excellence and Professional Achievement',
     'subtitle' => 'A Legacy of Excellence and Professional Achievement',
     'hero_desc' => 'Anany Audit & Assurance Firm - A comprehensive professional institution providing audit, tax, financial advisory, compliance, governance, arbitration, and quality systems services, in accordance with International Standards on Auditing (ISA), Egyptian Standards, and requirements issued by regulatory and supervisory bodies.',
 
