@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ \App\Support\SiteBranding::pageTitle(__('faq.title', ['default' => 'FAQ'])) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle(__('faq.title', ['default' => 'FAQ'])) }}</title>
     <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
     <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ \App\Support\SiteBranding::pageTitle($article->title) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle($article->title) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="$article->title" :description="$article->meta_description ?? Str::limit(strip_tags($article->content), 150)" :keywords="$article->meta_keywords" :image="$article->image_url"

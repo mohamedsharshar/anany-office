@@ -56,6 +56,11 @@ class SiteBranding
         return "{$title} - {$brandName}";
     }
 
+    public static function browserTitle(?string $pageTitle = null, bool $formal = false): string
+    {
+        return self::isolateTitleSegments(self::pageTitle($pageTitle, $formal));
+    }
+
     public static function logoUrl(): string
     {
         return self::assetUrl('logo.png');
@@ -81,5 +86,36 @@ class SiteBranding
         $value = trim((string) __($key));
 
         return $value !== '' && $value !== $key ? $value : $fallback;
+    }
+
+    private static function isolateTitleSegments(string $title): string
+    {
+        $title = trim($title);
+
+        if ($title === '') {
+            return $title;
+        }
+
+        foreach ([' | ', ' - ', ' – ', ' — '] as $separator) {
+            if (! str_contains($title, $separator)) {
+                continue;
+            }
+
+            $segments = array_map('trim', explode($separator, $title));
+
+            return implode($separator, array_map(
+                static fn (string $segment): string => self::isolateText($segment),
+                $segments
+            ));
+        }
+
+        return self::isolateText($title);
+    }
+
+    private static function isolateText(string $value): string
+    {
+        $value = trim($value);
+
+        return $value === '' ? $value : "\u{2068}{$value}\u{2069}";
     }
 }

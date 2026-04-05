@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ \App\Support\SiteBranding::pageTitle() }}</title>
+        <title>{{ \App\Support\SiteBranding::browserTitle() }}</title>
         <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
         <link rel="icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 

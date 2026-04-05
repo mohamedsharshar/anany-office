@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ \App\Support\SiteBranding::pageTitle(__('home.hero_title_1')) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle(__('home.title')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta
-        :title="__('home.hero_title_1')"
+        :title="__('home.title')"
         :description="__('home.hero_description')"
     />
 

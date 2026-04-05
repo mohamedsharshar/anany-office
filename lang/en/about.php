@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'About Us - Anany Audit & Assurance Firm',
+    'title' => 'About Us',
     'hero_title' => 'Comprehensive Professional Institution',
     'hero_subtitle' => 'Your Trusted Partner in Audit, Compliance, and Financial Advisory',
     'who_we_are' => 'Who We Are',

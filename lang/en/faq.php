@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'FAQ - Anany Office',
+    'title' => 'Frequently Asked Questions',
     'page_title' => 'Frequently Asked Questions',
     'page_subtitle' => 'Find answers to your questions about our services, tax, audit, and more.',
     'categories' => 'Categories',

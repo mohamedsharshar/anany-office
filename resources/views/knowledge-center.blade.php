@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ \App\Support\SiteBranding::pageTitle(__('knowledge.title')) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle(__('knowledge.title')) }}</title>
 
     {{-- SEO Meta Tags --}}
     <x-seo-meta :title="__('knowledge.title')" :description="__('knowledge.hero_desc')"

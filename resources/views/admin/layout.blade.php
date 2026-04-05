@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ \App\Support\SiteBranding::pageTitle(trim($__env->yieldContent('title', __('admin.dashboard')))) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle(trim($__env->yieldContent('title', __('admin.dashboard')))) }}</title>
     <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
     <link rel="icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 

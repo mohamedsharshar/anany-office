@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ \App\Support\SiteBranding::pageTitle($title ?? __('nav.login')) }}</title>
+    <title>{{ \App\Support\SiteBranding::browserTitle($title ?? __('nav.login')) }}</title>
     <link rel="icon" href="{{ \App\Support\SiteBranding::faviconUrl() }}" type="image/png">
     <link rel="apple-touch-icon" href="{{ \App\Support\SiteBranding::logoUrl() }}">
 
