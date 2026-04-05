@@ -343,7 +343,7 @@
                     <div class="relative overflow-hidden shadow-2xl">
                         <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Team Meeting"
-                            class="w-full h-[400px] object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            class="w-full h-[400px] object-cover">
                     </div>
                     <div
                         class="absolute -bottom-6 -right-6 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">

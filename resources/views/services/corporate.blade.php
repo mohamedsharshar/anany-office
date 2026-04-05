@@ -195,7 +195,7 @@
                     <div class="relative z-10">
                         <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1932&q=50"
                             alt="Corporate Office"
-                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                            class="rounded-sm shadow-2xl">
                     </div>
                     <div
                         class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
@@ -540,7 +540,7 @@
                     <div class="relative">
                         <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=50"
                             alt="Why Us"
-                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                            class="rounded-sm shadow-2xl">
                         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>
                         <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-secondary-200 z-[-1]"></div>
                     </div>

@@ -195,7 +195,7 @@
                     <div class="relative z-10">
                         <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Legal Services"
-                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                            class="rounded-sm shadow-2xl">
                     </div>
                     <div
                         class="absolute -bottom-10 -right-10 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block">
@@ -554,7 +554,7 @@
                     <div class="relative">
                         <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=50"
                             alt="Why Us"
-                            class="rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                            class="rounded-sm shadow-2xl">
                         <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-600 z-[-1]"></div>
                         <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-secondary-200 z-[-1]"></div>
                     </div>

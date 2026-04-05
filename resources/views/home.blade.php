@@ -257,7 +257,7 @@
                 </div>
                 <div class="relative reveal-on-scroll max-w-[26rem] sm:max-w-[30rem] lg:max-w-[32rem] mx-auto" style="transition-delay: 200ms;">
                     <img src="{{ \App\Support\SiteBranding::assetUrl('anany_about_img.jpeg') }}"
-                        alt="About Us" class="w-full h-[420px] sm:h-[500px] lg:h-[560px] rounded-sm shadow-2xl object-cover object-top grayscale hover:grayscale-0 transition-all duration-700">
+                        alt="About Us" class="w-full h-[420px] sm:h-[500px] lg:h-[560px] rounded-sm shadow-2xl object-cover object-top">
                     <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-primary-100 -z-10 hidden lg:block"></div>
                 </div>
             </div>

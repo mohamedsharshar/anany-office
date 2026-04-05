@@ -165,7 +165,7 @@
                         <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-secondary-100 rounded-sm -z-10"></div>
                         <img src="{{ \App\Support\SiteBranding::assetUrl('anany_about_img.jpeg') }}"
                             alt="About Anani Office"
-                            class="rounded-sm shadow-2xl w-full object-cover h-[500px] grayscale hover:grayscale-0 transition-all duration-700">
+                            class="rounded-sm shadow-2xl w-full object-cover h-[500px]">
 
                         <div
                             class="absolute bottom-8 left-8 bg-white p-6 rounded-sm shadow-xl z-20 hidden md:block border-l-4 border-primary-600">
