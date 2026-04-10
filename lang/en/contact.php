@@ -38,7 +38,7 @@ return [
     // Email & Website
     'email_website_label' => 'Email & Website',
     'email_label' => 'Email Address',
-    'email' => 'anany_a@ananygroup.org',
+    'email' => 'anany_a@anany.eg',
     'website_label' => 'Website',
     'website' => 'www.anany.eg',
     

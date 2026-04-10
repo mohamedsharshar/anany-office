@@ -38,7 +38,7 @@ return [
     // البريد الإلكتروني والموقع
     'email_website_label' => 'البريد الإلكتروني وموقع الويب',
     'email_label' => 'البريد الإلكتروني',
-    'email' => 'anany_a@ananygroup.org',
+    'email' => 'anany_a@anany.eg',
     'website_label' => 'الموقع الإلكتروني',
     'website' => 'www.anany.eg',
     

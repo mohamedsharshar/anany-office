@@ -1,5 +1,5 @@
 # Robots.txt for Anany Audit & Assurance Firm
-# https://ananywebapp-hwducydddteydcg5.westus3-01.azurewebsites.net
+# https://www.anany.eg
 
 User-agent: *
 Allow: /
@@ -21,7 +21,7 @@ Allow: /js/
 Allow: /images/
 
 # Sitemap location
-Sitemap: https://ananywebapp-hwducydddteydcg5.westus3-01.azurewebsites.net/sitemap.xml
+Sitemap: https://www.anany.eg/sitemap.xml
 
 # Crawl delay (optional - be nice to servers)
 Crawl-delay: 10

@@ -177,7 +177,7 @@ class HomeSettingsSeeder extends Seeder
             ],
             [
                 'key' => 'contact_email',
-                'value' => 'info@anany-office.com',
+                'value' => 'info@anany.eg',
                 'type' => 'string'
             ],
             [

@@ -18,7 +18,7 @@
         'logo' => \App\Support\SiteBranding::logoUrl(),
         'image' => \App\Support\SiteBranding::logoUrl(),
         'telephone' => ['+20 2 38958522', '+20 11 25350555', '+20 10 99664443'],
-        'email' => 'anany_a@ananygroup.org',
+        'email' => __('contact.email'),
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => 'Zayed Dunes',

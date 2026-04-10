@@ -392,7 +392,7 @@
                             
                             <!-- Bottom Bar -->
                             <div class="absolute bottom-4 w-full text-center">
-                                <p class="text-[10px] text-gray-400 font-sans">This certificate remains the property of the issuing body and must be returned upon request. Verify at: www.anany-office.com/verify</p>
+                                <p class="text-[10px] text-gray-400 font-sans">This certificate remains the property of the issuing body and must be returned upon request. Verify at: www.anany.eg/verify</p>
                             </div>
                         </div>
                     </div>
