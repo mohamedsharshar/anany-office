@@ -178,13 +178,13 @@
 
                     <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">200+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">10,000+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.corporate.stats_companies_formed') }}
                             </div>
                         </div>
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">50+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">300+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.corporate.stats_ma_deals') }}
                             </div>

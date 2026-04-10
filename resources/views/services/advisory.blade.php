@@ -184,7 +184,7 @@
                             </div>
                         </div>
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">500+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">5,000+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.advisory.stats_studies_conducted') }}
                             </div>

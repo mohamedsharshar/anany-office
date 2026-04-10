@@ -40,7 +40,7 @@ return [
     'email_label' => 'Email Address',
     'email' => 'anany_a@ananygroup.org',
     'website_label' => 'Website',
-    'website' => 'www.ananygroup.org',
+    'website' => 'www.anany.eg',
     
     // For backward compatibility
     'phone_1' => '+20 2 38958522',

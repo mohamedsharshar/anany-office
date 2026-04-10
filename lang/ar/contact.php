@@ -40,7 +40,7 @@ return [
     'email_label' => 'البريد الإلكتروني',
     'email' => 'anany_a@ananygroup.org',
     'website_label' => 'الموقع الإلكتروني',
-    'website' => 'www.ananygroup.org',
+    'website' => 'www.anany.eg',
     
     // للتوافق مع الكود القديم
     'phone_1' => '+20 2 38958522',

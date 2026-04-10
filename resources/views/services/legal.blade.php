@@ -178,7 +178,7 @@
 
                     <div class="grid grid-cols-2 gap-8 mt-12 border-t border-secondary-100 pt-8">
                         <div>
-                            <div class="text-4xl font-bold text-primary-700 mb-1">100+</div>
+                            <div class="text-4xl font-bold text-primary-700 mb-1">500+</div>
                             <div class="text-sm text-secondary-500 uppercase tracking-wide">
                                 {{ __('services.legal.stats_cases_won') }}
                             </div>
